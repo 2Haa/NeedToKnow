@@ -1,0 +1,35 @@
+// Real Chromium UI exercise. Reads private credentials, never records them in logs.
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const {chromium}=require(process.env.MEDSHIELD_PLAYWRIGHT_MODULE||'playwright');
+(async()=>{
+ const root=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);fs.mkdirSync(out,{recursive:true});
+ const tokens=JSON.parse(fs.readFileSync(path.join(root,'access_PRIVATE.json'),'utf8'));
+ const port=Number(process.env.MEDSHIELD_REPLAY_PORT||8503);assert(Number.isInteger(port)&&port>0&&port<65536);const origin='http://127.0.0.1:'+port;
+ const job=process.env.MEDSHIELD_REPLAY_JOB||JSON.parse(fs.readFileSync(path.join(root,'http_verification_progress.json'),'utf8')).job_id;
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--no-proxy-server']});
+ const context=await browser.newContext({viewport:{width:1280,height:1000},recordVideo:{dir:out,size:{width:1280,height:1000}}});
+ const page=await context.newPage(),errors=[],requests=[];const sentinel='合成超长测试输入'.repeat(40);
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('request',r=>requests.push({origin:new URL(r.url()).origin,path:new URL(r.url()).pathname.replace(/^(\/(?:shares|consents)\/).+$/, '$1[redacted]'),method:r.method(),contains_test_text:(r.postData()||'').includes(sentinel)}));
+ await page.goto(origin+'/');
+ await page.addStyleTag({content:'#ref,#consentStatus{color:transparent!important;text-shadow:none!important}'});
+ await page.evaluate(()=>{const e=document.createElement('div');e.textContent='录像说明：回看已完成的真实密态任务；授权与撤权为本次实时操作。';e.style='background:#fff0c9;padding:12px;font-weight:bold';document.body.prepend(e)});
+ await page.locator('#patientToken').fill(tokens.patient);await page.locator('#text').fill(sentinel);await page.locator('#submit').click();
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('输入太长'));
+ await page.locator('#text').fill(process.env.MEDSHIELD_REPLAY_TEXT||'我想预约明天的门诊');await page.locator('#job').fill(job);await page.locator('#refresh').click();
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('预约挂号'));
+ await page.screenshot({path:path.join(out,'01_patient_result.png'),fullPage:true});
+ await page.locator('#consent').click();await page.waitForFunction(()=>document.querySelector('#ref').value.startsWith('consent-'));
+ await page.locator('#recipientToken').fill(tokens.doctor);await page.locator('#share').click();await page.waitForFunction(()=>document.querySelector('#shareStatus').textContent.includes('未完成'));
+ await page.locator('#recipientToken').fill(tokens.registration);await page.locator('#share').click();await page.waitForFunction(()=>document.querySelector('#shareStatus').textContent.includes('收到的类别'));
+ await page.screenshot({path:path.join(out,'02_authorized_share.png'),fullPage:true});
+ await page.locator('#revoke').click();await page.waitForFunction(()=>document.querySelector('#consentStatus').textContent.includes('已撤回'));
+ await page.locator('#share').click();await page.waitForFunction(()=>document.querySelector('#shareStatus').textContent.includes('未完成'));
+ await page.screenshot({path:path.join(out,'03_revoked.png'),fullPage:true});
+ const raw=requests.filter(r=>r.contains_test_text);assert(raw.length===1&&raw[0].origin===origin&&raw[0].path==='/tasks');assert(requests.every(r=>r.origin===origin));
+ await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:path.join(out,'04_mobile.png'),fullPage:true});
+ assert(errors.length===0);assert(await page.evaluate(()=>localStorage.length===0&&sessionStorage.length===0));
+ const video=page.video();await context.close();await video.saveAs(path.join(out,'patient_demo_completed_task_replay.webm'));await browser.close();
+ fs.writeFileSync(path.join(out,'browser_report.json'),JSON.stringify({scope:'REAL_UI_COMPLETED_TASK_REPLAY_WITH_LIVE_AUTHORIZATION',job_id:job,checks:{oversize_rejected:true,patient_result_displayed:true,wrong_recipient_denied:true,authorized_category_displayed:true,revoked_replay_denied:true,no_horizontal_overflow_mobile:true,no_browser_token_storage:true,no_page_errors:true,raw_text_only_to_trusted_loopback:true},requests,limitations:['Traffic capture covers this browser exercise, not arbitrary malicious clients or independent party deployment.','Video replays an already completed real inference; it does not show a fresh inference computation.']},null,2));
+ console.log('Browser acceptance passed; redacted evidence and labeled replay video saved.');
+})().catch(e=>{console.error(e.message);process.exit(1)});

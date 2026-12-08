@@ -1,0 +1,21 @@
+{
+  "fixture_version": "1.0",
+  "seed": 20261101,
+  "snapshot_label": "synthetic-hcpg-v1-seed-20261101",
+  "synthetic_only": true,
+  "rows": {
+    "D0": 24,
+    "D1": 600
+  },
+  "hash_sha256": {
+    "attacker_view/d1_public_roster.csv": "0e4aac90cc4fec66125acb9d26fe2349b5109c4683066fbecd97f51fd4f823de",
+    "trusted/d0_24_patients.csv": "51a4ecb2484ac4b0ab3816c0fc47cc9deaeb1af96e6c6529c45e05da1f0f5a87",
+    "trusted/d1_600_patients.csv": "c0a393690f458720517e72d821f591d0bee0b309f25290b7a34c2d24a68c5069"
+  },
+  "artificial_attack_injections": [
+    "X subgroup 3",
+    "H homogeneous cohort 6",
+    "case-R17 unique QID intersection"
+  ],
+  "note": "An experimental construction, not clinical data and not a production privacy guarantee"
+}

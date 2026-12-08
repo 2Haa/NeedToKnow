@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\research software\python\MedShield-Agent-3.0\frontend\tests\browser_smoke.py", line 116, in <module>
+    try:run(args.deployment,args.output)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\research software\python\MedShield-Agent-3.0\frontend\tests\browser_smoke.py", line 70, in run
+    box=element.bounding_box();assert box and box['y']>=0 and box['y']+box['height']<=h
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,21 @@
+[data-testid="stAppViewContainer"] { background: #fff; }
+[data-testid="stMainBlockContainer"] { max-width: 1184px; padding-top: 1.1rem; }
+[data-testid="stForm"], [data-testid="stExpander"] details { border-radius: 10px; }
+h1 { font-size: clamp(1.65rem, 3vw, 2.2rem) !important; letter-spacing: -.025em; }
+h2 { margin-top: .5rem; }
+.v3-brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 18px; }
+.v3-mark { display:inline-grid; place-items:center; width:28px; height:28px; background:#0F766E; color:white; border-radius:7px; font-size:16px; }
+.v3-nav { border-bottom: 1px solid #e2e8f0; padding-bottom: .75rem; }
+.v3-eyebrow { color:#0f766e; font-size:.8rem; font-weight:650; margin-top:1.25rem; }
+.v3-subtitle { color:#64748b; font-size:.95rem; max-width:52rem; }
+.v3-caption { color:#64748b; font-size:.8rem; margin:.1rem 0; }
+.v3-route { margin:.35rem 0 .7rem; padding:.65rem .8rem; border-left:2px solid #0f766e; background:#f5faf9; color:#214943; font-size:.86rem; }
+.v3-connection { color:#64748b; font-size:.8rem; white-space:nowrap; }
+.v3-connection.ok { color:#0f766e; }
+[data-testid="stPageLink"] a { white-space:nowrap; font-size:.88rem; padding-inline:.35rem; }
+[data-testid="stPageLink"] a[aria-current="page"] { color:#0f766e; }
+[data-testid="stMarkdownContainer"] { overflow-wrap:anywhere; }
+@media(max-width: 800px) {
+  .v3-brand { font-size:15px; }
+  [data-testid="stPageLink"] a { white-space:normal; }
+}

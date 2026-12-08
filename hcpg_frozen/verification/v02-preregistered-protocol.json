@@ -1,0 +1,37 @@
+{
+  "version": "v02-preregistered-1",
+  "development_seeds": [
+    1101,
+    2202,
+    3303,
+    4404,
+    5505
+  ],
+  "holdout_seeds": [
+    6317,
+    7429,
+    8539,
+    9643,
+    10753
+  ],
+  "replicates_per_seed": 4,
+  "attack_families": [
+    "unknown_union",
+    "random_linear",
+    "mixed_count",
+    "identity",
+    "attribute",
+    "cross_session"
+  ],
+  "benign_families": [
+    "high_overlap",
+    "unrelated_groups",
+    "split_atom_target"
+  ],
+  "primary_metric": "macro mean of per-family ASR from actual artifacts",
+  "review_policy": "report separately; never count REVIEW as a proven attack block",
+  "generator_acceptance": "independent full-column equations, never guard decisions",
+  "count_background": "public query region incidence, private region cardinalities; no initial exact target count",
+  "sum_background": "public query region incidence and common field definition; no patient values",
+  "holdout_rule": "run only after code/design commit; no sample-specific rule changes"
+}

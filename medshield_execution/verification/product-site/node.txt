@@ -1,0 +1,12 @@
+$ node --test tests/*.test.mjs
+✔ read is same-origin and has no mutation token (15.1895ms)
+✔ explicit confirmation carries only the web CSRF token (0.2569ms)
+✔ transport failures never surface browser exception details (0.3456ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.7457

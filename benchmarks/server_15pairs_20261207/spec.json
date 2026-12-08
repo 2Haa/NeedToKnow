@@ -1,0 +1,175 @@
+{
+  "mode": "formal",
+  "run_id": "srv20261207-formal01",
+  "hostname": "mju-G5500-V7",
+  "threads_per_process": 8,
+  "min_mem_gib": 32.0,
+  "texts": [
+    "今天不方便去了想退预约",
+    "想查看已经出的检验结果",
+    "突然严重胸痛呼吸困难"
+  ],
+  "order": [
+    [
+      0,
+      0,
+      "original"
+    ],
+    [
+      0,
+      0,
+      "native_words"
+    ],
+    [
+      1,
+      0,
+      "native_words"
+    ],
+    [
+      1,
+      0,
+      "original"
+    ],
+    [
+      2,
+      0,
+      "original"
+    ],
+    [
+      2,
+      0,
+      "native_words"
+    ],
+    [
+      0,
+      1,
+      "native_words"
+    ],
+    [
+      0,
+      1,
+      "original"
+    ],
+    [
+      1,
+      1,
+      "original"
+    ],
+    [
+      1,
+      1,
+      "native_words"
+    ],
+    [
+      2,
+      1,
+      "native_words"
+    ],
+    [
+      2,
+      1,
+      "original"
+    ],
+    [
+      0,
+      2,
+      "original"
+    ],
+    [
+      0,
+      2,
+      "native_words"
+    ],
+    [
+      1,
+      2,
+      "native_words"
+    ],
+    [
+      1,
+      2,
+      "original"
+    ],
+    [
+      2,
+      2,
+      "original"
+    ],
+    [
+      2,
+      2,
+      "native_words"
+    ],
+    [
+      0,
+      3,
+      "native_words"
+    ],
+    [
+      0,
+      3,
+      "original"
+    ],
+    [
+      1,
+      3,
+      "original"
+    ],
+    [
+      1,
+      3,
+      "native_words"
+    ],
+    [
+      2,
+      3,
+      "native_words"
+    ],
+    [
+      2,
+      3,
+      "original"
+    ],
+    [
+      0,
+      4,
+      "original"
+    ],
+    [
+      0,
+      4,
+      "native_words"
+    ],
+    [
+      1,
+      4,
+      "native_words"
+    ],
+    [
+      1,
+      4,
+      "original"
+    ],
+    [
+      2,
+      4,
+      "original"
+    ],
+    [
+      2,
+      4,
+      "native_words"
+    ]
+  ],
+  "model": "rbt3-service-v4-d3",
+  "fixed_shape": [
+    1,
+    32
+  ],
+  "same_head_and_threshold": true,
+  "cold_processes": true,
+  "trusted_input_uses_public_word_table": true,
+  "cpu_variant_error_limit": 0.01,
+  "secure_error_limit": 0.05,
+  "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY"
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "REAL_LOCAL_BROWSER_AND_HTTP",
+  "review_action_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "screenshots": [
+    "overview-1366x768.png",
+    "overview-1920x1080.png",
+    "workbench-approved-1366x768.png",
+    "composition-not-released-1366x768.png",
+    "composition-not-released-1920x1080.png",
+    "independent-review-pending-1366x768.png",
+    "generalize-approved-1366x768.png",
+    "generalize-approved-1920x1080.png",
+    "privacy-center-1920x1080.png",
+    "historical-http-evidence-1920x1080.png"
+  ],
+  "checks": {
+    "refresh_does_not_replay_or_cache_medical_values": true,
+    "cross_session_composition": [
+      "RELEASED",
+      "RELEASED",
+      "NOT_RELEASED"
+    ],
+    "all_three_real_receipts_and_denial_visible": true,
+    "independent_reviewer_real_approval": true,
+    "explicit_generalize_new_task": true,
+    "six_approved_histogram_rows_visible_without_internal_scroll": true,
+    "real_download_contains_metadata_not_medical_values": true,
+    "no_credential_or_signing_secret_in_rendered_pages": true
+  },
+  "secret_in_browser": false,
+  "status": "PASS"
+}

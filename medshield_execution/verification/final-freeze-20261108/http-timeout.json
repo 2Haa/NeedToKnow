@@ -1,0 +1,6 @@
+{
+  "transport": "REAL_OFFICIAL_FASTAPI_HTTP_CONTROLLED_FAULT",
+  "injected_model_read_timeout": "REVIEW_WITHOUT_ARTIFACT",
+  "damaged_evidence": "NO_LEDGER_EVENT",
+  "scope": "ISOLATED_DISPOSABLE_LEDGER"
+}

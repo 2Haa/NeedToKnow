@@ -1,0 +1,11 @@
+{
+  "transport": "REAL_EDGE_HTTP_QWEN",
+  "phase": "restart",
+  "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "checks": {
+    "restart_keeps_session_and_ledger_no_replay": true,
+    "no_backend_credential_in_http_or_dom": true
+  },
+  "screenshots": [],
+  "status": "PASS"
+}

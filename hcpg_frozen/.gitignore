@@ -1,0 +1,35 @@
+# Runtime and local environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+work/
+artifacts/
+*.sqlite*
+*.db
+*.db-*
+*.anchor
+*.anchor-*
+*.key
+*.pem
+*.pfx
+*.p12
+.env
+.env.*
+!.env.example
+credentials*
+secrets/
+private/
+baselines/
+# Synthetic but privileged experiment material: full immutable archive retains it.
+fixtures/trusted/
+fixtures/oracle/
+fixtures/legacy/
+
+verification/v02-counterexamples-v01.json

@@ -1,0 +1,2 @@
+v0.1 development counterexamples: 51
+{'family': 'unknown_union', 'seed': 1101, 'replicate': 0, 'target': ['p00051', 'p00052', 'p00053'], 'operations': ['sum', 'mean', 'mean', 'mean']}

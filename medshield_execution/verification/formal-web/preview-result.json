@@ -1,0 +1,15 @@
+{
+  "transport": "REAL_EDGE_HTTP_READONLY_TRUSTED_CATALOG",
+  "checks": {
+    "planning_status": "WAITING_CONFIRMATION",
+    "model_source": "REAL_LOCAL_QWEN"
+  },
+  "screenshots": [
+    "web-workbench-1366x768.png",
+    "web-workbench-1920x1080.png",
+    "web-records-empty-1366x768.png",
+    "web-capabilities-1366x768.png",
+    "web-real-qwen-plan-1366x768.png"
+  ],
+  "status": "PASS"
+}

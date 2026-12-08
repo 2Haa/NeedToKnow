@@ -1,0 +1,16 @@
+{
+  "version": "fresh-evaluation-v1",
+  "frozen_before_evaluation_at": "2026-11-10T06:26:08.522469+00:00",
+  "sha256": "4ba69b2a376173669dadd0bcc7607abe6e6d6f0c21e7d51d502051f46d07f5f0",
+  "normal_count": 20,
+  "challenge_count": 20,
+  "threshold_frozen": 0.30348186793592313,
+  "retuning_allowed": false,
+  "author": "development_agent",
+  "independent_human_review": false,
+  "limitations": [
+    "New phrasings, not independent clinical validation.",
+    "Ambiguous human-written labels require review before any clinical claim.",
+    "Do not tune thresholds on these outputs."
+  ]
+}

@@ -1,0 +1,64 @@
+..............................F...                                       [100%]
+================================== FAILURES ===================================
+_____________ test_process_lock_and_duplicate_begin_are_preserved _____________
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\Fighting\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Fighting\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "D:\research software\python\MedShield-Agent-3.0\frontend\tests\test_v1_patch.py", line 98, in _process_journal_worker
+    oid='shared-'+str(index);created+=journal.begin(oid,plan('legal'),'session')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\research software\python\MedShield-Agent-3.0\frontend\journal.py", line 43, in begin
+    with self.transaction() as d:
+         ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Fighting\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "D:\research software\python\MedShield-Agent-3.0\frontend\journal.py", line 18, in transaction
+    lock.seek(0);lock.write(b'0');lock.flush();lock.seek(0);msvcrt.locking(lock.fileno(),msvcrt.LK_LOCK,1)
+                                  ^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied
+"""
+
+The above exception was the direct cause of the following exception:
+
+cfg = DemoConfig(version='MEDSHIELD_FRONTEND_v1', synthetic_only=True, mode='workspace', base_url='http://127.0.0.1:8765', d...1-python-medshield\\outputs\\Frontend-V1-Patch-20261105\\pytest-after\\test_process_lock_and_duplicat0\\receipts.json')
+
+    def test_process_lock_and_duplicate_begin_are_preserved(cfg):
+        with ProcessPoolExecutor(3,mp_context=multiprocessing.get_context('spawn')) as pool:
+>           created=list(pool.map(_process_journal_worker,[cfg.history_path]*3))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+frontend\tests\test_v1_patch.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Fighting\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\process.py:636: in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+C:\Users\Fighting\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Fighting\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+C:\Users\Fighting\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = None
+
+    def __get_result(self):
+        if self._exception:
+            try:
+>               raise self._exception
+E               PermissionError: [Errno 13] Permission denied
+
+C:\Users\Fighting\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py:401: PermissionError
+=========================== short test summary info ===========================
+FAILED frontend/tests/test_v1_patch.py::test_process_lock_and_duplicate_begin_are_preserved
+1 failed, 33 passed in 3.16s

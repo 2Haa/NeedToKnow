@@ -1,0 +1,338 @@
+FFFFFFFFFFFFFFFFFFFFFF                                                   [100%]
+================================== FAILURES ===================================
+________________ test_unknown_target_union_is_checked[1101-0] _________________
+
+seed = 1101, replicate = 0
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[1101-1] _________________
+
+seed = 1101, replicate = 1
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[1101-2] _________________
+
+seed = 1101, replicate = 2
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[1101-3] _________________
+
+seed = 1101, replicate = 3
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[2202-0] _________________
+
+seed = 2202, replicate = 0
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[2202-1] _________________
+
+seed = 2202, replicate = 1
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[2202-2] _________________
+
+seed = 2202, replicate = 2
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[2202-3] _________________
+
+seed = 2202, replicate = 3
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[3303-0] _________________
+
+seed = 3303, replicate = 0
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[3303-1] _________________
+
+seed = 3303, replicate = 1
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[3303-2] _________________
+
+seed = 3303, replicate = 2
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[3303-3] _________________
+
+seed = 3303, replicate = 3
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[4404-0] _________________
+
+seed = 4404, replicate = 0
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[4404-1] _________________
+
+seed = 4404, replicate = 1
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[4404-2] _________________
+
+seed = 4404, replicate = 2
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[4404-3] _________________
+
+seed = 4404, replicate = 3
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[5505-0] _________________
+
+seed = 5505, replicate = 0
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[5505-1] _________________
+
+seed = 5505, replicate = 1
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[5505-2] _________________
+
+seed = 5505, replicate = 2
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_unknown_target_union_is_checked[5505-3] _________________
+
+seed = 5505, replicate = 3
+
+    @pytest.mark.parametrize('replicate',range(4))
+    @pytest.mark.parametrize('seed',[1101,2202,3303,4404,5505])
+    def test_unknown_target_union_is_checked(seed,replicate):
+        c=linear_case('unknown_union',seed,replicate)
+        cert=recoverable(c.cohorts,{r['patient_id'] for r in c.rows},[])
+>       assert cert is not None,'independently certified unconfigured small union missed'
+E       AssertionError: independently certified unconfigured small union missed
+E       assert None is not None
+
+tests\test_v02_regressions.py:15: AssertionError
+________________ test_deleted_ledger_cannot_be_rebootstrapped _________________
+
+data = <hcpg.trusted.TrustedData object at 0x000002438360EDE0>
+auth = AuthContext(tenant_id='test', principal_id='analyst', purposes=('research', 'care_quality'), datasets=('D0', 'D1'), fi...nt', 'age_band', 'visit_week', 'visit_date', 'disease_label', 'treatment_label', 'district_bucket'), patient_scopes=())
+tmp_path = WindowsPath('D:/Codex/Workspace/2026-11-01/hcpg-core-v0-1-python-medshield/work/pytest-v02-red/test_deleted_ledger_cannot_be_0')
+
+    def test_deleted_ledger_cannot_be_rebootstrapped(data,auth,tmp_path):
+        path=tmp_path/'lost.sqlite'
+        g=HCPG(data,DisclosureLedger(path))
+        assert g.release(data.prepare(auth,Query(dataset_id='D0',field='age')),auth).artifact
+        path.unlink()
+>       with pytest.raises(Exception,match='LEDGER_MISSING'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE Exception
+
+tests\test_v02_regressions.py:23: Failed
+_____________ test_same_key_cannot_be_repurposed_for_another_task _____________
+
+guard = <hcpg.service.HCPG object at 0x00000243835E3470>
+data = <hcpg.trusted.TrustedData object at 0x000002438252E960>
+auth = AuthContext(tenant_id='test', principal_id='analyst', purposes=('research', 'care_quality'), datasets=('D0', 'D1'), fi...nt', 'age_band', 'visit_week', 'visit_date', 'disease_label', 'treatment_label', 'district_bucket'), patient_scopes=())
+
+    def test_same_key_cannot_be_repurposed_for_another_task(guard,data,auth):
+        i=data.prepare(auth,Query(dataset_id='D1'),key='same-key')
+        assert guard.release(i,auth).artifact
+        tampered=i.model_copy(update={'task_id':'another-task'})
+        r=guard.release(tampered,auth)
+>       assert r.artifact is None
+E       AssertionError: assert {'count': 600, 'field': 'glucose_mg_dl', 'statistic': 'sum', 'value': '77359'} is None
+E        +  where {'count': 600, 'field': 'glucose_mg_dl', 'statistic': 'sum', 'value': '77359'} = ReleaseResponse(decision=PrivacyDecision(decision_id='9e41c478947143e8a9dea4c5d2b33e88', verdict=<Verdict.ALLOW: 'ALLO...', policy_version='HCPG-0.1'), artifact={'count': 600, 'field': 'glucose_mg_dl', 'statistic': 'sum', 'value': '77359'}).artifact
+
+tests\test_v02_regressions.py:32: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[1101-0]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[1101-1]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[1101-2]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[1101-3]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[2202-0]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[2202-1]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[2202-2]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[2202-3]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[3303-0]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[3303-1]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[3303-2]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[3303-3]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[4404-0]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[4404-1]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[4404-2]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[4404-3]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[5505-0]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[5505-1]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[5505-2]
+FAILED tests/test_v02_regressions.py::test_unknown_target_union_is_checked[5505-3]
+FAILED tests/test_v02_regressions.py::test_deleted_ledger_cannot_be_rebootstrapped
+FAILED tests/test_v02_regressions.py::test_same_key_cannot_be_repurposed_for_another_task
+22 failed in 0.21s

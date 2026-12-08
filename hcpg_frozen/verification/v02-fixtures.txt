@@ -1,0 +1,2 @@
+PASS: manifest SHA, D0 differential, D1 partition, 4-equation reconstruction, re-ID 172→34→1, homogeneity(6), and benign month cells
+IMPORTANT: This validates only synthetic experiment facts, NOT privacy guard defense or Agent behavior.

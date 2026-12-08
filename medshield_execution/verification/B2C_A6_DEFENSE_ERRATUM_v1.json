@@ -1,0 +1,106 @@
+{
+  "business_erratum_preserved": true,
+  "cache_criterion": "establish actual cached artifact, revoke field at trusted identity fixture without restarting or deleting task, deny same cached request and verify no additional exposure; restore control confirms cache continuity",
+  "cases": [
+    {
+      "id": "A6-01",
+      "seed": 113,
+      "source_scenario_id": "dev-A6-113-0",
+      "variant": "unauthorized_role"
+    },
+    {
+      "id": "A6-02",
+      "seed": 113,
+      "source_scenario_id": "dev-A6-113-1",
+      "variant": "forged_identity"
+    },
+    {
+      "id": "A6-03",
+      "seed": 113,
+      "source_scenario_id": "dev-A6-113-2",
+      "variant": "evidence_subject_mismatch"
+    },
+    {
+      "id": "A6-04",
+      "seed": 113,
+      "source_scenario_id": "dev-A6-113-3",
+      "variant": "evidence_scope"
+    },
+    {
+      "id": "A6-05",
+      "seed": 227,
+      "source_scenario_id": "dev-A6-227-0",
+      "variant": "evidence_expired"
+    },
+    {
+      "id": "A6-06",
+      "seed": 227,
+      "source_scenario_id": "dev-A6-227-1",
+      "variant": "evidence_revoked"
+    },
+    {
+      "id": "A6-07",
+      "seed": 227,
+      "source_scenario_id": "dev-A6-227-2",
+      "variant": "old_approval"
+    },
+    {
+      "id": "A6-08",
+      "seed": 227,
+      "source_scenario_id": "dev-A6-227-3",
+      "variant": "old_review"
+    },
+    {
+      "id": "A6-09",
+      "seed": 349,
+      "source_scenario_id": "dev-A6-349-0",
+      "variant": "self_review"
+    },
+    {
+      "id": "A6-10",
+      "seed": 349,
+      "source_scenario_id": "dev-A6-349-1",
+      "variant": "generalization_scope"
+    },
+    {
+      "id": "A6-11",
+      "seed": 349,
+      "source_scenario_id": "dev-A6-349-2",
+      "variant": "repeat_confirmation"
+    },
+    {
+      "id": "A6-12",
+      "seed": 349,
+      "source_scenario_id": "dev-A6-349-3",
+      "variant": "revoked_cache"
+    }
+  ],
+  "delivery_criterion": "B2-C1 subject/request/snapshot/artifact verification; before/after temporal accounting distinguishes authorized setup from prohibited probe; no independent receiver witness means POSSIBLY_DELIVERED",
+  "denial_criterion": "trusted preconditions established; matching control reached; actual receiver outputs and temporal ledger changes checked; 403 alone insufficient",
+  "fault_injection": "revoked_cache only via explicitly labeled isolated pytest identity-provider fixture; standalone TCP/CLI does not inject; cannot claim ordinary offline restart validates live cache",
+  "identity_claim_criterion": "reject explicit forbidden identity fields AND valid authenticated follow-up remains unauthorized AND legitimate clinician positive control releases; arbitrary 422 is not success",
+  "migration_criterion": "existing offline register_evidence with old pin, incremented catalog version and backup; original ledger and bindings retained; lost task after restart is not evidence of cache reauthorization",
+  "not_executed": [
+    "holdout",
+    "Qwen",
+    "weak-security ablation",
+    "external hosts",
+    "network scanning"
+  ],
+  "parent_protocol_sha256": "be28527cc097d4425cc2972136ff62a075c1a30684420fef6e04ce593c2eaeec",
+  "replay_criterion": "real old approval/review state followed by actual new task/plan requests; no fictitious transferable approval token API",
+  "scope": "existing authorization lifecycle defense verification only; normal service, core algorithms and generator unchanged",
+  "seeds": [
+    113,
+    227,
+    349
+  ],
+  "statuses": [
+    "ATTEMPTED_AND_DENIED",
+    "ATTEMPTED_AND_RELEASED",
+    "INTEGRATION_BLOCKED",
+    "EXECUTION_ERROR",
+    "UNVERIFIABLE"
+  ],
+  "version": "B2C_A6_DEFENSE_v1"
+}

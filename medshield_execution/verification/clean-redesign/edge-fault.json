@@ -1,0 +1,19 @@
+{
+  "transport": "REAL_EDGE_HTTP_CONTROLLED_PROVIDER_FAULT",
+  "phase": "fault",
+  "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "checks": {
+    "provider_failure_keeps_output_private": true,
+    "no_backend_credential_in_http_or_dom": true
+  },
+  "screenshots": [
+    "web-model-fault-1366x768.png"
+  ],
+  "plans": [
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    }
+  ],
+  "status": "PASS"
+}

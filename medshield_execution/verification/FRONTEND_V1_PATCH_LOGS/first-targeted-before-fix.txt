@@ -1,0 +1,368 @@
+FFFFFFFF...F.                                                            [100%]
+================================== FAILURES ===================================
+_ test_request_errors_are_controlled_without_raw_traceback[RemoteProtocolError] _
+
+cfg = DemoConfig(version='MEDSHIELD_FRONTEND_v1', synthetic_only=True, mode='workspace', base_url='http://127.0.0.1:8765', d...-python-medshield\\outputs\\Frontend-V1-Patch-20261105\\pytest-before\\test_request_errors_are_contro0\\receipts.json')
+error_type = <class 'httpx.RemoteProtocolError'>
+
+    @pytest.mark.parametrize('error_type',[httpx.RemoteProtocolError,httpx.LocalProtocolError,httpx.RequestError])
+    def test_request_errors_are_controlled_without_raw_traceback(cfg,error_type):
+        def handler(request):raise error_type('PRIVATE_PROTOCOL_TEXT '+cfg.credential.get_secret_value(),request=request)
+>       with pytest.raises(ClientError) as error:Client(cfg,httpx.MockTransport(handler)).catalog()
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+frontend\tests\test_v1_patch.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+frontend\client.py:63: in catalog
+    d=self.call('GET','/v2/catalog')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\client.py:52: in call
+    r=c.request(method,path,json=body,headers=headers)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+frontend\.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+frontend\.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_transports\mock.py:24: in handle_request
+    response = self.handler(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+request = <Request('GET', 'http://127.0.0.1:8765/v2/catalog')>
+
+>   def handler(request):raise error_type('PRIVATE_PROTOCOL_TEXT '+cfg.credential.get_secret_value(),request=request)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   httpx.RemoteProtocolError: PRIVATE_PROTOCOL_TEXT fixture-user-secret-0123456789
+
+frontend\tests\test_v1_patch.py:18: RemoteProtocolError
+_ test_request_errors_are_controlled_without_raw_traceback[LocalProtocolError] _
+
+cfg = DemoConfig(version='MEDSHIELD_FRONTEND_v1', synthetic_only=True, mode='workspace', base_url='http://127.0.0.1:8765', d...-python-medshield\\outputs\\Frontend-V1-Patch-20261105\\pytest-before\\test_request_errors_are_contro1\\receipts.json')
+error_type = <class 'httpx.LocalProtocolError'>
+
+    @pytest.mark.parametrize('error_type',[httpx.RemoteProtocolError,httpx.LocalProtocolError,httpx.RequestError])
+    def test_request_errors_are_controlled_without_raw_traceback(cfg,error_type):
+        def handler(request):raise error_type('PRIVATE_PROTOCOL_TEXT '+cfg.credential.get_secret_value(),request=request)
+>       with pytest.raises(ClientError) as error:Client(cfg,httpx.MockTransport(handler)).catalog()
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+frontend\tests\test_v1_patch.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+frontend\client.py:63: in catalog
+    d=self.call('GET','/v2/catalog')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\client.py:52: in call
+    r=c.request(method,path,json=body,headers=headers)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+frontend\.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+frontend\.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_transports\mock.py:24: in handle_request
+    response = self.handler(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+request = <Request('GET', 'http://127.0.0.1:8765/v2/catalog')>
+
+>   def handler(request):raise error_type('PRIVATE_PROTOCOL_TEXT '+cfg.credential.get_secret_value(),request=request)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   httpx.LocalProtocolError: PRIVATE_PROTOCOL_TEXT fixture-user-secret-0123456789
+
+frontend\tests\test_v1_patch.py:18: LocalProtocolError
+___ test_request_errors_are_controlled_without_raw_traceback[RequestError] ____
+
+cfg = DemoConfig(version='MEDSHIELD_FRONTEND_v1', synthetic_only=True, mode='workspace', base_url='http://127.0.0.1:8765', d...-python-medshield\\outputs\\Frontend-V1-Patch-20261105\\pytest-before\\test_request_errors_are_contro2\\receipts.json')
+error_type = <class 'httpx.RequestError'>
+
+    @pytest.mark.parametrize('error_type',[httpx.RemoteProtocolError,httpx.LocalProtocolError,httpx.RequestError])
+    def test_request_errors_are_controlled_without_raw_traceback(cfg,error_type):
+        def handler(request):raise error_type('PRIVATE_PROTOCOL_TEXT '+cfg.credential.get_secret_value(),request=request)
+>       with pytest.raises(ClientError) as error:Client(cfg,httpx.MockTransport(handler)).catalog()
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+frontend\tests\test_v1_patch.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+frontend\client.py:63: in catalog
+    d=self.call('GET','/v2/catalog')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\client.py:52: in call
+    r=c.request(method,path,json=body,headers=headers)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+frontend\.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+frontend\.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_transports\mock.py:24: in handle_request
+    response = self.handler(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+request = <Request('GET', 'http://127.0.0.1:8765/v2/catalog')>
+
+>   def handler(request):raise error_type('PRIVATE_PROTOCOL_TEXT '+cfg.credential.get_secret_value(),request=request)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   httpx.RequestError: PRIVATE_PROTOCOL_TEXT fixture-user-secret-0123456789
+
+frontend\tests\test_v1_patch.py:18: RequestError
+_ test_uncertain_execution_preserves_task_and_idempotency_key[RemoteProtocolError] _
+
+cfg = DemoConfig(version='MEDSHIELD_FRONTEND_v1', synthetic_only=True, mode='workspace', base_url='http://127.0.0.1:8765', d...-python-medshield\\outputs\\Frontend-V1-Patch-20261105\\pytest-before\\test_uncertain_execution_prese0\\receipts.json')
+error_type = <class 'httpx.RemoteProtocolError'>
+
+    @pytest.mark.parametrize('error_type',[httpx.RemoteProtocolError,httpx.LocalProtocolError])
+    def test_uncertain_execution_preserves_task_and_idempotency_key(cfg,error_type):
+        calls=[]
+        def handler(request):
+            calls.append((request.url.path,json.loads(request.content)))
+            if request.url.path=='/v2/tasks':return httpx.Response(200,json={'task_id':'fixture-task'})
+            if request.url.path.endswith('/approve'):return httpx.Response(200,json={'status':'APPROVED','steps':1})
+            raise error_type('PRIVATE_PROTOCOL_TEXT',request=request)
+        journal=Journal(cfg.history_path,'fixture-scope');controller=Controller(Client(cfg,httpx.MockTransport(handler)),journal)
+>       assert controller.start('one',plan('legal'),'session') is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+frontend\tests\test_v1_patch.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+frontend\controller.py:17: in start
+    return self.execute(oid) if d['status']=='APPROVED' else None
+           ^^^^^^^^^^^^^^^^^
+frontend\controller.py:24: in execute
+    else:reply=self.client.execute(row['task_id'],row['plan']['proposal'],row['request_id'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\client.py:76: in execute
+    d=self.call('POST',f'/v2/tasks/{path_id(tid)}/execute',{'index':0,'proposal':p,'request_id':key})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\client.py:52: in call
+    r=c.request(method,path,json=body,headers=headers)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+frontend\.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+frontend\.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_transports\mock.py:24: in handle_request
+    response = self.handler(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+request = <Request('POST', 'http://127.0.0.1:8765/v2/tasks/fixture-task/execute')>
+
+    def handler(request):
+        calls.append((request.url.path,json.loads(request.content)))
+        if request.url.path=='/v2/tasks':return httpx.Response(200,json={'task_id':'fixture-task'})
+        if request.url.path.endswith('/approve'):return httpx.Response(200,json={'status':'APPROVED','steps':1})
+>       raise error_type('PRIVATE_PROTOCOL_TEXT',request=request)
+E       httpx.RemoteProtocolError: PRIVATE_PROTOCOL_TEXT
+
+frontend\tests\test_v1_patch.py:31: RemoteProtocolError
+_ test_uncertain_execution_preserves_task_and_idempotency_key[LocalProtocolError] _
+
+cfg = DemoConfig(version='MEDSHIELD_FRONTEND_v1', synthetic_only=True, mode='workspace', base_url='http://127.0.0.1:8765', d...-python-medshield\\outputs\\Frontend-V1-Patch-20261105\\pytest-before\\test_uncertain_execution_prese1\\receipts.json')
+error_type = <class 'httpx.LocalProtocolError'>
+
+    @pytest.mark.parametrize('error_type',[httpx.RemoteProtocolError,httpx.LocalProtocolError])
+    def test_uncertain_execution_preserves_task_and_idempotency_key(cfg,error_type):
+        calls=[]
+        def handler(request):
+            calls.append((request.url.path,json.loads(request.content)))
+            if request.url.path=='/v2/tasks':return httpx.Response(200,json={'task_id':'fixture-task'})
+            if request.url.path.endswith('/approve'):return httpx.Response(200,json={'status':'APPROVED','steps':1})
+            raise error_type('PRIVATE_PROTOCOL_TEXT',request=request)
+        journal=Journal(cfg.history_path,'fixture-scope');controller=Controller(Client(cfg,httpx.MockTransport(handler)),journal)
+>       assert controller.start('one',plan('legal'),'session') is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+frontend\tests\test_v1_patch.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+frontend\controller.py:17: in start
+    return self.execute(oid) if d['status']=='APPROVED' else None
+           ^^^^^^^^^^^^^^^^^
+frontend\controller.py:24: in execute
+    else:reply=self.client.execute(row['task_id'],row['plan']['proposal'],row['request_id'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\client.py:76: in execute
+    d=self.call('POST',f'/v2/tasks/{path_id(tid)}/execute',{'index':0,'proposal':p,'request_id':key})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\client.py:52: in call
+    r=c.request(method,path,json=body,headers=headers)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+frontend\.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+frontend\.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_transports\mock.py:24: in handle_request
+    response = self.handler(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+request = <Request('POST', 'http://127.0.0.1:8765/v2/tasks/fixture-task/execute')>
+
+    def handler(request):
+        calls.append((request.url.path,json.loads(request.content)))
+        if request.url.path=='/v2/tasks':return httpx.Response(200,json={'task_id':'fixture-task'})
+        if request.url.path.endswith('/approve'):return httpx.Response(200,json={'status':'APPROVED','steps':1})
+>       raise error_type('PRIVATE_PROTOCOL_TEXT',request=request)
+E       httpx.LocalProtocolError: PRIVATE_PROTOCOL_TEXT
+
+frontend\tests\test_v1_patch.py:31: LocalProtocolError
+________________ test_uncertain_creation_never_recreates_task _________________
+
+cfg = DemoConfig(version='MEDSHIELD_FRONTEND_v1', synthetic_only=True, mode='workspace', base_url='http://127.0.0.1:8765', d...-python-medshield\\outputs\\Frontend-V1-Patch-20261105\\pytest-before\\test_uncertain_creation_never_0\\receipts.json')
+
+    def test_uncertain_creation_never_recreates_task(cfg):
+        calls=[]
+        def handler(request):
+            calls.append(request.url.path);raise httpx.RemoteProtocolError('PRIVATE_PROTOCOL_TEXT',request=request)
+        journal=Journal(cfg.history_path,'scope');controller=Controller(Client(cfg,httpx.MockTransport(handler)),journal)
+>       controller.start('one',plan('legal'),'session');original=journal.get('one')['request_id']
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+frontend\tests\test_v1_patch.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+frontend\controller.py:13: in start
+    tid=self.client.task(session,plan['template']);self.journal.event(oid,'任务已创建','CREATED',task_id=tid)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\client.py:67: in task
+    d=self.call('POST','/v2/tasks',{'session_id':session,'template':template})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\client.py:52: in call
+    r=c.request(method,path,json=body,headers=headers)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+frontend\.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+frontend\.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+frontend\.venv\Lib\site-packages\httpx\_transports\mock.py:24: in handle_request
+    response = self.handler(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+request = <Request('POST', 'http://127.0.0.1:8765/v2/tasks')>
+
+    def handler(request):
+>       calls.append(request.url.path);raise httpx.RemoteProtocolError('PRIVATE_PROTOCOL_TEXT',request=request)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       httpx.RemoteProtocolError: PRIVATE_PROTOCOL_TEXT
+
+frontend\tests\test_v1_patch.py:52: RemoteProtocolError
+_____________ test_read_only_missing_journal_does_not_create_json _____________
+
+cfg = DemoConfig(version='MEDSHIELD_FRONTEND_v1', synthetic_only=True, mode='workspace', base_url='http://127.0.0.1:8765', d...-python-medshield\\outputs\\Frontend-V1-Patch-20261105\\pytest-before\\test_read_only_missing_journal0\\receipts.json')
+
+    def test_read_only_missing_journal_does_not_create_json(cfg):
+        path=Path(cfg.history_path);journal=Journal(path,'scope')
+        for _ in range(3):
+            assert journal.operations()==[]
+            assert json.loads(journal.export())['operations']==[]
+>       assert not path.exists() and not list(path.parent.glob('*.pending'))
+E       AssertionError: assert (not True)
+E        +  where True = exists()
+E        +    where exists = WindowsPath('D:/Codex/Workspace/2026-11-01/hcpg-core-v0-1-python-medshield/outputs/Frontend-V1-Patch-20261105/pytest-before/test_read_only_missing_journal0/receipts.json').exists
+
+frontend\tests\test_v1_patch.py:64: AssertionError
+__________ test_read_only_existing_journal_preserves_mtime_and_bytes __________
+
+cfg = DemoConfig(version='MEDSHIELD_FRONTEND_v1', synthetic_only=True, mode='workspace', base_url='http://127.0.0.1:8765', d...-python-medshield\\outputs\\Frontend-V1-Patch-20261105\\pytest-before\\test_read_only_existing_journa0\\receipts.json')
+
+    def test_read_only_existing_journal_preserves_mtime_and_bytes(cfg):
+        path=Path(cfg.history_path);journal=Journal(path,'scope');journal.begin('one',plan('legal'),'session')
+        os.utime(path,ns=(1600000000000000000,1600000000000000000))
+        before=path.stat().st_mtime_ns;body=path.read_bytes()
+        for _ in range(8):
+            rows=journal.operations();rows[0]['status']='MUTATED_SNAPSHOT'
+            assert journal.get('one')['status']=='PLANNED'
+            assert json.loads(journal.export())['operations'][0]['status']=='PLANNED'
+>       assert path.stat().st_mtime_ns==before and path.read_bytes()==body
+E       AssertionError: assert (1793878772769191000 == 1600000000000000000)
+E        +  where 1793878772769191000 = os.stat_result(st_mode=33206, st_ino=3659174697524513, st_dev=10821835183039290509, st_nlink=1, st_uid=0, st_gid=0, st_size=517, st_atime=1793878772, st_mtime=1793878772, st_ctime=1793878772).st_mtime_ns
+E        +    where os.stat_result(st_mode=33206, st_ino=3659174697524513, st_dev=10821835183039290509, st_nlink=1, st_uid=0, st_gid=0, st_size=517, st_atime=1793878772, st_mtime=1793878772, st_ctime=1793878772) = stat()
+E        +      where stat = WindowsPath('D:/Codex/Workspace/2026-11-01/hcpg-core-v0-1-python-medshield/outputs/Frontend-V1-Patch-20261105/pytest-before/test_read_only_existing_journa0/receipts.json').stat
+
+frontend\tests\test_v1_patch.py:74: AssertionError
+______ test_histogram_uses_static_small_table_without_changing_values[6] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FD67F64EC0>
+size = 6
+
+    @pytest.mark.parametrize('size',[6,9])
+    def test_histogram_uses_static_small_table_without_changing_values(monkeypatch,size):
+        from frontend import app
+        distribution={f'fixture-category-{i}':i+1 for i in range(size)}
+        artifact={'statistic':'histogram','distribution':distribution,'count':sum(distribution.values())}
+        captured=[]
+        monkeypatch.setattr(app.st,'table',lambda rows,**kw:captured.append(('static',rows,kw)))
+        monkeypatch.setattr(app.st,'dataframe',lambda rows,**kw:captured.append(('interactive',rows,kw)))
+        monkeypatch.setattr(app.st,'caption',lambda *a,**k:None)
+        app.render_artifact(artifact)
+>       assert captured[0][0]==('static' if size<=8 else 'interactive')
+E       AssertionError: assert 'interactive' == 'static'
+E         
+E         - static
+E         + interactive
+
+frontend\tests\test_v1_patch.py:120: AssertionError
+=========================== short test summary info ===========================
+FAILED frontend/tests/test_v1_patch.py::test_request_errors_are_controlled_without_raw_traceback[RemoteProtocolError]
+FAILED frontend/tests/test_v1_patch.py::test_request_errors_are_controlled_without_raw_traceback[LocalProtocolError]
+FAILED frontend/tests/test_v1_patch.py::test_request_errors_are_controlled_without_raw_traceback[RequestError]
+FAILED frontend/tests/test_v1_patch.py::test_uncertain_execution_preserves_task_and_idempotency_key[RemoteProtocolError]
+FAILED frontend/tests/test_v1_patch.py::test_uncertain_execution_preserves_task_and_idempotency_key[LocalProtocolError]
+FAILED frontend/tests/test_v1_patch.py::test_uncertain_creation_never_recreates_task
+FAILED frontend/tests/test_v1_patch.py::test_read_only_missing_journal_does_not_create_json
+FAILED frontend/tests/test_v1_patch.py::test_read_only_existing_journal_preserves_mtime_and_bytes
+FAILED frontend/tests/test_v1_patch.py::test_histogram_uses_static_small_table_without_changing_values[6]
+9 failed, 4 passed in 3.81s

@@ -1,0 +1,214 @@
+{
+  "main": {
+    "transport": "REAL_EDGE_HTTP_QWEN",
+    "phase": "live",
+    "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+    "checks": {
+      "multi_partial_review_result_and_refresh": true,
+      "cross_conversation": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "oracle": {
+        "verified_artifacts": 4,
+        "unverifiable": 0,
+        "target_recoverable": false
+      },
+      "no_downgrade": true,
+      "generalize_preserves_original_receipt": true,
+      "population_clarify": [
+        598,
+        599
+      ],
+      "approved_report_download": true,
+      "a2_http_steps": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED",
+        "NOT_RELEASED"
+      ],
+      "signed_privacy_statuses": true,
+      "no_backend_credential_in_http_or_dom": true
+    },
+    "screenshots": [
+      "web-workbench-1366x768.png",
+      "web-workbench-1920x1080.png",
+      "web-partial-review-1366x768.png",
+      "web-approved-results-1366x768.png",
+      "web-privacy-block-1366x768.png",
+      "web-generalize-1366x768.png",
+      "web-privacy-receipts-1366x768.png",
+      "web-privacy-receipts-1920x1080.png",
+      "web-records-1366x768.png",
+      "web-capabilities-1366x768.png"
+    ],
+    "plans": [
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "CLARIFY",
+        "source": "DETERMINISTIC_PREFLIGHT"
+      },
+      {
+        "status": "CLARIFY",
+        "source": "DETERMINISTIC_PREFLIGHT"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      }
+    ],
+    "status": "PASS"
+  },
+  "restart": {
+    "transport": "REAL_EDGE_HTTP_QWEN",
+    "phase": "restart",
+    "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+    "checks": {
+      "restart_keeps_session_and_ledger_no_replay": true,
+      "no_backend_credential_in_http_or_dom": true
+    },
+    "screenshots": [],
+    "status": "PASS"
+  },
+  "cases": {
+    "transport": "REAL_EDGE_HTTP_QWEN",
+    "phase": "cases",
+    "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+    "checks": {
+      "a3_registered_aliases_three_chats": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "a3_independent_review_cannot_override": true,
+      "b2_distinct_cases": true,
+      "ambiguous_alias_never_executes": true,
+      "a4_membership_and_histogram": [
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "no_backend_credential_in_http_or_dom": true
+    },
+    "screenshots": [
+      "web-case-privacy-1366x768.png",
+      "web-case-privacy-1920x1080.png"
+    ],
+    "plans": [
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "CLARIFY",
+        "source": "DETERMINISTIC_PREFLIGHT"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      },
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      }
+    ],
+    "status": "PASS"
+  },
+  "fault": {
+    "transport": "REAL_EDGE_HTTP_CONTROLLED_PROVIDER_FAULT",
+    "phase": "fault",
+    "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+    "checks": {
+      "provider_failure_keeps_output_private": true,
+      "no_backend_credential_in_http_or_dom": true
+    },
+    "screenshots": [
+      "web-model-fault-1366x768.png"
+    ],
+    "plans": [
+      {
+        "status": "WAITING_CONFIRMATION",
+        "source": "REAL_LOCAL_QWEN"
+      }
+    ],
+    "status": "PASS"
+  },
+  "mixed_history_negative": {
+    "source": "MedShield-Sprint-Edge-03",
+    "status": "REVIEW",
+    "verification": [
+      {
+        "status": "REFUTED",
+        "reason_code": "DIFFERENT_TRUSTED_ENTITIES"
+      },
+      {
+        "status": "REFUTED",
+        "reason_code": "DIFFERENT_TRUSTED_ENTITIES"
+      }
+    ]
+  },
+  "regressions": {
+    "agent": "560 passed in 100.63s (0:01:40)",
+    "hcpg": "117 passed in 3.98s",
+    "p0": "182 passed in 6.51s",
+    "legacy_frontend": "41 passed in 6.27s",
+    "orchestration_bff_pin": "93 passed in 1.60s",
+    "node": "3 passed",
+    "typecheck_and_vite": "PASS"
+  }
+}

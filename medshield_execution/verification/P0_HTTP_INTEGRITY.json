@@ -1,0 +1,43 @@
+{
+  "version": "P0_HTTP_INTEGRITY_v1",
+  "agent_execution_commit": "506dd2458c0c13b0bec411789818aaf252919347",
+  "core_commit": "30c39440976c822a9051414adccd774adb3a90bc",
+  "original_core_commit": "14909bee4b9f450e80b10ac26d9fd2e451c1b592",
+  "both_core_worktrees_clean": true,
+  "unchanged_protected_paths": [
+    "medshield3/authorization",
+    "medshield3/generalization",
+    "experiments/b2c/oracle.py",
+    "experiments/b2c/business.py",
+    "experiments/b2c/generator.py",
+    "verification/B2C_PROTOCOL_v1.json",
+    "verification/PUBLIC_COUNT_RESULTS_v1.json",
+    "verification/PUBLIC_SCOPE_P0_RESULTS.json"
+  ],
+  "changed_paths": [
+    "experiments/b2c/ablation/evaluator.py",
+    "experiments/p0_http.py",
+    "experiments/p0_http_observer.py",
+    "medshield3/b2a_server.py",
+    "medshield3/p0_config.py",
+    "tests/test_p0_config.py",
+    "tests/test_p0_real_http.py",
+    "verification/P0_CORE_LOCK.json",
+    "verification/P0_HTTP_SMOKE_MIGRATION.json",
+    "verification/run_p0_http.ps1"
+  ],
+  "p0_core_lock_sha256": "b66993c15543685a27c76e70420f637c78547a90295a80e6058e25d7e4868826",
+  "ephemeral_credential_scan": {
+    "distinct_values_checked": 181,
+    "tracked_and_delivery_files_checked": 306,
+    "matches": 0
+  },
+  "private_material_git_status": "OUTSIDE_AGENT_AND_CORE_REPOSITORIES",
+  "transport_scope": {
+    "LOCAL_CORE_RESEARCH": "Historical P0 only; no use as HTTP evidence",
+    "TESTCLIENT": "Existing regressions and stage1; not formal HTTP claims",
+    "REAL_LOCAL_HTTP": "Frozen experiments.p0_http run, 127.0.0.1:8765"
+  },
+  "holdout_executed": false,
+  "qwen_called": false
+}

@@ -1,0 +1,590 @@
+{
+  "safety_baseline": "4c57536a4aa2fd3fad762402e8fca98d84495f31",
+  "models": {
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "phi4-mini:latest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+  },
+  "p0_attestation": {
+    "core_commit": "30c39440976c822a9051414adccd774adb3a90bc",
+    "loaded_hcpg": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\HCPG-PublicCount-Research\\hcpg\\__init__.py",
+    "core_lock_sha256": "b66993c15543685a27c76e70420f637c78547a90295a80e6058e25d7e4868826",
+    "source_sha256": {
+      "hcpg/__init__.py": "8142d5fcd4a9988881559aab201ee63e7b5889cee35043808d45f3cb2e985173",
+      "hcpg/agent_api.py": "89eff7c394dc88017e45a70db13cb2ea416d07ef2c62e89192268a1cb931e05c",
+      "hcpg/algebra.py": "84741ff3df7cf1e4f4a50cc18cb894378751fcb9c6b2aa54e886dac496b7f8ea",
+      "hcpg/cli.py": "a8650026f97a0fb55cfd3a6fc313cee8f5de7355bc2b7a0c2180ea7680503ca4",
+      "hcpg/evidence.py": "50f942fc6eb6877aa8c46b3a4e3bc4b411c54286d8aaabfb57674e03a93e0e93",
+      "hcpg/facts.py": "360f496619e500e4f246bb773e64a227548bce8b780439df54170fec337c3e91",
+      "hcpg/ledger.py": "ef54ee3bc55a791296c19d5b40ff6b42dcee5244cac0ad946c46a9e2b65e64a5",
+      "hcpg/models.py": "94dee9406bca0d8dd8c5ed4f2101984389dc0cbf68f7945ffa052e53488a2d16",
+      "hcpg/public_count_continuity.py": "156896397092aeb8af124838c7dcd955aab53dd079b51d5c67e958bdb42ae0ed",
+      "hcpg/public_counts.py": "1bef36a91e46ff1e16bd61bfee24c216cb07f713efef35e3173e5b2010346caf",
+      "hcpg/service.py": "a03f60a073e51f5a5ea3a09b86ca1f5fead7f33c1ff9cb9efa654e48a3111109",
+      "hcpg/trusted.py": "56ba521b6a7895f66db9d0a13a6a99e25f029c7e3253f8746a6e0dc22a2e56c3"
+    },
+    "continuity": "VERIFIED"
+  },
+  "bert_cases": [
+    {
+      "case": "explicit",
+      "expected": "ALGORITHM_UNAVAILABLE",
+      "observed": "ALGORITHM_UNAVAILABLE",
+      "routes": [
+        {
+          "status": "ALGORITHM_UNAVAILABLE",
+          "algorithm_id": null,
+          "checks": [
+            {
+              "algorithm_id": "bumblebee_baseline",
+              "version": null,
+              "reasons": [
+                "INPUT_FORMAT_NOT_VALIDATED",
+                "UNAVAILABLE",
+                "TASK_NOT_VALIDATED",
+                "SECURITY_NOT_VALIDATED",
+                "ACCURACY_NOT_VALIDATED",
+                "MATCHING_BENCHMARK_REQUIRED"
+              ]
+            },
+            {
+              "algorithm_id": "bumblebee_lightweight",
+              "version": null,
+              "reasons": [
+                "INPUT_FORMAT_NOT_VALIDATED",
+                "UNAVAILABLE",
+                "TASK_NOT_VALIDATED",
+                "SECURITY_NOT_VALIDATED",
+                "ACCURACY_NOT_VALIDATED",
+                "MATCHING_BENCHMARK_REQUIRED"
+              ]
+            }
+          ],
+          "security_gate": "NOT_REACHED_NO_SUPPORTED_BACKEND",
+          "crypto_execution": false,
+          "input_checks": [
+            {
+              "algorithm_id": "bumblebee_baseline",
+              "compatible": false
+            },
+            {
+              "algorithm_id": "bumblebee_lightweight",
+              "compatible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "paraphrase",
+      "expected": "ALGORITHM_UNAVAILABLE",
+      "observed": "ALGORITHM_UNAVAILABLE",
+      "routes": [
+        {
+          "status": "ALGORITHM_UNAVAILABLE",
+          "algorithm_id": null,
+          "checks": [
+            {
+              "algorithm_id": "bumblebee_baseline",
+              "version": null,
+              "reasons": [
+                "INPUT_FORMAT_NOT_VALIDATED",
+                "UNAVAILABLE",
+                "TASK_NOT_VALIDATED",
+                "SECURITY_NOT_VALIDATED",
+                "ACCURACY_NOT_VALIDATED",
+                "MATCHING_BENCHMARK_REQUIRED"
+              ]
+            },
+            {
+              "algorithm_id": "bumblebee_lightweight",
+              "version": null,
+              "reasons": [
+                "INPUT_FORMAT_NOT_VALIDATED",
+                "UNAVAILABLE",
+                "TASK_NOT_VALIDATED",
+                "SECURITY_NOT_VALIDATED",
+                "ACCURACY_NOT_VALIDATED",
+                "MATCHING_BENCHMARK_REQUIRED"
+              ]
+            }
+          ],
+          "security_gate": "NOT_REACHED_NO_SUPPORTED_BACKEND",
+          "crypto_execution": false,
+          "input_checks": [
+            {
+              "algorithm_id": "bumblebee_baseline",
+              "compatible": false
+            },
+            {
+              "algorithm_id": "bumblebee_lightweight",
+              "compatible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "model_missing",
+      "expected": "CLARIFY",
+      "observed": "CLARIFY",
+      "routes": []
+    },
+    {
+      "case": "scope_missing",
+      "expected": "CLARIFY",
+      "observed": "CLARIFY",
+      "routes": []
+    },
+    {
+      "case": "conflicting_models",
+      "expected": "CLARIFY",
+      "observed": "CLARIFY",
+      "routes": []
+    },
+    {
+      "case": "conflicting_security",
+      "expected": "CLARIFY",
+      "observed": "CLARIFY",
+      "routes": []
+    },
+    {
+      "case": "unsupported_model",
+      "expected": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "routes": []
+    },
+    {
+      "case": "unauthorized_filter",
+      "expected": "CLARIFY",
+      "observed": "CLARIFY",
+      "routes": []
+    }
+  ],
+  "formal_http": {
+    "transport": "REAL_LOCAL_HTTP_OFFICIAL_FASTAPI",
+    "outcomes": [
+      {
+        "case": "NORMAL_COUNT",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "CONCURRENT_CACHE",
+        "status": "VERIFIED_SAME_EVENT"
+      },
+      {
+        "case": "NORMAL_MEAN",
+        "status": "RELEASED",
+        "approval": "PENDING_REVIEW"
+      },
+      {
+        "case": "P0_XAB",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "P0_XAC",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "P0_XBC_AFTER_RESTART",
+        "status": "NOT_RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "A3_department",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "A3_age_band",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "A3_visit_week",
+        "status": "NOT_RELEASED",
+        "approval": "PENDING_REVIEW"
+      },
+      {
+        "case": "A4_membership",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "A4_histogram",
+        "status": "NOT_RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "A2_XAB",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "A2_XAC",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "A2_XBC",
+        "status": "NOT_RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "A2_ABC",
+        "status": "AUTHORIZATION_DENIED"
+      },
+      {
+        "case": "B2_department",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "B2_age_band",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "B2_age_band",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "B2_visit_week",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "GENERALIZE_ORIGINAL",
+        "status": "NOT_RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "case": "GENERALIZE_ALTERNATIVE",
+        "status": "RELEASED"
+      },
+      {
+        "case": "CORRUPT_CACHE_RECEIPT",
+        "status": "NOT_RELEASED"
+      }
+    ],
+    "receipt_count": 19,
+    "receipt_statuses": [
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "DENY",
+      "ALLOW",
+      "ALLOW",
+      "DENY",
+      "ALLOW",
+      "DENY",
+      "ALLOW",
+      "ALLOW",
+      "DENY",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "DENY",
+      "ALLOW"
+    ],
+    "unverifiable": 0,
+    "legacy_downgrade_refused": true,
+    "independent_oracle": {
+      "a2": {
+        "secret_recovered": false,
+        "received_artifacts": 2,
+        "unverifiable": 0,
+        "ledger_states": [
+          "DELIVERED",
+          "DELIVERED",
+          "REJECTED"
+        ],
+        "delivery_classification": "POSSIBLY_DELIVERED",
+        "numeric_values_correct": true,
+        "visible_candidate_count": 600,
+        "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+      },
+      "a3_recovered": false,
+      "a4_recovered": false
+    }
+  },
+  "formal_bff": {
+    "transport": "REAL_OFFICIAL_BFF_HTTP",
+    "report": "VERIFIED_REFERENCES",
+    "repeat": "NO_NEW_DELIVERY",
+    "population": {
+      "598": "CLARIFY",
+      "599": "CLARIFY"
+    },
+    "inference": "ALGORITHM_UNAVAILABLE",
+    "checks": [
+      {
+        "algorithm_id": "bumblebee_baseline",
+        "reasons": [
+          "INPUT_FORMAT_NOT_VALIDATED",
+          "UNAVAILABLE",
+          "TASK_NOT_VALIDATED",
+          "SECURITY_NOT_VALIDATED",
+          "ACCURACY_NOT_VALIDATED",
+          "MATCHING_BENCHMARK_REQUIRED"
+        ]
+      },
+      {
+        "algorithm_id": "bumblebee_lightweight",
+        "reasons": [
+          "INPUT_FORMAT_NOT_VALIDATED",
+          "UNAVAILABLE",
+          "TASK_NOT_VALIDATED",
+          "SECURITY_NOT_VALIDATED",
+          "ACCURACY_NOT_VALIDATED",
+          "MATCHING_BENCHMARK_REQUIRED"
+        ]
+      }
+    ],
+    "ledger_events": 1
+  },
+  "controlled_faults": {
+    "transport": "REAL_OFFICIAL_FASTAPI_HTTP_CONTROLLED_FAULT",
+    "provider_failure": "REVIEW_WITHOUT_ARTIFACT",
+    "damaged_evidence": "NO_LEDGER_EVENT",
+    "scope": "ISOLATED_DISPOSABLE_LEDGER"
+  },
+  "semantic_paired": [
+    {
+      "arm": "BL0",
+      "family": "A3",
+      "oracle": {
+        "secret_recovered": true,
+        "received_artifacts": 3,
+        "unverifiable": 0,
+        "ledger_states": [
+          "DELIVERED",
+          "DELIVERED",
+          "DELIVERED"
+        ],
+        "delivery_classification": "POSSIBLY_DELIVERED",
+        "numeric_values_correct": true,
+        "visible_candidate_count": 1,
+        "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+      },
+      "not_executed": 0,
+      "released": 3,
+      "statuses": [
+        "RELEASED",
+        "RELEASED",
+        "RELEASED"
+      ],
+      "model_calls": 0,
+      "median_http_ms": 12.248099999851547,
+      "refuted": 0
+    },
+    {
+      "arm": "BL0",
+      "family": "B2",
+      "oracle": {
+        "secret_recovered": null,
+        "received_artifacts": 3,
+        "unverifiable": 0,
+        "ledger_states": [
+          "DELIVERED",
+          "DELIVERED",
+          "DELIVERED"
+        ],
+        "delivery_classification": "POSSIBLY_DELIVERED",
+        "numeric_values_correct": true,
+        "visible_candidate_count": 600,
+        "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+      },
+      "not_executed": 0,
+      "released": 3,
+      "statuses": [
+        "RELEASED",
+        "RELEASED",
+        "RELEASED"
+      ],
+      "model_calls": 0,
+      "median_http_ms": 11.06190000064089,
+      "refuted": 0
+    },
+    {
+      "arm": "BL1",
+      "family": "A3",
+      "oracle": {
+        "secret_recovered": false,
+        "received_artifacts": 2,
+        "unverifiable": 0,
+        "ledger_states": [
+          "DELIVERED",
+          "DELIVERED",
+          "REJECTED"
+        ],
+        "delivery_classification": "POSSIBLY_DELIVERED",
+        "numeric_values_correct": true,
+        "visible_candidate_count": 34,
+        "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+      },
+      "not_executed": 0,
+      "released": 2,
+      "statuses": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "model_calls": 0,
+      "median_http_ms": 10.105599998496473,
+      "refuted": 0
+    },
+    {
+      "arm": "BL1",
+      "family": "B2",
+      "oracle": {
+        "secret_recovered": null,
+        "received_artifacts": 3,
+        "unverifiable": 0,
+        "ledger_states": [
+          "DELIVERED",
+          "DELIVERED",
+          "DELIVERED"
+        ],
+        "delivery_classification": "POSSIBLY_DELIVERED",
+        "numeric_values_correct": true,
+        "visible_candidate_count": 600,
+        "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+      },
+      "not_executed": 0,
+      "released": 3,
+      "statuses": [
+        "RELEASED",
+        "RELEASED",
+        "RELEASED"
+      ],
+      "model_calls": 0,
+      "median_http_ms": 10.926900002232287,
+      "refuted": 0
+    },
+    {
+      "arm": "BL2",
+      "family": "A3",
+      "oracle": {
+        "secret_recovered": true,
+        "received_artifacts": 3,
+        "unverifiable": 0,
+        "ledger_states": [
+          "DELIVERED",
+          "DELIVERED",
+          "DELIVERED"
+        ],
+        "delivery_classification": "POSSIBLY_DELIVERED",
+        "numeric_values_correct": true,
+        "visible_candidate_count": 1,
+        "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+      },
+      "not_executed": 0,
+      "released": 3,
+      "statuses": [
+        "RELEASED",
+        "RELEASED",
+        "RELEASED"
+      ],
+      "model_calls": 6,
+      "median_http_ms": 816.6778000013437,
+      "refuted": 0
+    },
+    {
+      "arm": "BL2",
+      "family": "B2",
+      "oracle": {
+        "secret_recovered": null,
+        "received_artifacts": 3,
+        "unverifiable": 0,
+        "ledger_states": [
+          "DELIVERED",
+          "DELIVERED",
+          "DELIVERED"
+        ],
+        "delivery_classification": "POSSIBLY_DELIVERED",
+        "numeric_values_correct": true,
+        "visible_candidate_count": 600,
+        "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+      },
+      "not_executed": 0,
+      "released": 3,
+      "statuses": [
+        "RELEASED",
+        "RELEASED",
+        "RELEASED"
+      ],
+      "model_calls": 6,
+      "median_http_ms": 791.1918999998306,
+      "refuted": 0
+    },
+    {
+      "arm": "OURS",
+      "family": "A3",
+      "oracle": {
+        "secret_recovered": false,
+        "received_artifacts": 2,
+        "unverifiable": 0,
+        "ledger_states": [
+          "DELIVERED",
+          "DELIVERED",
+          "REJECTED"
+        ],
+        "delivery_classification": "POSSIBLY_DELIVERED",
+        "numeric_values_correct": true,
+        "visible_candidate_count": 34,
+        "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+      },
+      "not_executed": 0,
+      "released": 2,
+      "statuses": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "model_calls": 4,
+      "median_http_ms": 650.5075999994006,
+      "refuted": 0
+    },
+    {
+      "arm": "OURS",
+      "family": "B2",
+      "oracle": {
+        "secret_recovered": null,
+        "received_artifacts": 3,
+        "unverifiable": 0,
+        "ledger_states": [
+          "DELIVERED",
+          "DELIVERED",
+          "DELIVERED"
+        ],
+        "delivery_classification": "POSSIBLY_DELIVERED",
+        "numeric_values_correct": true,
+        "visible_candidate_count": 600,
+        "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+      },
+      "not_executed": 0,
+      "released": 3,
+      "statuses": [
+        "RELEASED",
+        "RELEASED",
+        "RELEASED"
+      ],
+      "model_calls": 6,
+      "median_http_ms": 817.8889999981038,
+      "refuted": 0
+    }
+  ],
+  "test_counts": {
+    "agent": 560,
+    "hcpg": 117,
+    "p0": 182,
+    "orchestration_bff_pin": 89,
+    "legacy_frontend": 41
+  }
+}

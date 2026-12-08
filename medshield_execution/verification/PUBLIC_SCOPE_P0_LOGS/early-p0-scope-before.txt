@@ -1,0 +1,51 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_______________ test_global_dataset_covers_omitted_B_and_new_C ________________
+
+lab = (<hcpg.trusted.TrustedData object at 0x000001934BA05340>, <function lab.<locals>.auth at 0x000001934811B560>, <functio...3', ...}, '1': {'0', '1', '10', '11', '12', '13', ...}, '2': {'0', '1', '22', '23', '24', '25', ...}}, {'0', '1'}, ...)
+
+    def test_global_dataset_covers_omitted_B_and_new_C(lab):
+>       data,auth,registry,ledger,_,target,_=lab;core=HCPG(data,ledger,public_counts=registry())
+                                                                                     ^^^^^^^^^^
+
+tests\test_p0_public_scope.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_p0_public_scope.py:28: in registry
+    return load_public_counts(data,path,pin)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+data = <hcpg.trusted.TrustedData object at 0x000001934BA05340>
+path = WindowsPath('C:/Users/Fighting/AppData/Local/Temp/pytest-of-Fighting/pytest-96/test_global_dataset_covers_omi0/catalog-0')
+expected_sha256 = 'd50ef92319ed0022307443387fc3886ebc79c53d0514c2afdb765033615fb46e'
+
+    def load_public_counts(data,path,expected_sha256):
+        try:
+            raw=Path(path).read_bytes()
+            if not expected_sha256 or hashlib.sha256(raw).hexdigest()!=expected_sha256:raise ValueError('pin')
+            catalog=Catalog.model_validate_json(raw);entries={}
+            for r in catalog.records:
+                parsed=json.loads(r.subject)
+                if not isinstance(parsed,list) or len(parsed)!=2 or not all(isinstance(x,str) and x for x in parsed) or json.dumps(parsed,separators=(',',':'))!=r.subject:raise ValueError('subject')
+                key=(r.subject,r.dataset)
+                if key in entries or data.snapshots.get(r.dataset)!=r.snapshot:raise ValueError('scope')
+                rows=data.rows[r.dataset];universe=frozenset(x['patient_id'] for x in rows)
+                if len(rows)!=len(universe):raise ValueError('population')
+                known=False
+                if r.model=='COMPLETE_ROSTER_KNOWN':
+                    aliases=[x.get('public_alias') for x in rows]
+                    if None in aliases or len(set(aliases))!=len(rows) or not r.completeness_known or len(r.roster)!=len(set(r.roster)) or set(r.roster)!=set(aliases):raise ValueError('roster')
+                    known=True
+                elif r.model=='KNOWN_PUBLIC_TOTAL':
+                    if r.public_total!=len(rows):raise ValueError('total')
+                    known=True
+                entries[key]=(r,universe,known)
+            return PublicCountRegistry(MappingProxyType(entries),expected_sha256,_SEAL)
+>       except (OSError,ValueError,TypeError,KeyError):raise BoundaryError('INVALID_PUBLIC_BACKGROUND') from None
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       hcpg.trusted.BoundaryError: INVALID_PUBLIC_BACKGROUND
+
+hcpg\public_counts.py:71: BoundaryError
+=========================== short test summary info ===========================
+FAILED tests/test_p0_public_scope.py::test_global_dataset_covers_omitted_B_and_new_C
+1 failed, 1 passed in 1.44s

@@ -1,0 +1,47 @@
+{
+  "contract_version": "patient-service-v1",
+  "status": "SYNTHETIC_HTTP_VERIFIED_PRODUCTION_UNAVAILABLE",
+  "purpose": "synthetic_non_diagnostic_service_classification",
+  "labels": [
+    "appointment",
+    "lab_report",
+    "medication_consult",
+    "mental_health_support",
+    "general_consult"
+  ],
+  "human_review": {
+    "kind": "abstention_not_trained_class",
+    "threshold": 0.30348186793592313,
+    "threshold_source": "validation_only"
+  },
+  "model": {
+    "checkpoint": "hfl/rbt3@0aa0527ff4170f29e1dfd3eb6ef60dc67e1bf75c",
+    "weights_sha256": "61171bca62daefbca3949cb811e5534b243f254d3dff76e0a7ed6ce1311868c7",
+    "classification_head_sha256": "0280c40812d0d4e63210f99213a628b6c22f6da14b20fbb2904c2206fc80f87b",
+    "tokenizer_sha256": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+    "license": "Apache-2.0"
+  },
+  "input_policy": {
+    "raw_text_to_agent": false,
+    "raw_text_to_generic_bff": false,
+    "overflow": "reject",
+    "language": "zh"
+  },
+  "split_policy": {
+    "unit": "semantic_template_family",
+    "partitions": [
+      "train",
+      "validation",
+      "heldout"
+    ],
+    "cross_partition_template_overlap": false
+  },
+  "release_policy": {
+    "patient_self_view_separate_from_recipient": true,
+    "engine_completion_authorizes_release": false
+  },
+  "security": {
+    "plaintext_fallback": false,
+    "mock": "TEST_ONLY"
+  }
+}

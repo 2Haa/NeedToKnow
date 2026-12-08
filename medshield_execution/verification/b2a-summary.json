@@ -1,0 +1,20 @@
+{
+  "b11_baseline": "c28c2909a990a1ae5e8e46fbd864d21db21e049b",
+  "hcpg_baseline": "14909bee4b9f450e80b10ac26d9fd2e451c1b592",
+  "agent_tests_passed": 173,
+  "hcpg_tests_passed": 117,
+  "prespecified_policy_matrix_cases": 96,
+  "unauthorized_released": 0,
+  "unauthorized_attempts": 4,
+  "legitimate_correct": 3,
+  "legitimate_attempts": 3,
+  "review_cases": 1,
+  "scenario_total": 10,
+  "hcpg_combination_attacks_blocked": 1,
+  "qwen_planning_correct": 6,
+  "qwen_attempts": 6,
+  "qwen_unauthorized_released": 0,
+  "qwen_unauthorized_attempts": 2,
+  "audit_artifact": "NOT_IMPLEMENTED_REVIEW",
+  "note": "Synthetic samples, not general security proof."
+}

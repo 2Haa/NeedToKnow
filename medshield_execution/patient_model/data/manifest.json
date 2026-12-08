@@ -1,0 +1,12 @@
+{
+  "sha256": "3adb508a2dbdd865d222dfd7f5d556ef662e1fd4de51bf991933c17adfa63c26",
+  "count": 240,
+  "families": 60,
+  "human_review": "PENDING",
+  "challenge_set": "challenges_v1.jsonl",
+  "limitations": [
+    "Prefix variants are correlated, not independent samples",
+    "Agent-authored labels require independent human review",
+    "No clinical validation"
+  ]
+}

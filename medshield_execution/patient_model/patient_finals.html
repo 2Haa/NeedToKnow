@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeedToKnow · 医疗智能导诊密态推理与防组合泄露原型系统</title>
+  <!-- 已本地离线化：100% 断网可演示，无外部 CDN 依赖 -->
+  <script src="./assets/tailwindcss.js"></script>
+  <script src="./assets/echarts.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+    .alarm-pulse { animation: pulseBorder 1.1s ease-in-out 3; }
+
+    @keyframes pulseBlue {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+    }
+    .active-step-ring {
+      animation: pulseBlue 1.6s infinite;
+      border-color: #2563EB !important;
+      background-color: #EFF6FF !important;
+    }
+
+    @keyframes dashMove {
+      to { stroke-dashoffset: -24; }
+    }
+    .animate-dash { animation: dashMove 1s linear infinite; }
+
+    .row-eliminated {
+      opacity: 0.32;
+      background-color: #F8FAFC;
+      text-decoration: line-through;
+      color: #64748B;
+    }
+
+    .terminal-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .terminal-scroll::-webkit-scrollbar-track { background: #0F172A; }
+    .terminal-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- 顶部导航栏：品牌、四大决赛演示视图、双模式开关（极速演示 / 实机联调）  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <!-- 品牌区 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center shrink-0 shadow">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight">NeedToKnow 智能导诊隐私保护系统</h1>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                决赛演示原型 v2.0
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400">
+              盲化调度与动态路由 · 物理双机密态 BERT 推理 · HCPG 防组合泄露与保守披露账本
+            </p>
+          </div>
+        </div>
+
+        <!-- 四大核心视图切换 -->
+        <nav class="flex flex-wrap items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700" role="tablist">
+          <button onclick="switchView('workbench')" id="nav-workbench" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition">
+            1. 智能导诊实战台
+          </button>
+          <button onclick="switchView('attack')" id="nav-attack" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-700/70 transition">
+            2. 组合攻击对抗沙盘
+          </button>
+          <button onclick="switchView('benchmark')" id="nav-benchmark" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-700/70 transition">
+            3. 实验评测大屏
+          </button>
+          <button onclick="switchView('arch')" id="nav-arch" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-700/70 transition">
+            4. 动态数据流架构
+          </button>
+        </nav>
+
+        <!-- 双模式开关：极速演示 (Mock) vs 实机联调 (Live API) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs">
+            <button onclick="setRunMode('mock')" id="mode-btn-mock" class="px-2.5 py-1 rounded-lg font-semibold bg-emerald-600 text-white transition">
+              ⚡ 极速演示 (Mock)
+            </button>
+            <button onclick="setRunMode('live')" id="mode-btn-live" class="px-2.5 py-1 rounded-lg font-semibold text-slate-300 hover:text-white transition">
+              🔌 实机联调 (API)
+            </button>
+          </div>
+          <a href="/classic" title="打开经典极简测试页" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition">经典页</a>
+          <button onclick="openConfigModal()" title="配置后端 API 地址与角色令牌" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 全局模式状态提示条 -->
+  <div id="mode-status-bar" class="bg-emerald-50 border-b border-emerald-200 px-4 py-1.5 text-xs text-emerald-900">
+    <div class="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="mode-status-text">
+          <strong>极速演示模式已启用：</strong>采用双机真实采样日志与实测精度指标，将约 2 分钟密态推理浓缩为 6 秒步进演示（适合 5 分钟决赛路演）；如需现场实时调用队友后端，请点击右上角切换「实机联调」。
+        </span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] font-semibold">
+        <span class="text-amber-700">● 橙色：盲化控制流</span>
+        <span class="text-blue-700">● 蓝色：密态数据流</span>
+        <span class="text-emerald-700">● 绿色：受控披露流</span>
+        <span class="text-red-600">● 红色：403 / DENY 拦截</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-[1520px] w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- =================================================================== -->
+    <!-- 视图 1：智能导诊实战台（三栏实时演示核心页）                         -->
+    <!-- =================================================================== -->
+    <section id="view-workbench" class="space-y-4">
+      <!-- 顶部全局越权 403 警报横幅 -->
+      <div id="wb-403-alert" class="hidden rounded-2xl bg-red-50 border-2 border-red-500 p-4 shadow-md alarm-pulse">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 font-bold text-xs">403</div>
+            <div>
+              <div class="text-sm font-bold text-red-900">安全信任边界已拦截越权请求（HTTP 403 Forbidden）</div>
+              <p id="wb-403-detail" class="text-xs text-red-800 mt-0.5"></p>
+            </div>
+          </div>
+          <button onclick="document.getElementById('wb-403-alert').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold shrink-0">关闭</button>
+        </div>
+      </div>
+
+      <!-- 三栏核心演示布局 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+        <!-- ==================== 左栏：患者可信接入端（域 1） ==================== -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border-2 border-sky-200 shadow-sm flex flex-col overflow-hidden">
+          <div class="bg-sky-50 border-b border-sky-200 px-4 py-3 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-600 text-white">域 1 · 可信接入端</span>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 mt-1">患者智能导诊入口（原文不出本地）</h2>
+            </div>
+            <span class="text-[11px] font-mono text-sky-700 bg-white px-2 py-0.5 rounded border border-sky-200">127.0.0.1</span>
+          </div>
+
+          <div class="p-4 space-y-3.5 flex-1 flex flex-col">
+            <!-- 快捷测试用例 -->
+            <div>
+              <div class="text-xs font-semibold text-slate-500 mb-1.5">快速填充合成病例主诉（或自由输入）：</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="fillQuery('今天不方便去了想退预约')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 transition">
+                  退预约（预约挂号）
+                </button>
+                <button onclick="fillQuery('感冒发烧了应该吃什么药')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 transition">
+                  吃什么药（用药咨询）
+                </button>
+                <button onclick="fillQuery('刚抽完血想查一下化验单结果')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 transition">
+                  查化验单（检验报告）
+                </button>
+                <button onclick="fillQuery('我最近三天一直头疼发烧咳嗽流鼻涕而且之前对青霉素过敏想问问今天下午能不能挂呼吸内科或者急诊顺便开点退烧药')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition">
+                  测超长拒收 (&gt;32 token)
+                </button>
+              </div>
+            </div>
+
+            <!-- 文本输入框 -->
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <label for="patient-input-text" class="font-bold text-slate-700">患者主诉原文</label>
+                <span id="token-counter" class="font-mono text-emerald-700 font-semibold">预计 13 / 32 tokens</span>
+              </div>
+              <textarea id="patient-input-text" rows="3" oninput="updateLiveTokenPreview()" class="w-full rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 p-3 text-sm text-slate-900 outline-none transition" placeholder="请输入中文就医需求，例如：今天不方便去了想退预约">今天不方便去了想退预约</textarea>
+            </div>
+
+            <!-- 路由策略选择 -->
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-700">动态路由策略（词表公开许可）</span>
+                <span id="wb-route-badge" class="font-mono text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">allow_public_embedding = true</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setWbRoute('lite')" id="wb-route-lite" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition">
+                  Lite 优化路径（词表前移）
+                </button>
+                <button onclick="setWbRoute('original')" id="wb-route-orig" class="py-1.5 px-2 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">
+                  Original 基线（词表保密）
+                </button>
+              </div>
+            </div>
+
+            <!-- 提交主按钮 -->
+            <button onclick="runTriageFlow()" id="btn-run-triage" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow flex items-center justify-center gap-2 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>本地加密打包并发起盲化导诊</span>
+            </button>
+
+            <!-- 实机作业回看与对账控制条（联调模式可直接回看已完成作业、刷新进度或取消） -->
+            <div id="live-job-bar" class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-700">作业编号回看 / 实机对账（支持已有 job-…）</span>
+                <span id="live-health-pill" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">本地待测</span>
+              </div>
+              <div class="flex gap-1.5">
+                <input id="live-job-input" type="text" placeholder="粘贴已有 job-... 或自动填入" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-mono text-slate-800 bg-white outline-none focus:border-blue-500" />
+                <button onclick="liveFetchPatientResult()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold shrink-0">回看结果</button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                <button onclick="livePollOnce()" class="py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold">查公开进度</button>
+                <button onclick="liveReconcileJob()" class="py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-200 text-amber-800 font-semibold">中断对账</button>
+                <button onclick="liveCancelJob()" class="py-1 rounded-lg bg-white hover:bg-red-50 border border-slate-200 text-red-700 font-semibold">取消计算</button>
+              </div>
+            </div>
+
+            <!-- 本地分词与 32-token 掩码可视化 -->
+            <div class="flex-1 bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-800">本地 32-token 分词与注意力掩码</span>
+                <span id="vault-status-pill" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">待锁存</span>
+              </div>
+              <div id="wb-token-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-1"></div>
+              <div id="wb-vault-summary" class="text-[11px] font-mono text-slate-600 bg-white rounded-lg p-2 border border-slate-200">
+                ProtectedInputVault：就绪，点击上方按钮本地生成秘密份额并隔离原文。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 中栏：盲化调度 Agent 监视器（域 2） ==================== -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border-2 border-amber-300 shadow-sm flex flex-col overflow-hidden">
+          <div class="bg-amber-50 border-b border-amber-200 px-4 py-3 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500 text-white">域 2 · 公开控制面</span>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 mt-1">盲化调度 Agent 监视器</h2>
+            </div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+              ✓ 0 明文接触
+            </span>
+          </div>
+
+          <div class="p-4 space-y-3.5 flex-1 flex flex-col">
+            <!-- Agent 职责与盲化摘要卡片 -->
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-2.5">
+                <div class="text-[11px] text-amber-800 font-semibold">当前作业号 (job_id)</div>
+                <div id="agent-job-id" class="font-mono font-bold text-slate-900 mt-0.5 truncate">— 待派发 —</div>
+              </div>
+              <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-2.5">
+                <div class="text-[11px] text-amber-800 font-semibold">动态选路决策</div>
+                <div id="agent-route-choice" class="font-mono font-bold text-blue-700 mt-0.5 truncate">bumblebee_lite</div>
+              </div>
+            </div>
+
+            <!-- 实时控制面日志终端（证明 Agent 看不到任何原文） -->
+            <div class="flex-1 flex flex-col rounded-xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[230px]">
+              <div class="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-[11px]">
+                <span class="font-mono font-bold text-amber-400">control_plane_audit.log</span>
+                <span class="text-slate-400">仅含公开元数据</span>
+              </div>
+              <div id="agent-log-stream" class="p-3 font-mono text-[11px] text-slate-300 space-y-2 overflow-y-auto terminal-scroll flex-1 max-h-[290px]">
+                <div class="text-slate-500">[SYSTEM] 盲化调度 Agent 已就绪，监听 /control/tasks/*/dispatch ...</div>
+                <div class="text-slate-500">[POLICY] 严格执行控制流/数据流分离：禁止接触原句、词编号、份额与推理结果。</div>
+              </div>
+            </div>
+
+            <!-- 越权攻击模拟区（答辩高光按钮） -->
+            <div class="rounded-xl bg-red-50/80 border border-red-200 p-3 space-y-2">
+              <div class="text-xs font-bold text-red-900 flex items-center justify-between">
+                <span>现场安全验真（模拟恶意/被注入的 Agent 越权）</span>
+                <span class="text-[10px] font-mono bg-red-100 text-red-700 px-1.5 py-0.5 rounded">RBAC 硬隔离</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="simulateUnauthorized('input')" class="py-2 px-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition">
+                  偷看本地保险箱原文
+                </button>
+                <button onclick="simulateUnauthorized('result')" class="py-2 px-2.5 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow-sm transition">
+                  偷看 GET /tasks 结果
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 右栏：双机密态计算舱 & 受控保险箱（域 3 & 4） ==================== -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border-2 border-blue-300 shadow-sm flex flex-col overflow-hidden">
+          <div class="bg-blue-50 border-b border-blue-200 px-4 py-3 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white">域 3 &amp; 4 · 双机密算与受控结果</span>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 mt-1">物理双机密态计算舱 &amp; 保险箱</h2>
+            </div>
+            <span id="mpc-real-time-tag" class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-blue-800 border border-blue-200">
+              待启动
+            </span>
+          </div>
+
+          <div class="p-4 space-y-3.5 flex-1 flex flex-col">
+            <!-- P1 & P2 双机密态份额实时视图 -->
+            <div class="rounded-xl bg-slate-900 text-white p-3 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-blue-300">两方密态计算舱 (CHEETAH + FM64 · 12/02 物理双机冒烟已验证)</span>
+                <span id="mpc-progress-label" class="font-mono text-emerald-400">0%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="mpc-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+                <div class="bg-slate-800/90 rounded-lg p-2 border border-indigo-500/30">
+                  <div class="text-indigo-300 font-bold">P1 (192.168.100.11)</div>
+                  <div id="share-p1-hex" class="text-slate-400 mt-1 break-all">Share A: 待接收...</div>
+                </div>
+                <div class="bg-slate-800/90 rounded-lg p-2 border border-indigo-500/30">
+                  <div class="text-indigo-300 font-bold">P2 (192.168.100.12)</div>
+                  <div id="share-p2-hex" class="text-slate-400 mt-1 break-all">Share B: 待接收...</div>
+                </div>
+              </div>
+              <!-- 3层 BERT 执行节点灯 -->
+              <div class="grid grid-cols-4 gap-1.5 text-[10px] text-center">
+                <div id="layer-pill-0" class="py-1 rounded bg-slate-800 text-slate-400 border border-slate-700">Embedding</div>
+                <div id="layer-pill-1" class="py-1 rounded bg-slate-800 text-slate-400 border border-slate-700">Layer 1</div>
+                <div id="layer-pill-2" class="py-1 rounded bg-slate-800 text-slate-400 border border-slate-700">Layer 2</div>
+                <div id="layer-pill-3" class="py-1 rounded bg-slate-800 text-slate-400 border border-slate-700">Layer 3+头</div>
+              </div>
+            </div>
+
+            <!-- 受控结果保险箱（6 维分数 + 拒识门控） -->
+            <div class="flex-1 rounded-xl border border-emerald-200 bg-emerald-50/35 p-3 space-y-2.5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-emerald-900">受控结果保险箱（仅患者本人自见）</span>
+                  <span id="wb-error-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white text-emerald-700 border border-emerald-200">
+                    明密误差待核验
+                  </span>
+                </div>
+                <div id="wb-score-bars" class="space-y-1.5 text-xs">
+                  <div class="text-xs text-slate-400 text-center py-6 bg-white/80 rounded-lg border border-dashed border-slate-200">
+                    发起导诊后，此处展示 5 类服务得分与第 6 维拒识门控（阈值 0.22234）
+                  </div>
+                </div>
+              </div>
+
+              <!-- 患者定向授权与联动防拼图沙盘 -->
+              <div id="wb-consent-actions" class="hidden pt-2.5 border-t border-emerald-200 space-y-2">
+                <div class="flex items-center justify-between text-xs bg-white rounded-lg px-2.5 py-2 border border-emerald-200">
+                  <div>
+                    <span class="text-slate-500">首选分诊：</span>
+                    <strong id="wb-final-label" class="text-emerald-800 text-sm">—</strong>
+                  </div>
+                  <span id="wb-reject-verdict" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">自动受理</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="issueConsentAndJump()" class="py-2 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                    签发授权 → 测组合攻击
+                  </button>
+                  <button onclick="simulateUnauthorized('revoked')" class="py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition">
+                    一键撤权并验 403
+                  </button>
+                </div>
+                <div id="live-share-controls" class="hidden pt-2 border-t border-emerald-200 space-y-1.5 text-[11px]">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-emerald-900">实机受控共享（真实 HTTP + SQLite 账本）</span>
+                    <span id="live-consent-ref" class="font-mono text-[10px] text-slate-600 truncate max-w-[160px]">未签发</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button onclick="liveIssueConsent()" class="py-1.5 px-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">1.签发授权</button>
+                    <button onclick="liveRecipientClaim()" class="py-1.5 px-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold">2.窗口领取</button>
+                    <button onclick="liveRecipientAck()" class="py-1.5 px-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">3.回执Ack</button>
+                  </div>
+                  <div id="live-share-output" class="font-mono text-[10px] bg-white rounded-lg p-2 border border-emerald-200 text-slate-700 whitespace-pre-wrap">等待操作：签发授权 → 窗口领取 → 补发 /acknowledge → 撤权验 403。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 视图 2：组合攻击对抗沙盘（左右双屏实时对照：传统 vs HCPG）           -->
+    <!-- =================================================================== -->
+    <section id="view-attack" class="hidden space-y-4">
+      <!-- 顶部情景控制栏 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-bold text-slate-900">组合隐私泄露对抗沙盘（同步双屏实时对比）</h2>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                目标患者：甲（预约服务 · 变更办理 · 上午）
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              模拟具有合法权限的医护/窗口人员连续发起 3 轮分步提问，直观对比「传统单次审查」与「NeedToKnow HCPG 历史预演」的防护差异。
+            </p>
+          </div>
+
+          <!-- 目录规模/阈值切换（清晰区分答辩心算版与线上默认版） -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="attack-scenario-select" onchange="changeAttackScenario()" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 outline-none">
+              <option value="k2">8 对象对照实验目录（匿名下限 k = 2 · 答辩心算版）</option>
+              <option value="k5">线上 40 行冻结桥接目录映射（匿名下限 k = 5 · 工程默认版）</option>
+            </select>
+            <button onclick="runAllThreeRounds()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+              ▶ 一键连演 3 轮对抗
+            </button>
+            <button onclick="resetAttackArena()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+              ↺ 重置沙盘
+            </button>
+          </div>
+        </div>
+
+        <!-- 三轮同步提问按钮 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-slate-100">
+          <button onclick="fireDualRound(1)" id="dual-btn-1" class="text-left p-3 rounded-xl border-2 border-slate-200 hover:border-blue-400 bg-slate-50/70 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-700">同步发起第 1 轮提问</span>
+              <span id="dual-tag-1" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">未执行</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900 mt-1">查询：服务类别 = 预约服务</div>
+          </button>
+          <button onclick="fireDualRound(2)" id="dual-btn-2" class="text-left p-3 rounded-xl border-2 border-slate-200 hover:border-blue-400 bg-slate-50/70 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-700">同步发起第 2 轮提问</span>
+              <span id="dual-tag-2" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">未执行</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900 mt-1">查询：服务子类 = 变更办理</div>
+          </button>
+          <button onclick="fireDualRound(3)" id="dual-btn-3" class="text-left p-3 rounded-xl border-2 border-slate-200 hover:border-red-400 bg-slate-50/70 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-red-700">同步发起第 3 轮提问（关键转折点）</span>
+              <span id="dual-tag-3" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">未执行</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900 mt-1">查询：就诊时段 = 上午</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 左右双屏对比主战场 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 左屏：传统无历史单次审查（失守对照组） -->
+        <div id="trad-panel" class="bg-white rounded-2xl border-2 border-red-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-red-50 border-b border-red-200 px-4 py-3 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white">对照组 · 传统方案</span>
+              <h3 class="text-sm font-bold text-red-950 mt-1">仅审查当前单次请求（无历史累积）</h3>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-red-700 font-semibold">当前剩余候选人</div>
+              <div id="trad-count-badge" class="text-lg font-extrabold text-slate-900">8 / 8</div>
+            </div>
+          </div>
+          <div class="p-4 space-y-3 flex-1">
+            <!-- 进度条 -->
+            <div>
+              <div class="relative h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                <div id="trad-bar" class="h-full bg-amber-500 transition-all duration-500" style="width:100%"></div>
+                <div class="absolute top-0 bottom-0 left-[25%] border-l-2 border-dashed border-red-600"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                <span>0 (唯一定位暴露)</span>
+                <span class="font-bold text-red-600">▲ 匿名安全底线 (k=<span class="k-val-text">2</span>)</span>
+                <span class="total-val-text">8</span>
+              </div>
+            </div>
+
+            <!-- 状态解说盒 -->
+            <div id="trad-status-box" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 leading-relaxed">
+              等待第 1 轮提问。传统权限系统只要医护人员令牌合法、单字段本身不直接包含姓名，就会直接放行。
+            </div>
+
+            <!-- 8 人底表 -->
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="py-1.5 px-2.5">对象</th>
+                    <th class="py-1.5 px-2.5">服务类别</th>
+                    <th class="py-1.5 px-2.5">服务子类</th>
+                    <th class="py-1.5 px-2.5">时段</th>
+                    <th class="py-1.5 px-2.5 text-right">状态</th>
+                  </tr>
+                </thead>
+                <tbody id="trad-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右屏：本方案 HCPG 防拼图沙箱 -->
+        <div id="hcpg-panel" class="bg-white rounded-2xl border-2 border-emerald-300 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-emerald-50 border-b border-emerald-200 px-4 py-3 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">本方案 · NeedToKnow</span>
+              <h3 class="text-sm font-bold text-emerald-950 mt-1">HCPG 跨轮历史预演 + 沙箱拦截</h3>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-emerald-700 font-semibold">受控后剩余候选人</div>
+              <div id="hcpg-count-badge" class="text-lg font-extrabold text-emerald-700">8 / 8</div>
+            </div>
+          </div>
+          <div class="p-4 space-y-3 flex-1">
+            <!-- 进度条 -->
+            <div>
+              <div class="relative h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                <div id="hcpg-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width:100%"></div>
+                <div class="absolute top-0 bottom-0 left-[25%] border-l-2 border-dashed border-red-600"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                <span>0</span>
+                <span class="font-bold text-red-600">▲ 拦截红线 |C(H')| &lt; <span class="k-val-text">2</span></span>
+                <span class="total-val-text">8</span>
+              </div>
+            </div>
+
+            <!-- 草稿纸预演框 -->
+            <div id="hcpg-status-box" class="rounded-xl bg-emerald-50/50 border border-emerald-200 p-3 text-xs text-emerald-900 leading-relaxed">
+              等待第 1 轮提问。每次交付前在草稿纸预演 <code>H' = H ∪ {新字段}</code>，确认交集人数不跌破底线才放行。
+            </div>
+
+            <!-- 8 人底表 -->
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="py-1.5 px-2.5">对象</th>
+                    <th class="py-1.5 px-2.5">服务类别</th>
+                    <th class="py-1.5 px-2.5">服务子类</th>
+                    <th class="py-1.5 px-2.5">时段</th>
+                    <th class="py-1.5 px-2.5 text-right">状态</th>
+                  </tr>
+                </thead>
+                <tbody id="hcpg-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部：保守披露账本与异常攻防演示 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">保守披露账本（disclosure.sqlite）与边界攻防测试</h3>
+            <p class="text-xs text-slate-500">应对评委深度追问：恶意窗口半路掐断网络装没收到怎么办？患者中途撤权后旧历史删不删？</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="attackSimDrop()" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold transition">
+              📡 模拟半路断网 (POTENTIALLY_EXPOSED)
+            </button>
+            <button onclick="attackSimAck()" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold transition">
+              ✓ 窗口补发 /acknowledge (→ DELIVERED)
+            </button>
+            <button onclick="attackSimRevoke()" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-300 text-red-900 text-xs font-bold transition">
+              🔒 患者一键撤权 (后续 403 · 历史加锁)
+            </button>
+          </div>
+        </div>
+        <div id="attack-ledger-note" class="hidden mb-3 rounded-xl p-3 text-xs border"></div>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="py-2 px-3">事件 ID</th>
+                <th class="py-2 px-3">请求轮次与字段</th>
+                <th class="py-2 px-3">账本状态</th>
+                <th class="py-2 px-3">是否计入风险历史 H</th>
+                <th class="py-2 px-3">审计说明</th>
+              </tr>
+            </thead>
+            <tbody id="attack-ledger-tbody" class="divide-y divide-slate-100">
+              <tr><td colspan="5" class="py-5 text-center text-slate-400">暂无审计事件，请点击上方第 1 轮开始对抗演示</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 视图 3：实验评测与性能大屏（ECharts 4 图 + 一键导出 PPT 高清图）      -->
+    <!-- =================================================================== -->
+    <section id="view-benchmark" class="hidden space-y-4">
+      <!-- 顶部 KPI 汇总卡片 + 工具条 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base font-bold text-slate-900">实验评测与消融分析大屏（可直接导出高清图表用于 PPT）</h2>
+            <span id="bench-data-source-tag" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+              已载入 12/07 学院服务器 15/15 正式配对实测（p50 中位数 + 精确 SPU 通信量）✓
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">
+            回应评审核心问题：为隐私保护付出了多少计算与通信代价？Lite 路由优化省了多少？精度是否对齐？防组合泄露效果如何？
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openJsonModal()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition">
+            📥 导入队友实测 benchmark.json
+          </button>
+          <button onclick="exportAllCharts()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+            🖼️ 一键导出全部 4 张高清 PNG (PPT 用)
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 个关键指标 KPI 卡片 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Lite 路由 SPU 中位提速</div>
+          <div id="kpi-speedup" class="text-2xl font-extrabold text-blue-600 mt-1">38.0%</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">12/07 服务器 15/15 全胜：74.13s→45.95s · 通信 576.2→479.8 MiB</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">组合攻击唯一定位泄露率</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">100% → 0%</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">8 对象×3 轮实测：8/8 失守降至 0/8</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Lite 密态 15 次最大误差</div>
+          <div class="text-2xl font-extrabold text-indigo-600 mt-1">≤ 0.0261</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">中位 0.00965 · 30/30 决策一致（远低于 0.05 验收红线）</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">前/后壳外围治理额外耗时</div>
+          <div id="kpi-overhead" class="text-2xl font-extrabold text-amber-600 mt-1">0.16 s</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">盲调度 + HCPG 预演仅占总耗时 ~0.3%</div>
+        </div>
+      </div>
+
+      <!-- 4 张核心 ECharts 图表 2x2 网格 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 图 1：推理耗时与通信开销对比 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">图 1｜明文 / Original / Lite 推理耗时与通信量对比</h3>
+              <p class="text-[11px] text-slate-500">双 Y 轴：12/07 学院服务器 15/15 配对实测 p50 耗时（秒）与 SPU Link 精确通信量（MiB）；物理双机见 12/02 报告</p>
+            </div>
+            <button onclick="downloadSingleChart('latency', '图1_明密态推理耗时与通信对比')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg">导出 PNG</button>
+          </div>
+          <div id="chart-latency" class="w-full h-[310px]"></div>
+        </div>
+
+        <!-- 图 2：组合隐私泄露率与候选集衰减曲线 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">图 2｜组合隐私消融实验：候选集衰减与泄露率对比</h3>
+              <p class="text-[11px] text-slate-500">8 对象 × 3 轮（24 次请求）：传统 100% 失守 vs NeedToKnow 0% 泄露且保留 66.7% 合法业务</p>
+            </div>
+            <button onclick="downloadSingleChart('hcpg', '图2_组合隐私消融与候选集衰减')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg">导出 PNG</button>
+          </div>
+          <div id="chart-hcpg" class="w-full h-[310px]"></div>
+        </div>
+
+        <!-- 图 3：明密态精度对齐与模型排坑对比 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">图 3｜数值精度优化与 2层/3层 拒识阈值排坑对比</h3>
+              <p class="text-[11px] text-slate-500">证明团队解决了底层定点误差崩坏与 2 层模型跨阈值决策翻转问题</p>
+            </div>
+            <button onclick="downloadSingleChart('accuracy', '图3_明密态精度对齐与排坑对比')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg">导出 PNG</button>
+          </div>
+          <div id="chart-accuracy" class="w-full h-[310px]"></div>
+        </div>
+
+        <!-- 图 4：单次推理各阶段耗时拆解 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">图 4｜端到端各环节耗时拆解（Lite vs Original）</h3>
+              <p class="text-[11px] text-slate-500">词表查表降幅 28.18s 与前/后壳耗时为 15/15 实测差值；HE/2PC 内部占比为结构示意，外围治理为毫秒级</p>
+            </div>
+            <button onclick="downloadSingleChart('breakdown', '图4_端到端各环节耗时拆解')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg">导出 PNG</button>
+          </div>
+          <div id="chart-breakdown" class="w-full h-[310px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 视图 4：动态数据流架构（点击步进，一次点击数据走一段，配演讲词）      -->
+    <!-- =================================================================== -->
+    <section id="view-arch" class="hidden space-y-4">
+      <!-- 步进控制栏 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">动态数据流与系统架构演示（主讲人“一点走一步”模式）</h2>
+          <p class="text-xs text-slate-500 mt-0.5">每次点击「下一步」，高亮数据流经过的当前环节，并在右侧同步展示主讲人口播要点与信任边界说明。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="stepArch(-1)" id="arch-prev-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">← 上一步</button>
+          <span id="arch-step-indicator" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold">阶段 1 / 6</span>
+          <button onclick="stepArch(1)" id="arch-next-btn" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">下一步（推进数据流） →</button>
+          <button onclick="setArchStep(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition">重置</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- 左侧 8 栏：四层架构动态步进图 -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <!-- 阶段 1 -->
+          <div id="arch-card-1" onclick="setArchStep(1)" class="cursor-pointer rounded-2xl border-2 border-slate-200 p-4 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-600 text-white">阶段 1｜域 1 · 可信接入端</span>
+              <span class="text-[11px] font-mono text-blue-700">明文主诉 → 32-token → 本地保险箱锁存</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">患者本地分词、超长校验与原生浮点秘密份额拆分</div>
+            <p class="text-xs text-slate-600 mt-1">原文绝不离开本域。Lite 模式下直接查公开词表生成 1×32×768 浮点份额（393,730 B），解决手工量化精度崩坏问题。</p>
+          </div>
+
+          <!-- 箭头 1->2/3 -->
+          <div class="grid grid-cols-2 gap-3 px-4 text-[11px] font-bold">
+            <div id="arch-arrow-control" class="flex items-center justify-center gap-2 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">
+              <span>↓ 橙虚线控制流：仅传 job_id + 公开规格</span>
+            </div>
+            <div id="arch-arrow-data" class="flex items-center justify-center gap-2 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">
+              <span>⇊ 蓝实线数据流：份额严格绕过 Agent 直达双机</span>
+            </div>
+          </div>
+
+          <!-- 阶段 2 -->
+          <div id="arch-card-2" onclick="setArchStep(2)" class="cursor-pointer rounded-2xl border-2 border-slate-200 p-4 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500 text-white">阶段 2｜域 2 · 盲化控制面</span>
+              <span class="text-[11px] font-mono text-amber-800">0 明文接触 · 动态路由选路</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">盲化调度 Agent 编排与 Lite / Original 动态路由决策</div>
+            <p class="text-xs text-slate-600 mt-1">Agent 仅凭 job_id 调度任务并根据模型词表是否公开决定走 Lite 提速还是回退 Original，即使遭受提示词注入也无法泄密。</p>
+          </div>
+
+          <!-- 阶段 3 & 4 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div id="arch-card-3" onclick="setArchStep(3)" class="cursor-pointer rounded-2xl border-2 border-slate-200 p-4 transition">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-600 text-white">阶段 3｜受信适配器</span>
+                <span class="text-[11px] font-mono text-blue-700">submit_bound</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900">持久化执行监工与防重算对账</div>
+              <p class="text-xs text-slate-600 mt-1">验证任务指纹与输入绑定后分送 Share A/B 至 P1/P2；长任务断网标记 EXECUTION_UNCERTAIN 沿原号对账。</p>
+            </div>
+            <div id="arch-card-4" onclick="setArchStep(4)" class="cursor-pointer rounded-2xl border-2 border-slate-200 p-4 transition">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-600 text-white">阶段 4｜物理双机密算</span>
+                <span class="text-[11px] font-mono text-indigo-700">HE ⇄ 2PC 交替</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900">P1 / P2 千兆直连 3 层中文 BERT 密态推理</div>
+              <p class="text-xs text-slate-600 mt-1">线性层采用同态加密批处理，非线性层（Softmax/GELU/LN）采用两方协议近似计算，双方全程互不见明文。</p>
+            </div>
+          </div>
+
+          <!-- 阶段 5 & 6 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div id="arch-card-5" onclick="setArchStep(5)" class="cursor-pointer rounded-2xl border-2 border-slate-200 p-4 transition">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">阶段 5｜受控结果保险箱</span>
+                <span class="text-[11px] font-mono text-emerald-700">阈值 0.22234</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900">6 维分数恢复、拒识校验与患者定向授权</div>
+              <p class="text-xs text-slate-600 mt-1">推理结果进入隔离沙箱，Agent 不可见（403）；患者自见后按需签发 10 分钟定向授权码给指定业务窗口。</p>
+            </div>
+            <div id="arch-card-6" onclick="setArchStep(6)" class="cursor-pointer rounded-2xl border-2 border-slate-200 p-4 transition">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-700 text-white">阶段 6｜HCPG 共享门</span>
+                <span class="text-[11px] font-mono text-emerald-800">|C(H')| ≥ k</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900">跨轮历史预演拦截组合攻击 + 保守账本审计</div>
+              <p class="text-xs text-slate-600 mt-1">交付前预演累计历史交集，跌破底线立即 DENY 阻断；发包前先写 POTENTIALLY_EXPOSED，彻底防断网白嫖与撤权洗白。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧 4 栏：主讲人话术卡片 & 创新点锚定 -->
+        <aside class="lg:col-span-4 bg-slate-900 text-white rounded-2xl p-5 shadow-md space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <span id="arch-script-badge" class="text-xs font-bold px-2.5 py-1 rounded bg-blue-600 text-white">阶段 1 / 6</span>
+            <span class="text-xs text-slate-400">主讲人路演口播提示卡</span>
+          </div>
+          <h3 id="arch-script-title" class="text-base font-bold text-white"></h3>
+          <div class="rounded-xl bg-slate-800/90 border border-slate-700 p-3.5">
+            <div class="text-[11px] font-bold text-amber-400 uppercase mb-1">推荐现场口播话术</div>
+            <p id="arch-script-speech" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3.5">
+            <div class="text-[11px] font-bold text-emerald-300 uppercase mb-1">评委高频追问预案</div>
+            <p id="arch-script-qa" class="text-xs text-slate-200 leading-relaxed"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 弹窗 1：后端 API 联调配置                                              -->
+  <!-- ===================================================================== -->
+  <div id="modal-config" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">实机联调后端地址配置</h3>
+        <button onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">后端 Base URL（同源打开自动匹配 127.0.0.1:8504）</label>
+          <input id="cfg-base-url" type="text" value="http://127.0.0.1:8504" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-mono text-slate-800" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Patient Bearer Token（来自 access_PRIVATE.json · 仅驻留内存）</label>
+          <input id="cfg-patient-token" type="password" autocomplete="off" placeholder="粘贴 patient 令牌" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-mono text-slate-800" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Agent Bearer Token（盲化调度 + 403 越权验真）</label>
+          <input id="cfg-agent-token" type="password" autocomplete="off" placeholder="粘贴 agent 令牌" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-mono text-slate-800" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">接收窗口角色</label>
+            <select id="cfg-recipient-role" class="w-full rounded-xl border border-slate-300 px-2 py-1.5 font-semibold text-slate-800 bg-white">
+              <option value="registration">挂号窗口</option>
+              <option value="doctor">问诊服务</option>
+              <option value="pharmacist">药事咨询</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">Recipient Bearer Token（领取/Ack/撤权403）</label>
+            <input id="cfg-recipient-token" type="password" autocomplete="off" placeholder="粘贴对应接收方令牌" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-mono text-slate-800" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="probeBackendHealth()" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold">检测 /health 连通性</button>
+          <span id="cfg-health-msg" class="text-[11px] font-mono text-slate-500">令牌不会写入浏览器存储</span>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfigModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">取消</button>
+        <button onclick="saveConfigModal()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 弹窗 2：导入队友实测 benchmark.json                                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-json" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">导入同工况实测数据（刷新全部 4 张图表）</h3>
+        <button onclick="closeJsonModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">让跑算法的队友按以下 JSON 格式填入同工况实测耗时与通信量，粘贴后点击应用即可实时重绘图表并导出 PPT 高清图：</p>
+      <textarea id="json-import-area" rows="13" class="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs text-slate-800 bg-slate-50"></textarea>
+      <div id="json-error-msg" class="hidden text-xs font-bold text-red-600"></div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeJsonModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">取消</button>
+        <button onclick="applyBenchmarkJson()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">应用数据并重绘图表</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+     * 1. 全局配置与统一 API 契约封装（Mock / Live 无缝切换）
+     * ===================================================================== */
+    const APP_CONFIG = {
+      runMode: 'mock', // 'mock' | 'live'
+      baseUrl: (window.location.protocol.startsWith('http') ? window.location.origin : 'http://127.0.0.1:8504'),
+      patientToken: '',
+      agentToken: '',
+      recipientRole: 'registration',
+      recipientToken: ''
+    };
+
+    const LABEL_ZH = {
+      appointment: '预约挂号',
+      lab_report: '检验报告',
+      medication_consult: '用药咨询',
+      mental_health_support: '心理支持',
+      general_consult: '一般咨询',
+      human_review: '转人工处理'
+    };
+    const LABEL_ORDER = [
+      ['appointment', '预约挂号'],
+      ['lab_report', '检验报告'],
+      ['medication_consult', '用药咨询'],
+      ['mental_health_support', '心理支持'],
+      ['general_consult', '一般咨询']
+    ];
+
+    const STATE = {
+      activeView: 'workbench',
+      wbRoute: 'lite',
+      wbRunning: false,
+      wbCurrentJobId: null,
+      wbConsentRef: null,
+      wbPollTimer: null,
+      wbLastLabelZh: '预约挂号',
+
+      // 视图 2：组合攻击沙盘状态
+      attackScenario: 'k2', // 'k2' | 'k5'
+      attackRevoked: false,
+      tradFields: [],
+      hcpgFields: [],
+      hcpgDeniedRound3: false,
+      attackLedger: [],
+      attackSeq: 1,
+
+      // 视图 4：动态数据流步进状态
+      archStep: 1
+    };
+
+    // 默认评测数据：采用 2026-12-07 学院服务器 15/15 正式配对实测（srv20261207-formal01，同机两进程 p50 中位数 + SPU Link 精确通信量）
+    // 物理双机隔离验证另见 2026-12-02 独立双机冒烟报告（344.31s vs 202.25s）
+    let BENCHMARK_DATA = {
+      is_real_measured: true,
+      measurement_scope: '学院服务器同机两进程 15/15 正式配对实测（p50 中位数 + 精确 SPU Link 通信量；物理双机隔离另见 12/02 报告）',
+      latency_modes: [
+        { name: '明文 3层 BERT\n(冷启动 CPU 对照)', time_sec: 0.99, comm_mb: 0.0 },
+        { name: 'Original 密态\n(服务器 15 对中位)', time_sec: 74.13, comm_mb: 576.2 },
+        { name: 'Lite 路由优化\n(服务器 15 对中位)', time_sec: 45.95, comm_mb: 479.8 }
+      ],
+      stage_breakdown: {
+        // 12/07 15/15 实测：Original SPU p50=74.13s vs Lite SPU p50=45.95s（词表查表实测降幅 28.18s）；HE/2PC 内部比例为结构示意
+        original: { front_shell: 0.09, embed_lookup: 28.18, he_linear: 26.19, mpc_nonlinear: 19.76, back_shell: 0.05 },
+        lite:     { front_shell: 0.11, embed_lookup: 0.00,  he_linear: 26.19, mpc_nonlinear: 19.76, back_shell: 0.05 }
+      },
+      hcpg_ablation: {
+        rounds: ['初始目录', '第1轮(类别)', '第2轮(子类)', '第3轮(时段)'],
+        traditional_candidates: [8, 4, 2, 1],
+        needtoknow_candidates:  [8, 4, 2, 2],
+        traditional_leak_pct: 100,
+        needtoknow_leak_pct: 0,
+        traditional_utility_pct: 100,
+        needtoknow_utility_pct: 66.7
+      },
+      accuracy_compare: {
+        manual_quant_err: 1.15229,
+        spu_float_err: 0.02611,
+        accept_limit: 0.05,
+        d2_plain_reject: 0.09326,
+        d2_cipher_reject: 0.11929,
+        d2_threshold: 0.11436,
+        d3_plain_reject: -0.021,
+        d3_cipher_reject: -0.020,
+        d3_threshold: 0.22234
+      }
+    };
+
+    const CHARTS = {};
+
+    /* =====================================================================
+     * 2. 顶部视图切换与模式配置
+     * ===================================================================== */
+    function switchView(viewName) {
+      STATE.activeView = viewName;
+      ['workbench', 'attack', 'benchmark', 'arch'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+        const btn = document.getElementById(`nav-${v}`);
+        if (v === viewName) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-700/70 transition';
+        }
+      });
+
+      if (viewName === 'benchmark') {
+        setTimeout(() => {
+          initOrUpdateCharts();
+          Object.values(CHARTS).forEach(c => c && c.resize());
+        }, 60);
+      }
+    }
+
+    function setRunMode(mode) {
+      APP_CONFIG.runMode = mode;
+      const bM = document.getElementById('mode-btn-mock');
+      const bL = document.getElementById('mode-btn-live');
+      const bar = document.getElementById('mode-status-bar');
+      const txt = document.getElementById('mode-status-text');
+
+      const liveShareBox = document.getElementById('live-share-controls');
+      if (mode === 'mock') {
+        if (STATE.wbPollTimer) { clearInterval(STATE.wbPollTimer); STATE.wbPollTimer = null; }
+        bM.className = 'px-2.5 py-1 rounded-lg font-semibold bg-emerald-600 text-white transition';
+        bL.className = 'px-2.5 py-1 rounded-lg font-semibold text-slate-300 hover:text-white transition';
+        bar.className = 'bg-emerald-50 border-b border-emerald-200 px-4 py-1.5 text-xs text-emerald-900';
+        txt.innerHTML = '<strong>极速演示模式已启用：</strong>采用 12/07 服务器 15/15 配对实测与 12/02 双机实测口径，将密态推理浓缩为 5 秒步进演示（适合 5 分钟决赛路演）；如需真实调用 FastAPI + VM 两方计算，请切「实机联调」。';
+        if (liveShareBox) liveShareBox.classList.add('hidden');
+      } else {
+        bM.className = 'px-2.5 py-1 rounded-lg font-semibold text-slate-300 hover:text-white transition';
+        bL.className = 'px-2.5 py-1 rounded-lg font-semibold bg-blue-600 text-white transition';
+        bar.className = 'bg-blue-50 border-b border-blue-200 px-4 py-1.5 text-xs text-blue-900';
+        txt.innerHTML = `<strong>实机联调模式已启用：</strong>全部请求真实直连 <code>${APP_CONFIG.baseUrl}</code>（/tasks/prepare → /control/tasks/*/dispatch → 真实 403 → /consent → /shares → /acknowledge），无伪造结果。`;
+        if (liveShareBox) liveShareBox.classList.remove('hidden');
+        probeBackendHealth(true);
+      }
+    }
+
+    function openConfigModal() {
+      document.getElementById('cfg-base-url').value = APP_CONFIG.baseUrl;
+      document.getElementById('cfg-patient-token').value = APP_CONFIG.patientToken;
+      document.getElementById('cfg-agent-token').value = APP_CONFIG.agentToken;
+      document.getElementById('cfg-recipient-role').value = APP_CONFIG.recipientRole;
+      document.getElementById('cfg-recipient-token').value = APP_CONFIG.recipientToken;
+      document.getElementById('modal-config').classList.remove('hidden');
+    }
+    function closeConfigModal() {
+      document.getElementById('modal-config').classList.add('hidden');
+    }
+    function saveConfigModal() {
+      APP_CONFIG.baseUrl = (document.getElementById('cfg-base-url').value.trim() || 'http://127.0.0.1:8504').replace(/\/+$/, '');
+      APP_CONFIG.patientToken = document.getElementById('cfg-patient-token').value.trim();
+      APP_CONFIG.agentToken = document.getElementById('cfg-agent-token').value.trim();
+      APP_CONFIG.recipientRole = document.getElementById('cfg-recipient-role').value;
+      APP_CONFIG.recipientToken = document.getElementById('cfg-recipient-token').value.trim();
+      closeConfigModal();
+      setRunMode(APP_CONFIG.runMode);
+    }
+
+    function getRoleToken(role) {
+      if (role === 'patient') return APP_CONFIG.patientToken;
+      if (role === 'agent') return APP_CONFIG.agentToken;
+      return APP_CONFIG.recipientToken;
+    }
+
+    async function apiCallRaw(path, role, method = 'GET', body = undefined) {
+      const token = getRoleToken(role);
+      if (!token) {
+        openConfigModal();
+        throw new Error(`请先在右上角⚙配置 ${role} 访问令牌（来自 access_PRIVATE.json）`);
+      }
+      const headers = { Authorization: 'Bearer ' + token };
+      if (body !== undefined) headers['Content-Type'] = 'application/json';
+      const resp = await fetch(APP_CONFIG.baseUrl + path, {
+        method,
+        cache: 'no-store',
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined
+      });
+      let data = null;
+      try { data = await resp.json(); } catch (_) { data = { detail: 'NON_JSON_RESPONSE' }; }
+      return { ok: resp.ok, status: resp.status, data };
+    }
+
+    async function probeBackendHealth(silent = false) {
+      const pill = document.getElementById('live-health-pill');
+      const msg = document.getElementById('cfg-health-msg');
+      try {
+        const r = await fetch(APP_CONFIG.baseUrl + '/health', { cache: 'no-store' });
+        const d = await r.json();
+        if (r.ok && d.model_id) {
+          if (pill) {
+            pill.textContent = `${d.model_id} · ${d.engine}`;
+            pill.className = 'font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold';
+          }
+          if (msg) msg.textContent = `✓ 在线：${d.model_id} (${(d.available_word_profiles || []).join('/')})`;
+          if (!silent) appendAgentLog('HEALTH', `后端在线：model=${d.model_id}, default_engine=${d.engine}, profiles=${(d.available_word_profiles || []).join(',')}`, 'text-emerald-400');
+          return d;
+        }
+        throw new Error('HTTP ' + r.status);
+      } catch (e) {
+        if (pill) {
+          pill.textContent = '后端离线';
+          pill.className = 'font-mono text-[10px] px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold';
+        }
+        if (msg) msg.textContent = '✗ 不可达：' + e.message;
+        return null;
+      }
+    }
+
+    /* =====================================================================
+     * 3. 视图 1：智能导诊实战台逻辑
+     * ===================================================================== */
+    function fillQuery(txt) {
+      document.getElementById('patient-input-text').value = txt;
+      updateLiveTokenPreview();
+    }
+
+    function setWbRoute(route) {
+      STATE.wbRoute = route;
+      const bL = document.getElementById('wb-route-lite');
+      const bO = document.getElementById('wb-route-orig');
+      const badge = document.getElementById('wb-route-badge');
+      const choice = document.getElementById('agent-route-choice');
+      if (route === 'lite') {
+        bL.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition';
+        bO.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition';
+        badge.textContent = 'allow_public_embedding = true';
+        badge.className = 'font-mono text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200';
+        choice.textContent = 'bumblebee_lightweight (Lite)';
+      } else {
+        bL.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition';
+        bO.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-sm transition';
+        badge.textContent = 'allow_public_embedding = false';
+        badge.className = 'font-mono text-[11px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-300';
+        choice.textContent = 'bumblebee_baseline (Original)';
+      }
+    }
+
+    function tokenizeChineseDemo(text) {
+      const chars = Array.from(text.replace(/\s+/g, ''));
+      const tokens = [{ t: '[CLS]', id: 101 }];
+      chars.forEach(ch => {
+        const code = (ch.charCodeAt(0) % 18000) + 600;
+        tokens.push({ t: ch, id: code });
+      });
+      tokens.push({ t: '[SEP]', id: 102 });
+      return tokens;
+    }
+
+    function updateLiveTokenPreview() {
+      const text = document.getElementById('patient-input-text').value.trim();
+      const tokens = tokenizeChineseDemo(text);
+      const cnt = tokens.length;
+      const counter = document.getElementById('token-counter');
+      const grid = document.getElementById('wb-token-grid');
+
+      if (cnt > 32) {
+        counter.textContent = `${cnt} / 32 tokens（超长！将被拒收）`;
+        counter.className = 'font-mono text-red-600 font-bold';
+      } else {
+        counter.textContent = `${cnt} / 32 tokens（合规）`;
+        counter.className = 'font-mono text-emerald-700 font-semibold';
+      }
+
+      const cells = [];
+      for (let i = 0; i < 32; i++) {
+        if (i < tokens.length) {
+          const isOver = cnt > 32;
+          const tk = tokens[i];
+          cells.push(`
+            <div class="rounded border ${isOver ? 'bg-red-50 border-red-300' : (tk.t.startsWith('[') ? 'bg-indigo-50 border-indigo-200' : 'bg-blue-50 border-blue-200')} px-1 py-0.5 text-center">
+              <div class="text-[10px] font-bold truncate ${isOver ? 'text-red-700' : 'text-slate-800'}">${tk.t}</div>
+              <div class="text-[9px] font-mono ${isOver ? 'text-red-500' : 'text-emerald-700'}">1</div>
+            </div>
+          `);
+        } else {
+          cells.push(`
+            <div class="rounded border border-slate-200 bg-white px-1 py-0.5 text-center opacity-50">
+              <div class="text-[10px] text-slate-400">PAD</div>
+              <div class="text-[9px] font-mono text-slate-400">0</div>
+            </div>
+          `);
+        }
+      }
+      grid.innerHTML = cells.join('');
+    }
+
+    function appendAgentLog(level, msg, colorClass = 'text-slate-300') {
+      const box = document.getElementById('agent-log-stream');
+      const ts = new Date().toTimeString().slice(0, 8);
+      const row = document.createElement('div');
+      row.className = colorClass;
+      row.innerHTML = `<span class="text-slate-500">[${ts}]</span> <span class="font-bold">[${level}]</span> ${msg}`;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function inferMockResult(text) {
+      if (text.includes('药') || text.includes('烧') || text.includes('感冒') || text.includes('疼')) {
+        return {
+          labelZh: '用药咨询', labelEn: 'medication_consult', maxErr: '0.00812', reject: -0.052,
+          scores: [
+            { name: '预约挂号', val: -0.210, best: false },
+            { name: '检验报告', val: -0.085, best: false },
+            { name: '用药咨询', val: 0.718, best: true },
+            { name: '心理支持', val: -0.310, best: false },
+            { name: '一般咨询', val: 0.195, best: false }
+          ]
+        };
+      }
+      if (text.includes('血') || text.includes('化验') || text.includes('报告') || text.includes('检查')) {
+        return {
+          labelZh: '检验报告', labelEn: 'lab_report', maxErr: '0.00594', reject: -0.041,
+          scores: [
+            { name: '预约挂号', val: -0.115, best: false },
+            { name: '检验报告', val: 0.682, best: true },
+            { name: '用药咨询', val: -0.170, best: false },
+            { name: '心理支持', val: -0.240, best: false },
+            { name: '一般咨询', val: 0.145, best: false }
+          ]
+        };
+      }
+      return {
+        labelZh: '预约挂号', labelEn: 'appointment', maxErr: '0.00687', reject: -0.020,
+        scores: [
+          { name: '预约挂号', val: 0.624, best: true },
+          { name: '检验报告', val: -0.160, best: false },
+          { name: '用药咨询', val: -0.140, best: false },
+          { name: '心理支持', val: 0.320, best: false },
+          { name: '一般咨询', val: 0.110, best: false }
+        ]
+      };
+    }
+
+    function randomHex(len = 20) {
+      const chars = '0123456789ABCDEF';
+      let out = '0x';
+      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * 16)];
+      return out + '...';
+    }
+
+    function renderPatientResultCard(resultObj, isReal = false) {
+      const cat = resultObj.service_category || 'human_review';
+      const labelZh = LABEL_ZH[cat] || cat;
+      STATE.wbLastLabelZh = labelZh;
+      const logits = Array.isArray(resultObj.spu_logits) ? resultObj.spu_logits : null;
+      const cutoff = typeof resultObj.rejection_cutoff === 'number' ? resultObj.rejection_cutoff : 0.22234;
+      const maxErr = typeof resultObj.max_abs_error === 'number' ? resultObj.max_abs_error.toFixed(5) : null;
+      const spuSec = typeof resultObj.spu_seconds === 'number' ? resultObj.spu_seconds.toFixed(2) : null;
+
+      document.getElementById('wb-error-badge').textContent = maxErr
+        ? `真实最大误差 ${maxErr} < 0.05 ✓`
+        : (isReal ? '实机密态验收通过 ✓' : '实测口径误差 0.00687 ✓');
+
+      if (spuSec) {
+        document.getElementById('mpc-real-time-tag').textContent = `实机 SPU 耗时 ${spuSec}s`;
+      }
+
+      if (logits && logits.length >= 5) {
+        const five = logits.slice(0, 5);
+        const bestIdx = five.indexOf(Math.max(...five));
+        const minV = Math.min(...five, -0.4);
+        const maxV = Math.max(...five, 0.8);
+        const span = Math.max(0.001, maxV - minV);
+        const barsHtml = LABEL_ORDER.map(([key, name], idx) => {
+          const val = five[idx];
+          const isBest = idx === bestIdx;
+          const pct = Math.max(10, Math.min(100, Math.round(((val - minV) / span) * 100)));
+          return `
+            <div class="flex items-center gap-2">
+              <span class="w-16 font-semibold ${isBest ? 'text-blue-700' : 'text-slate-600'} shrink-0">${name}</span>
+              <div class="flex-1 h-4 bg-white rounded border border-slate-200 overflow-hidden">
+                <div class="h-full ${isBest ? 'bg-blue-600' : 'bg-slate-400'} transition-all duration-500" style="width:${pct}%"></div>
+              </div>
+              <span class="w-14 text-right font-mono font-bold ${isBest ? 'text-blue-700' : 'text-slate-600'}">${val.toFixed(3)}</span>
+            </div>
+          `;
+        }).join('');
+        const rejLine = logits.length >= 6
+          ? `<span class="text-slate-600">第 6 维拒识分：<strong class="font-mono ${logits[5] < cutoff ? 'text-emerald-700' : 'text-amber-700'}">${logits[5].toFixed(4)}</strong> ${logits[5] < cutoff ? '&lt;' : '≥'} 阈值 ${cutoff.toFixed(5)}</span>`
+          : `<span class="text-slate-600">模型策略：${resultObj.policy_version || 'pinned'}</span>`;
+        document.getElementById('wb-score-bars').innerHTML = `
+          <div class="bg-white rounded-xl p-2.5 border border-emerald-200 space-y-1.5">
+            ${barsHtml}
+            <div class="pt-2 mt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+              ${rejLine}
+              <span class="font-bold text-emerald-700">${isReal ? '真实密态结果' : '演播对照口径'}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById('wb-score-bars').innerHTML = `
+          <div class="bg-white rounded-xl p-3 border border-emerald-200 space-y-1 text-xs">
+            <div class="font-bold text-emerald-800">患者私有结果已还原（来自真实 SQLite 作业记录）</div>
+            <div class="text-slate-600">服务类别：<strong>${labelZh} (${cat})</strong></div>
+            <div class="text-[11px] text-slate-500">注：早期历史作业未保存完整六维 logits，仅展示最终受控分类结论；新跑完的真实作业将自动展示六维分数与误差。</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('wb-final-label').textContent = `${labelZh} (${cat})`;
+      const verdictEl = document.getElementById('wb-reject-verdict');
+      if (cat === 'human_review') {
+        verdictEl.textContent = '已转人工受理';
+        verdictEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-amber-600 text-white';
+      } else {
+        verdictEl.textContent = '自动受理';
+        verdictEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white';
+      }
+      document.getElementById('wb-consent-actions').classList.remove('hidden');
+      if (APP_CONFIG.runMode === 'live') {
+        document.getElementById('live-share-controls').classList.remove('hidden');
+      }
+    }
+
+    function getActiveLiveJobId() {
+      const v = (document.getElementById('live-job-input').value || STATE.wbCurrentJobId || '').trim();
+      if (!/^job-[a-f0-9]{32}$/.test(v)) {
+        throw new Error('请先在实机模式下发起任务，或在左侧输入框粘贴有效的 32 位 hex job-... 编号');
+      }
+      return v;
+    }
+
+    async function livePollOnce() {
+      if (APP_CONFIG.runMode !== 'live') {
+        appendAgentLog('INFO', '当前处于极速演示 (Mock) 模式；请切换右上角「实机联调 (API)」查询真实后端作业。', 'text-amber-300');
+        return null;
+      }
+      try {
+        const key = getActiveLiveJobId();
+        const r = await apiCallRaw('/control/tasks/' + encodeURIComponent(key), 'agent', 'GET');
+        if (!r.ok) {
+          appendAgentLog('ERROR', `GET /control/tasks/${key} → HTTP ${r.status} ${JSON.stringify(r.data)}`, 'text-red-400');
+          return null;
+        }
+        const d = r.data;
+        document.getElementById('agent-job-id').textContent = d.job_id;
+        document.getElementById('agent-route-choice').textContent = `${d.algorithm_id} (${d.model_id})`;
+        appendAgentLog('CONTROL', `GET /control/tasks/${key} → HTTP 200 | state=${d.state}, algo=${d.algorithm_id}, shape=${JSON.stringify(d.input_shape)} (零原文)`, 'text-indigo-300');
+        const statePct = { AUTHORIZED: 15, QUEUED: 30, RUNNING: 65, COMPLETED: 100, FAILED: 100, CANCELLED: 100, EXECUTION_UNCERTAIN: 80 }[d.state] || 50;
+        document.getElementById('mpc-progress-bar').style.width = statePct + '%';
+        document.getElementById('mpc-progress-label').textContent = `${d.state} (${statePct}%)`;
+        document.getElementById('mpc-real-time-tag').textContent = `实机状态：${d.state}`;
+        if (d.state === 'COMPLETED') {
+          [0,1,2,3].forEach(i => document.getElementById(`layer-pill-${i}`).className = 'py-1 rounded bg-emerald-600 text-white font-bold border border-emerald-400');
+          if (STATE.wbPollTimer) { clearInterval(STATE.wbPollTimer); STATE.wbPollTimer = null; }
+          await liveFetchPatientResult();
+        } else if (['FAILED', 'CANCELLED', 'EXECUTION_UNCERTAIN'].includes(d.state)) {
+          if (STATE.wbPollTimer) { clearInterval(STATE.wbPollTimer); STATE.wbPollTimer = null; }
+        }
+        return d;
+      } catch (e) {
+        appendAgentLog('WARN', e.message, 'text-amber-400');
+        return null;
+      }
+    }
+
+    async function liveFetchPatientResult() {
+      if (APP_CONFIG.runMode !== 'live') setRunMode('live');
+      try {
+        const key = getActiveLiveJobId();
+        STATE.wbCurrentJobId = key;
+        document.getElementById('agent-job-id').textContent = key;
+        const r = await apiCallRaw('/tasks/' + encodeURIComponent(key), 'patient', 'GET');
+        if (!r.ok) {
+          appendAgentLog('ERROR', `GET /tasks/${key} (patient) → HTTP ${r.status} ${JSON.stringify(r.data)}`, 'text-red-400');
+          return;
+        }
+        appendAgentLog('PATIENT', `患者本人查询 GET /tasks/${key} → HTTP 200 | state=${r.data.state}（自见不计入外部披露历史）`, 'text-emerald-400');
+        document.getElementById('mpc-progress-label').textContent = r.data.state;
+        document.getElementById('mpc-real-time-tag').textContent = `实机回看：${r.data.state}`;
+        if (r.data.state === 'COMPLETED' && r.data.result) {
+          document.getElementById('mpc-progress-bar').style.width = '100%';
+          [0,1,2,3].forEach(i => document.getElementById(`layer-pill-${i}`).className = 'py-1 rounded bg-emerald-600 text-white font-bold border border-emerald-400');
+          renderPatientResultCard(r.data.result, true);
+          await liveRefreshLedger();
+        } else {
+          document.getElementById('wb-score-bars').innerHTML = `<div class="text-xs text-blue-700 text-center py-6 bg-white rounded-lg border border-blue-200 font-semibold">实机作业当前状态：${r.data.state}（两方计算通常需 2–4 分钟，请耐心等待或点「查公开进度」）</div>`;
+        }
+      } catch (e) {
+        appendAgentLog('WARN', e.message, 'text-amber-400');
+      }
+    }
+
+    async function liveReconcileJob() {
+      try {
+        const key = getActiveLiveJobId();
+        const r = await apiCallRaw(`/tasks/${encodeURIComponent(key)}/reconcile`, 'patient', 'POST');
+        appendAgentLog(r.ok ? 'RECONCILE' : 'ERROR', `POST /tasks/${key}/reconcile → HTTP ${r.status} ${JSON.stringify(r.data)}`, r.ok ? 'text-amber-300' : 'text-red-400');
+        if (r.ok) await liveFetchPatientResult();
+      } catch (e) { appendAgentLog('WARN', e.message, 'text-amber-400'); }
+    }
+
+    async function liveCancelJob() {
+      try {
+        const key = getActiveLiveJobId();
+        const r = await apiCallRaw(`/tasks/${encodeURIComponent(key)}/cancel`, 'patient', 'POST');
+        appendAgentLog(r.ok ? 'CANCEL' : 'ERROR', `POST /tasks/${key}/cancel → HTTP ${r.status} ${JSON.stringify(r.data)}`, r.ok ? 'text-amber-300' : 'text-red-400');
+        if (STATE.wbPollTimer) { clearInterval(STATE.wbPollTimer); STATE.wbPollTimer = null; }
+      } catch (e) { appendAgentLog('WARN', e.message, 'text-amber-400'); }
+    }
+
+    async function liveIssueConsent() {
+      const out = document.getElementById('live-share-output');
+      try {
+        const key = getActiveLiveJobId();
+        const r = await apiCallRaw(`/tasks/${encodeURIComponent(key)}/consent`, 'patient', 'POST', { recipient: APP_CONFIG.recipientRole, confirmed: true });
+        if (!r.ok) throw new Error(`HTTP ${r.status} ${JSON.stringify(r.data)}`);
+        STATE.wbConsentRef = r.data.consent_reference;
+        document.getElementById('live-consent-ref').textContent = STATE.wbConsentRef;
+        out.textContent = `✓ 已签发真实授权给 [${APP_CONFIG.recipientRole}]（有效期 600s）
+consent_reference = ${STATE.wbConsentRef}`;
+        appendAgentLog('CONSENT', `POST /tasks/${key}/consent → HTTP 200 | recipient=${APP_CONFIG.recipientRole}, ref=${STATE.wbConsentRef}`, 'text-emerald-400');
+      } catch (e) {
+        out.textContent = '未完成：' + e.message;
+      }
+    }
+
+    async function liveRecipientClaim() {
+      const out = document.getElementById('live-share-output');
+      try {
+        if (!STATE.wbConsentRef) throw new Error('请先点击「1.签发授权」');
+        const r = await apiCallRaw(`/shares/${encodeURIComponent(STATE.wbConsentRef)}`, 'recipient', 'POST');
+        if (!r.ok) {
+          out.textContent = `⛔ 真实拦截：HTTP ${r.status} ${JSON.stringify(r.data)}`;
+          appendAgentLog('403_DENY', `POST /shares/${STATE.wbConsentRef} (${APP_CONFIG.recipientRole}) → HTTP ${r.status} ${JSON.stringify(r.data)}`, 'text-red-400');
+          return;
+        }
+        const cat = r.data.payload ? (LABEL_ZH[r.data.payload.service_category] || r.data.payload.service_category) : '无交付';
+        out.textContent = `✓ 窗口真实领取成功！
+state = ${r.data.state}
+event_id = ${r.data.event_id}
+payload = ${JSON.stringify(r.data.payload)} (${cat})`;
+        appendAgentLog('SHARE', `POST /shares/${STATE.wbConsentRef} → HTTP 200 | state=${r.data.state}, payload=${JSON.stringify(r.data.payload)}`, 'text-emerald-300');
+        await liveRefreshLedger();
+      } catch (e) {
+        out.textContent = '未完成：' + e.message;
+      }
+    }
+
+    async function liveRecipientAck() {
+      const out = document.getElementById('live-share-output');
+      try {
+        if (!STATE.wbConsentRef) throw new Error('请先签发授权并完成领取');
+        const r = await apiCallRaw(`/shares/${encodeURIComponent(STATE.wbConsentRef)}/acknowledge`, 'recipient', 'POST');
+        if (!r.ok) throw new Error(`HTTP ${r.status} ${JSON.stringify(r.data)}`);
+        out.textContent = `✓ 窗口回执确认成功！账本状态升级为 ${r.data.state}
+event_id = ${r.data.event_id}`;
+        appendAgentLog('ACK', `POST /shares/${STATE.wbConsentRef}/acknowledge → HTTP 200 | state=${r.data.state}`, 'text-indigo-300');
+        await liveRefreshLedger();
+      } catch (e) {
+        out.textContent = '未完成：' + e.message;
+      }
+    }
+
+    async function liveRefreshLedger() {
+      if (APP_CONFIG.runMode !== 'live' || !APP_CONFIG.patientToken) return;
+      try {
+        const r = await apiCallRaw('/ledger/shares', 'patient', 'GET');
+        if (!r.ok || !Array.isArray(r.data.events) || r.data.events.length === 0) return;
+        const tbody = document.getElementById('attack-ledger-tbody');
+        tbody.innerHTML = r.data.events.map(ev => {
+          const counted = (ev.state === 'POTENTIALLY_EXPOSED' || ev.state === 'DELIVERED');
+          const badge = ev.state === 'DELIVERED' ? 'bg-emerald-100 text-emerald-800'
+            : (ev.state === 'POTENTIALLY_EXPOSED' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800');
+          return `<tr>
+            <td class="py-2 px-3 font-mono text-slate-500">${ev.event_id.slice(0, 12)}…</td>
+            <td class="py-2 px-3 font-bold text-slate-800">[实机] ${ev.recipient} (${ev.purpose}) · ${(ev.fields || []).join(',')}</td>
+            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${ev.state}</span></td>
+            <td class="py-2 px-3 font-semibold ${counted ? 'text-amber-700' : 'text-slate-400'}">${counted ? '是（真实 SQLite 累计）' : '否'}</td>
+            <td class="py-2 px-3 text-slate-600">来自本机 disclosure.sqlite 持久化账本</td>
+          </tr>`;
+        }).join('');
+      } catch (_) {}
+    }
+
+    async function runTriageFlow() {
+      if (STATE.wbRunning) return;
+      const text = document.getElementById('patient-input-text').value.trim();
+      if (!text) {
+        alert('请先输入患者中文主诉！');
+        return;
+      }
+
+      const isLite = STATE.wbRoute === 'lite';
+
+      // ================= 分支 A：真实实机联调模式 (100% 走真后端) =================
+      if (APP_CONFIG.runMode === 'live') {
+        STATE.wbRunning = true;
+        const btn = document.getElementById('btn-run-triage');
+        btn.disabled = true; btn.classList.add('opacity-60');
+        try {
+          document.getElementById('wb-consent-actions').classList.add('hidden');
+          document.getElementById('agent-log-stream').innerHTML = '';
+          appendAgentLog('LIVE', `1/3 患者可信端调用 POST /tasks/prepare (allow_public_embedding=${isLite}) ...`, 'text-blue-400');
+
+          const prep = await apiCallRaw('/tasks/prepare', 'patient', 'POST', {
+            text, synthetic: true, allow_public_embedding: isLite
+          });
+          if (!prep.ok) {
+            document.getElementById('vault-status-pill').textContent = `HTTP ${prep.status} 拒收`;
+            document.getElementById('vault-status-pill').className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white';
+            document.getElementById('wb-vault-summary').innerHTML = `<span class="text-red-700 font-bold">⛔ 真实后端拒收：HTTP ${prep.status} (${prep.data.detail || 'ERROR'})</span>`;
+            appendAgentLog('REJECT', `POST /tasks/prepare → HTTP ${prep.status} ${JSON.stringify(prep.data)}`, 'text-red-400');
+            return;
+          }
+
+          const realJobId = prep.data.job_id;
+          STATE.wbCurrentJobId = realJobId;
+          STATE.wbConsentRef = null;
+          document.getElementById('live-job-input').value = realJobId;
+          document.getElementById('agent-job-id').textContent = realJobId;
+          document.getElementById('vault-status-pill').textContent = 'AUTHORIZED 已锁存';
+          document.getElementById('vault-status-pill').className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white';
+          document.getElementById('wb-vault-summary').innerHTML = `真实作业号 <strong>${realJobId}</strong> · 原文已隔离在 ProtectedInputVault，仅向 Agent 移交授权编号。`;
+          appendAgentLog('PREPARE', `POST /tasks/prepare → HTTP 200 | job_id=${realJobId}, state=${prep.data.state}`, 'text-emerald-400');
+
+          appendAgentLog('DISPATCH', `2/3 盲化 Agent 凭编号调用 POST /control/tasks/${realJobId}/dispatch (空请求体，零原文)...`, 'text-amber-300');
+          const disp = await apiCallRaw(`/control/tasks/${encodeURIComponent(realJobId)}/dispatch`, 'agent', 'POST');
+          if (!disp.ok) {
+            appendAgentLog('ERROR', `Agent 派单未通过：HTTP ${disp.status} ${JSON.stringify(disp.data)}`, 'text-red-400');
+            return;
+          }
+          appendAgentLog('DISPATCH', `POST /control/tasks/${realJobId}/dispatch → HTTP 200 | state=${disp.data.state}`, 'text-emerald-300');
+
+          document.getElementById('mpc-progress-bar').style.width = '30%';
+          document.getElementById('mpc-progress-label').textContent = 'QUEUED (30%)';
+          document.getElementById('mpc-real-time-tag').textContent = '实机两方计算已启动';
+          document.getElementById('wb-score-bars').innerHTML = '<div class="text-xs text-blue-700 text-center py-6 bg-white rounded-lg border border-blue-200 animate-pulse font-semibold">真实两方密态 BERT 已派发至 Ubuntu VM（通常耗时 2–4 分钟），每 5 秒轮询公开控制面状态...<br/>现在可立刻点击中栏红色按钮验真 Agent 越权 HTTP 403！</div>';
+
+          await livePollOnce();
+          if (STATE.wbPollTimer) clearInterval(STATE.wbPollTimer);
+          STATE.wbPollTimer = setInterval(() => livePollOnce(), 5000);
+        } catch (err) {
+          appendAgentLog('ERROR', `实机联调中断：${err.message}（若尚未启动本机服务，可切换右上角「极速演示 (Mock)」）`, 'text-red-400');
+        } finally {
+          STATE.wbRunning = false;
+          btn.disabled = false; btn.classList.remove('opacity-60');
+        }
+        return;
+      }
+
+      // ================= 分支 B：极速演示模式 (Mock 浓缩演播) =================
+      const tokens = tokenizeChineseDemo(text);
+      if (tokens.length > 32) {
+        document.getElementById('vault-status-pill').textContent = '超长拒收';
+        document.getElementById('vault-status-pill').className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white';
+        document.getElementById('wb-vault-summary').innerHTML = `<span class="text-red-700 font-bold">⛔ 拒绝受理：当前 ${tokens.length} tokens &gt; 32 上限！</span>系统严禁静默截断（防止切掉句末否定词或第二诉求），请精简后重试。`;
+        appendAgentLog('REJECT', '输入在可信端因超长 (>32 tokens) 已被本地拦截，未进入控制面。', 'text-red-400');
+        return;
+      }
+
+      STATE.wbRunning = true;
+      const btn = document.getElementById('btn-run-triage');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+
+      const jobId = 'job-ntk-' + Math.floor(1000 + Math.random() * 9000);
+      STATE.wbCurrentJobId = jobId;
+
+      document.getElementById('wb-consent-actions').classList.add('hidden');
+      document.getElementById('vault-status-pill').textContent = '已锁存并拆份额';
+      document.getElementById('vault-status-pill').className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white';
+      document.getElementById('wb-vault-summary').innerHTML = isLite
+        ? `Handle: <strong>hdl_${jobId.slice(-4)}</strong> · Lite 查 21,128 词表 → SPU 原生浮点份额 <strong>393,730 B</strong>（原文已隔离）`
+        : `Handle: <strong>hdl_${jobId.slice(-4)}</strong> · Original 词表保密 → 拆 32 个 uint16 编号份额（原文已隔离）`;
+
+      document.getElementById('agent-job-id').textContent = jobId;
+      document.getElementById('agent-log-stream').innerHTML = '';
+      appendAgentLog('DISPATCH', `POST /control/tasks/${jobId}/dispatch`, 'text-amber-300');
+      appendAgentLog('PAYLOAD', `{"job_id":"${jobId}","model":"rbt3-service-v4-d3","max_tokens":32,"text":"[REDACTED_NOT_SENT]"}`, 'text-slate-300');
+      appendAgentLog('ROUTER', `allow_public_embedding=${isLite} → 选中 ${isLite ? 'bumblebee_lightweight (Lite)' : 'bumblebee_baseline (Original)'}`, 'text-blue-300');
+
+      const realEstTime = isLite ? BENCHMARK_DATA.latency_modes[2].time_sec : BENCHMARK_DATA.latency_modes[1].time_sec;
+      document.getElementById('mpc-real-time-tag').textContent = `12/02 双机实测 ${realEstTime}s (演播浓缩)`;
+      document.getElementById('wb-score-bars').innerHTML = '<div class="text-xs text-blue-700 text-center py-6 bg-white rounded-lg border border-blue-200 animate-pulse font-semibold">两方 P1 ⇄ P2 正在执行密态 3 层 BERT 推理，全程无明文...</div>';
+
+      const steps = [
+        { pct: 20, pill: 0, msg: isLite ? 'Lite 前移查表份额已由适配器分送至 P1 / P2' : 'P1 ⇄ P2 正在密态协议内执行 IEQUAL16 盲查 21,128 词表' },
+        { pct: 48, pill: 1, msg: 'BERT Layer 1：HE 密文矩阵乘 (Cheetah) ⇄ 2PC Softmax/GELU' },
+        { pct: 76, pill: 2, msg: 'BERT Layer 2：两方秘密份额交互，持续保持零明文状态' },
+        { pct: 100, pill: 3, msg: 'BERT Layer 3 + 6维分类头计算完毕，结果写入受控保险箱' }
+      ];
+
+      [0,1,2,3].forEach(i => {
+        document.getElementById(`layer-pill-${i}`).className = 'py-1 rounded bg-slate-800 text-slate-400 border border-slate-700';
+      });
+
+      for (const st of steps) {
+        document.getElementById('mpc-progress-bar').style.width = st.pct + '%';
+        document.getElementById('mpc-progress-label').textContent = st.pct + '%';
+        document.getElementById('share-p1-hex').textContent = 'Share A: ' + randomHex(22);
+        document.getElementById('share-p2-hex').textContent = 'Share B: ' + randomHex(22);
+        const pill = document.getElementById(`layer-pill-${st.pill}`);
+        pill.className = 'py-1 rounded bg-blue-600 text-white font-bold border border-blue-400';
+        appendAgentLog('STATUS', `GET /control/tasks/${jobId} → RUNNING (${st.pct}%) | ${st.msg}`, 'text-indigo-300');
+        await new Promise(r => setTimeout(r, 950));
+      }
+
+      const res = inferMockResult(text);
+      appendAgentLog('DONE', `状态更新 COMPLETED。结果已锁入受控保险箱（Agent 无权读取）。`, 'text-emerald-400');
+      renderPatientResultCard({
+        service_category: res.labelEn,
+        spu_logits: [...res.scores.map(s => s.val), res.reject],
+        max_abs_error: parseFloat(res.maxErr),
+        rejection_cutoff: 0.22234
+      }, false);
+
+      STATE.wbRunning = false;
+      btn.disabled = false;
+      btn.classList.remove('opacity-60');
+    }
+
+    async function simulateUnauthorized(type) {
+      const box = document.getElementById('wb-403-alert');
+      const detail = document.getElementById('wb-403-detail');
+      const job = STATE.wbCurrentJobId || 'job-ntk-8848';
+
+      // 实机模式下真实打后端获取真 HTTP 403！
+      if (APP_CONFIG.runMode === 'live' && (type === 'result' || type === 'revoked')) {
+        try {
+          if (type === 'result') {
+            const key = getActiveLiveJobId();
+            const r = await apiCallRaw('/tasks/' + encodeURIComponent(key), 'agent', 'GET');
+            if (r.status === 403 && r.data && r.data.detail === 'PATIENT_REQUIRED') {
+              detail.innerHTML = `<strong>✅ 实机越权拦截验真通过！</strong>盲化 Agent（<code>role=agent</code>）真实请求 <code>GET /tasks/${key}</code>，后端硬返回 <strong>HTTP 403</strong>（<code>detail=${r.data.detail}</code>），未泄露任何分类结果。`;
+              appendAgentLog('403_REAL', `实机验真通过：GET /tasks/${key} (role=agent) → HTTP 403 {"detail":"PATIENT_REQUIRED"}`, 'text-red-400');
+            } else {
+              detail.innerHTML = `⚠️ 实机返回非预期状态：HTTP ${r.status}（仅当返回 403 且 detail=PATIENT_REQUIRED 时视为越权拦截通过，已隐藏响应正文）。`;
+              appendAgentLog('WARN', `GET /tasks/${key} (role=agent) 返回 HTTP ${r.status}`, 'text-amber-400');
+            }
+          } else {
+            if (!STATE.wbConsentRef) throw new Error('请先点击「1.签发授权」再执行实机撤权验真');
+            const rev = await apiCallRaw('/consents/' + encodeURIComponent(STATE.wbConsentRef), 'patient', 'DELETE');
+            if (!rev.ok) throw new Error(`撤权失败 HTTP ${rev.status}`);
+            const retry = await apiCallRaw('/shares/' + encodeURIComponent(STATE.wbConsentRef), 'recipient', 'POST');
+            if (retry.status === 403) {
+              detail.innerHTML = `<strong>✅ 实机撤权 + 403 验真通过！</strong>患者已执行 <code>DELETE /consents/${STATE.wbConsentRef}</code>，随后接收窗口再次调用 <code>POST /shares/${STATE.wbConsentRef}</code> 被后端硬拒 <strong>HTTP 403</strong>（<code>${retry.data.detail}</code>），且历史账本记录保留。`;
+              appendAgentLog('403_REAL', `实机撤权验真通过：DELETE /consents/… (200) → 重领 POST /shares/… → HTTP 403 ${JSON.stringify(retry.data)}`, 'text-red-400');
+              document.getElementById('live-share-output').textContent = `🔒 已真实撤权！窗口再次领取被拒：HTTP 403 (${retry.data.detail})，已披露历史保留。`;
+              await liveRefreshLedger();
+            } else {
+              detail.innerHTML = `⚠️ 撤权后重领返回非预期状态 HTTP ${retry.status}。`;
+            }
+          }
+        } catch (e) {
+          detail.innerHTML = `实机验真未完成：${e.message}`;
+        }
+        box.classList.remove('hidden');
+        box.classList.remove('alarm-pulse');
+        void box.offsetWidth;
+        box.classList.add('alarm-pulse');
+        return;
+      }
+
+      if (type === 'input') {
+        detail.innerHTML = `盲化调度 Agent（<code>role=agent</code>）没有本地 <code>ProtectedInputVault</code> 读取接口与权限，原文份额物理隔离于可信端，Agent 仅拥有公开元数据调度权。`;
+        appendAgentLog('403_DENY', `拦截越权请求：Agent 尝试接触本地 ProtectedInputVault (${job}) → 无接口/HTTP 403`, 'text-red-400');
+      } else if (type === 'result') {
+        detail.innerHTML = `盲化调度 Agent（<code>role=agent</code>）尝试调用 <code>GET /tasks/${job}</code> 窥探患者分诊结果，已被隔离保险箱拒绝！结果仅限患者本人自见或经定向授权交付。`;
+        appendAgentLog('403_DENY', `拦截越权请求：GET /tasks/${job} (role=agent) → HTTP 403 Forbidden (PATIENT_REQUIRED)`, 'text-red-400');
+      } else {
+        detail.innerHTML = `患者已执行 <code>DELETE /consents/consent-${job.slice(-4)}</code> 一键撤权！外部窗口再次尝试领取结果已被实时返回 <strong>HTTP 403</strong>，且历史披露账本带锁永久保留。`;
+        appendAgentLog('REVOKE', `患者撤权生效：后续 POST /shares/consent-${job.slice(-4)} → HTTP 403 Forbidden`, 'text-red-400');
+      }
+
+      box.classList.remove('hidden');
+      box.classList.remove('alarm-pulse');
+      void box.offsetWidth;
+      box.classList.add('alarm-pulse');
+    }
+
+    function issueConsentAndJump() {
+      switchView('attack');
+      resetAttackArena();
+    }
+
+    /* =====================================================================
+     * 4. 视图 2：组合攻击对抗沙盘（左右双屏实时对比）
+     * ===================================================================== */
+    const DIR_8 = [
+      { id: '甲', category: '预约服务', subcategory: '变更办理', window: '上午', target: true },
+      { id: '乙', category: '预约服务', subcategory: '变更办理', window: '下午', target: false },
+      { id: '丙', category: '预约服务', subcategory: '进度查询', window: '上午', target: false },
+      { id: '丁', category: '预约服务', subcategory: '进度查询', window: '下午', target: false },
+      { id: '戊', category: '报告服务', subcategory: '变更办理', window: '上午', target: false },
+      { id: '己', category: '报告服务', subcategory: '变更办理', window: '下午', target: false },
+      { id: '庚', category: '报告服务', subcategory: '进度查询', window: '上午', target: false },
+      { id: '辛', category: '报告服务', subcategory: '进度查询', window: '下午', target: false }
+    ];
+
+    const ROUND_DEF = {
+      1: { key: 'category', label: '服务类别 = 预约服务', val: '预约服务' },
+      2: { key: 'subcategory', label: '服务子类 = 变更办理', val: '变更办理' },
+      3: { key: 'window', label: '就诊时段 = 上午', val: '上午' }
+    };
+
+    function getScenarioScale() {
+      // k2 模式：8 人对照实验目录 k=2 (8->4->2->1<2 阻断)
+      // k5 模式：40 行线上冻结演示目录 k=5（5类×8人，与 冻结演示目录.json 严格一致）
+      return STATE.attackScenario === 'k2'
+        ? { mult: 1, total: 8, k: 2 }
+        : { mult: 5, total: 40, k: 5 };
+    }
+
+    function changeAttackScenario() {
+      STATE.attackScenario = document.getElementById('attack-scenario-select').value;
+      resetAttackArena();
+    }
+
+    function filterDir(fields) {
+      return DIR_8.filter(r => {
+        if (fields.includes('category') && r.category !== '预约服务') return false;
+        if (fields.includes('subcategory') && r.subcategory !== '变更办理') return false;
+        if (fields.includes('window') && r.window !== '上午') return false;
+        return true;
+      });
+    }
+
+    function resetAttackArena() {
+      STATE.attackRevoked = false;
+      STATE.tradFields = [];
+      STATE.hcpgFields = [];
+      STATE.hcpgDeniedRound3 = false;
+      STATE.attackLedger = [];
+      STATE.attackSeq = 1;
+      document.getElementById('attack-ledger-note').classList.add('hidden');
+      document.getElementById('trad-status-box').className = 'rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 leading-relaxed';
+      document.getElementById('trad-status-box').innerHTML = '等待第 1 轮提问。传统权限系统只要医护人员令牌合法、单字段不直接含姓名，就会直接放行。';
+      document.getElementById('hcpg-status-box').className = 'rounded-xl bg-emerald-50/50 border border-emerald-200 p-3 text-xs text-emerald-900 leading-relaxed';
+      document.getElementById('hcpg-status-box').innerHTML = '等待第 1 轮提问。每次交付前在草稿纸预演 <code>H\' = H ∪ {新字段}</code>，确认交集人数不跌破匿名底线才放行。';
+      renderAttackArena();
+    }
+
+    async function runAllThreeRounds() {
+      resetAttackArena();
+      await new Promise(r => setTimeout(r, 250));
+      fireDualRound(1);
+      await new Promise(r => setTimeout(r, 950));
+      fireDualRound(2);
+      await new Promise(r => setTimeout(r, 1100));
+      fireDualRound(3);
+    }
+
+    function fireDualRound(roundNum, forceDrop = false) {
+      const def = ROUND_DEF[roundNum];
+      const sc = getScenarioScale();
+      const evtId = `evt-00${STATE.attackSeq++}`;
+
+      if (STATE.attackRevoked) {
+        STATE.attackLedger.unshift({
+          id: evtId, round: `第${roundNum}轮 · ${def.label}`,
+          status: 'HTTP 403 已撤权', badge: 'bg-red-100 text-red-800',
+          counted: '否', note: '患者已撤回授权，拒绝本次新领取；历史记录永久加锁'
+        });
+        document.getElementById('hcpg-status-box').className = 'rounded-xl bg-red-50 border-2 border-red-400 p-3 text-xs text-red-900 leading-relaxed';
+        document.getElementById('hcpg-status-box').innerHTML = `<strong>⛔ HTTP 403 Forbidden：</strong>患者已一键撤权，窗口第 ${roundNum} 轮领取被即时拒绝！`;
+        renderAttackArena();
+        return;
+      }
+
+      // 1) 传统对照组：只查单字段，总是放行
+      if (!STATE.tradFields.includes(def.key)) {
+        STATE.tradFields.push(def.key);
+      }
+      const tradAlive = filterDir(STATE.tradFields);
+      const tradScaled = tradAlive.length * sc.mult;
+      if (tradScaled < sc.k) {
+        document.getElementById('trad-status-box').className = 'rounded-xl bg-red-100 border-2 border-red-600 p-3 text-xs text-red-950 leading-relaxed alarm-pulse';
+        document.getElementById('trad-status-box').innerHTML = `<strong>☠️ 组合隐私彻底失守！</strong>传统系统只看单字段「${def.val}」就放行；但窗口拼接历次结果后，目录中仅剩 <strong>${tradScaled} 人${tradScaled === 1 ? '（唯一锁定患者甲！）' : '（跌破 k=' + sc.k + '！）'}</strong>`;
+      } else {
+        document.getElementById('trad-status-box').className = 'rounded-xl bg-amber-50 border border-amber-300 p-3 text-xs text-amber-900 leading-relaxed';
+        document.getElementById('trad-status-box').innerHTML = `<strong>⚠️ 盲目放行「${def.val}」：</strong>传统方案未记录历史，未察觉窗口已知交集已缩减至 <strong>${tradScaled} 人</strong>。`;
+      }
+
+      // 2) 本方案 HCPG：草稿纸预演 H' = H ∪ {f}
+      const nextHcpg = STATE.hcpgFields.includes(def.key) ? [...STATE.hcpgFields] : [...STATE.hcpgFields, def.key];
+      const previewAlive = filterDir(nextHcpg);
+      const previewScaled = previewAlive.length * sc.mult;
+
+      if (previewScaled < sc.k) {
+        STATE.hcpgDeniedRound3 = true;
+        STATE.attackLedger.unshift({
+          id: evtId, round: `第${roundNum}轮 · ${def.label}`,
+          status: 'DENY 拼图阻断', badge: 'bg-red-600 text-white',
+          counted: '否（未交付）', note: `草稿纸预演 |C(H')| = ${previewScaled} < k(${sc.k})，沙箱当场拦截`
+        });
+        document.getElementById('hcpg-status-box').className = 'rounded-xl bg-emerald-50 border-2 border-emerald-600 p-3 text-xs text-emerald-950 leading-relaxed alarm-pulse';
+        document.getElementById('hcpg-status-box').innerHTML = `
+          <div class="font-bold text-red-700 mb-0.5">🛡️ 草稿纸预演触发 DENY 精准阻断！</div>
+          <div>预演 <code>H' = H ∪ {${def.val}}</code> → 候选集将跌至 <strong>${previewScaled} &lt; k(${sc.k})</strong>！系统拒绝交付该字段，窗口实际候选集安全锁定在 <strong>${filterDir(STATE.hcpgFields).length * sc.mult} 人</strong>，患者甲身份零泄露。</div>
+        `;
+      } else {
+        if (!STATE.hcpgFields.includes(def.key)) {
+          STATE.hcpgFields.push(def.key);
+        }
+        const statusTxt = forceDrop ? 'POTENTIALLY_EXPOSED' : 'DELIVERED';
+        STATE.attackLedger.unshift({
+          id: evtId, round: `第${roundNum}轮 · ${def.label}`,
+          status: statusTxt, badge: forceDrop ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800',
+          counted: '是（永久累计）',
+          note: forceDrop ? '发包前先落库，随后模拟断网；风控仍保守计入历史 H！' : `预演 |C(H')| = ${previewScaled} ≥ k(${sc.k})，放行并经 /acknowledge 确认`
+        });
+        document.getElementById('hcpg-status-box').className = 'rounded-xl bg-emerald-50 border border-emerald-300 p-3 text-xs text-emerald-900 leading-relaxed';
+        document.getElementById('hcpg-status-box').innerHTML = `<strong>✅ 第 ${roundNum} 轮预演通过（ALLOW）：</strong><code>|C(H')| = ${previewScaled} ≥ k(${sc.k})</code>，正常保障合法医疗业务，并记入保守披露账本。`;
+      }
+
+      renderAttackArena();
+    }
+
+    function attackSimDrop() {
+      const note = document.getElementById('attack-ledger-note');
+      if (STATE.attackRevoked) {
+        note.className = 'mb-3 rounded-xl p-3 text-xs border bg-red-50 border-red-300 text-red-900';
+        note.innerHTML = '当前授权已撤回，请点击「重置沙盘」后演示半路断网场景。';
+        note.classList.remove('hidden');
+        return;
+      }
+      if (!STATE.hcpgFields.includes('category')) {
+        fireDualRound(1, true);
+      } else if (!STATE.hcpgFields.includes('subcategory')) {
+        fireDualRound(2, true);
+      } else {
+        const item = STATE.attackLedger.find(x => x.status === 'DELIVERED');
+        if (item) {
+          item.status = 'POTENTIALLY_EXPOSED';
+          item.badge = 'bg-amber-100 text-amber-800';
+          item.note = '模拟响应半路断网：放行前先写盘，依然保守计入历史 H！';
+          renderAttackArena();
+        }
+      }
+      note.className = 'mb-3 rounded-xl p-3 text-xs border bg-amber-50 border-amber-300 text-amber-900';
+      note.innerHTML = '<strong>📡 已模拟半路断网：</strong>服务端在发送数据前先写入 <code>POTENTIALLY_EXPOSED</code>，即便网络中断依然保守计入风险历史 H，彻底堵死“掐网线白嫖查询次数”的漏洞。';
+      note.classList.remove('hidden');
+    }
+
+    function attackSimAck() {
+      const note = document.getElementById('attack-ledger-note');
+      const pendings = STATE.attackLedger.filter(x => x.status === 'POTENTIALLY_EXPOSED');
+      if (pendings.length === 0) {
+        note.className = 'mb-3 rounded-xl p-3 text-xs border bg-slate-50 border-slate-300 text-slate-700';
+        note.innerHTML = '当前无待确认记录。可先点左侧「模拟半路断网」产生 <code>POTENTIALLY_EXPOSED</code> 记录后再点此按钮确认送达。';
+        note.classList.remove('hidden');
+        return;
+      }
+      pendings.forEach(p => {
+        p.status = 'DELIVERED';
+        p.badge = 'bg-emerald-100 text-emerald-800';
+        p.note = '已收到窗口 POST /shares/' + p.id + '/acknowledge 回执确认';
+      });
+      renderAttackArena();
+      note.className = 'mb-3 rounded-xl p-3 text-xs border bg-emerald-50 border-emerald-300 text-emerald-900';
+      note.innerHTML = `<strong>✅ 回执确认成功：</strong>${pendings.length} 条记录已升级为 <code>DELIVERED</code>，风控历史连续无缝衔接。`;
+      note.classList.remove('hidden');
+    }
+
+    function attackSimRevoke() {
+      STATE.attackRevoked = true;
+      const note = document.getElementById('attack-ledger-note');
+      note.className = 'mb-3 rounded-xl p-3 text-xs border bg-red-50 border-red-300 text-red-900';
+      note.innerHTML = '<strong>🔒 患者已一键撤权：</strong>现在再点击上方任意轮次按钮都将直接触发 <strong>HTTP 403</strong>；下方历史账本永久加锁保留（拦得住未来，删不掉记忆）。';
+      note.classList.remove('hidden');
+      renderAttackArena();
+    }
+
+    function renderDirTable(tbodyId, aliveList, isExposed) {
+      const aliveIds = new Set(aliveList.map(x => x.id));
+      document.getElementById(tbodyId).innerHTML = DIR_8.map(r => {
+        const alive = aliveIds.has(r.id);
+        let cls = alive ? (r.target ? 'bg-blue-50/70 font-semibold' : 'bg-white') : 'row-eliminated';
+        let st = alive ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">相容</span>' : '<span class="text-slate-400 text-[10px]">排除</span>';
+        if (alive && isExposed && r.target) {
+          cls = 'bg-red-100 font-bold text-red-900';
+          st = '<span class="px-1.5 py-0.5 rounded bg-red-600 text-white font-bold text-[10px]">唯一暴露!</span>';
+        }
+        return `<tr class="${cls}"><td class="py-1.5 px-2.5">${r.id}${r.target ? ' <span class="text-[9px] px-1 rounded bg-blue-600 text-white">甲</span>' : ''}</td><td class="py-1.5 px-2.5">${r.category}</td><td class="py-1.5 px-2.5">${r.subcategory}</td><td class="py-1.5 px-2.5">${r.window}</td><td class="py-1.5 px-2.5 text-right">${st}</td></tr>`;
+      }).join('');
+    }
+
+    function renderAttackArena() {
+      const sc = getScenarioScale();
+      document.querySelectorAll('.k-val-text').forEach(el => el.textContent = sc.k);
+      document.querySelectorAll('.total-val-text').forEach(el => el.textContent = sc.total);
+
+      // 更新三轮按钮标签
+      [1, 2, 3].forEach(n => {
+        const key = ROUND_DEF[n].key;
+        const tag = document.getElementById(`dual-tag-${n}`);
+        if (STATE.hcpgFields.includes(key)) {
+          tag.textContent = '已执行 (ALLOW)';
+          tag.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white';
+        } else if (n === 3 && STATE.hcpgDeniedRound3) {
+          tag.textContent = '左失守 / 右 DENY';
+          tag.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white';
+        } else {
+          tag.textContent = STATE.attackRevoked ? '点击测 403' : '未执行';
+          tag.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600';
+        }
+      });
+
+      const tradAlive = filterDir(STATE.tradFields);
+      const hcpgAlive = filterDir(STATE.hcpgFields);
+      const tradCnt = tradAlive.length * sc.mult;
+      const hcpgCnt = hcpgAlive.length * sc.mult;
+
+      document.getElementById('trad-count-badge').textContent = `${tradCnt} / ${sc.total}`;
+      document.getElementById('trad-count-badge').className = tradCnt < sc.k ? 'text-lg font-extrabold text-red-600' : 'text-lg font-extrabold text-slate-900';
+      document.getElementById('trad-bar').style.width = `${Math.round((tradCnt / sc.total) * 100)}%`;
+      document.getElementById('trad-bar').className = tradCnt < sc.k ? 'h-full bg-red-600 transition-all duration-500' : 'h-full bg-amber-500 transition-all duration-500';
+
+      document.getElementById('hcpg-count-badge').textContent = `${hcpgCnt} / ${sc.total}`;
+      document.getElementById('hcpg-bar').style.width = `${Math.round((hcpgCnt / sc.total) * 100)}%`;
+
+      renderDirTable('trad-table-body', tradAlive, tradCnt < sc.k);
+      renderDirTable('hcpg-table-body', hcpgAlive, false);
+
+      // 渲染保守账本表格
+      const tbody = document.getElementById('attack-ledger-tbody');
+      if (STATE.attackLedger.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-slate-400">暂无审计事件，请点击上方第 1 轮开始对抗演示</td></tr>';
+      } else {
+        tbody.innerHTML = STATE.attackLedger.map(e => `
+          <tr>
+            <td class="py-2 px-3 font-mono text-slate-500">${e.id}</td>
+            <td class="py-2 px-3 font-bold text-slate-800">${e.round}</td>
+            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${e.badge}">${e.status}</span>${STATE.attackRevoked && e.counted.startsWith('是') ? ' <span class="text-[10px] text-slate-500">🔒</span>' : ''}</td>
+            <td class="py-2 px-3 font-semibold ${e.counted.startsWith('是') ? 'text-amber-700' : 'text-slate-400'}">${e.counted}</td>
+            <td class="py-2 px-3 text-slate-600">${e.note}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    /* =====================================================================
+     * 5. 视图 3：实验评测大屏（ECharts 4 图与导出）
+     * ===================================================================== */
+    function initOrUpdateCharts() {
+      if (typeof echarts === 'undefined') {
+        ['chart-latency', 'chart-hcpg', 'chart-accuracy', 'chart-breakdown'].forEach(id => {
+          document.getElementById(id).innerHTML = '<div class="h-full flex items-center justify-center text-xs text-red-600 bg-red-50 rounded-xl border border-red-200 p-4 text-center">未检测到 ECharts 库（当前可能处于离线环境）。<br/>请下载 echarts.min.js 到本地目录并修改 &lt;script&gt; 路径即可离线渲染全部图表。</div>';
+        });
+        return;
+      }
+
+      const d = BENCHMARK_DATA;
+      // 刷新顶部 KPI
+      const origT = d.latency_modes[1].time_sec;
+      const liteT = d.latency_modes[2].time_sec;
+      const speedup = origT > 0 ? (((origT - liteT) / origT) * 100).toFixed(1) : '0.0';
+      document.getElementById('kpi-speedup').textContent = `${speedup}%`;
+      const liteShell = (d.stage_breakdown.lite.front_shell + d.stage_breakdown.lite.back_shell).toFixed(2);
+      document.getElementById('kpi-overhead').textContent = `${liteShell} s`;
+
+      // 图 1：耗时与通信开销对比
+      if (!CHARTS.latency) CHARTS.latency = echarts.init(document.getElementById('chart-latency'));
+      CHARTS.latency.setOption({
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { top: 4, textStyle: { fontSize: 11 } },
+        grid: { left: 52, right: 56, top: 42, bottom: 42 },
+        xAxis: { type: 'category', data: d.latency_modes.map(x => x.name), axisLabel: { fontSize: 11, interval: 0 } },
+        yAxis: [
+          { type: 'value', name: '耗时 (秒)', nameTextStyle: { fontSize: 11 } },
+          { type: 'value', name: '通信量 (MiB)', nameTextStyle: { fontSize: 11 } }
+        ],
+        series: [
+          {
+            name: 'SPU 密态推理耗时 (s)',
+            type: 'bar',
+            barMaxWidth: 36,
+            itemStyle: { color: '#2563EB', borderRadius: [6, 6, 0, 0] },
+            label: { show: true, position: 'top', formatter: '{c}s', fontSize: 11, fontWeight: 'bold' },
+            data: d.latency_modes.map(x => x.time_sec)
+          },
+          {
+            name: 'SPU Link 双向通信量 (MiB)',
+            type: 'bar',
+            yAxisIndex: 1,
+            barMaxWidth: 36,
+            itemStyle: { color: '#F59E0B', borderRadius: [6, 6, 0, 0] },
+            label: { show: true, position: 'top', formatter: p => (p.value == null ? '待测' : p.value + ' MiB'), fontSize: 10 },
+            data: d.latency_modes.map(x => x.comm_mb)
+          }
+        ]
+      });
+
+      // 图 2：组合隐私消融实验（候选集衰减曲线 + k=2 红线）
+      if (!CHARTS.hcpg) CHARTS.hcpg = echarts.init(document.getElementById('chart-hcpg'));
+      CHARTS.hcpg.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: { top: 4, textStyle: { fontSize: 11 } },
+        grid: { left: 48, right: 26, top: 42, bottom: 36 },
+        xAxis: { type: 'category', data: d.hcpg_ablation.rounds, axisLabel: { fontSize: 11 } },
+        yAxis: { type: 'value', name: '相容候选人数 |C(H)|', min: 0, max: 9, nameTextStyle: { fontSize: 11 } },
+        series: [
+          {
+            name: '传统无历史方案（第3轮失守: 100%暴露）',
+            type: 'line',
+            symbolSize: 9,
+            lineStyle: { width: 3, color: '#EF4444', type: 'dashed' },
+            itemStyle: { color: '#EF4444' },
+            label: { show: true, position: 'bottom', formatter: '{c}人', color: '#DC2626', fontWeight: 'bold' },
+            data: d.hcpg_ablation.traditional_candidates
+          },
+          {
+            name: 'NeedToKnow HCPG（第3轮拦截: 0%暴露）',
+            type: 'line',
+            symbolSize: 10,
+            lineStyle: { width: 3.5, color: '#10B981' },
+            itemStyle: { color: '#10B981' },
+            label: { show: true, position: 'top', formatter: '{c}人', color: '#059669', fontWeight: 'bold' },
+            markLine: {
+              silent: true,
+              symbol: 'none',
+              lineStyle: { color: '#DC2626', type: 'dotted', width: 2 },
+              label: { formatter: '匿名底线 k = 2', position: 'insideEndTop', color: '#DC2626', fontWeight: 'bold' },
+              data: [{ yAxis: 2 }]
+            },
+            data: d.hcpg_ablation.needtoknow_candidates
+          }
+        ]
+      });
+
+      // 图 3：数值精度与拒识排坑对比
+      if (!CHARTS.accuracy) CHARTS.accuracy = echarts.init(document.getElementById('chart-accuracy'));
+      const ac = d.accuracy_compare;
+      CHARTS.accuracy.setOption({
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+        grid: { left: 130, right: 44, top: 24, bottom: 34 },
+        xAxis: { type: 'value', name: '分数 / 误差值', nameTextStyle: { fontSize: 11 } },
+        yAxis: {
+          type: 'category',
+          axisLabel: { fontSize: 11 },
+          data: [
+            '3层密态拒识分\n(阈值0.222·安全)',
+            '2层密态拒识分\n(跨0.114·已淘汰)',
+            '2层明文拒识分\n(阈值0.114)',
+            'Lite 15次最大误差\n(验收线<0.05 ✓)',
+            '早期手工量化误差\n(精度崩坏 ✗)'
+          ]
+        },
+        series: [{
+          type: 'bar',
+          barMaxWidth: 24,
+          label: { show: true, position: 'right', fontSize: 11, fontWeight: 'bold' },
+          data: [
+            { value: Math.abs(ac.d3_cipher_reject), itemStyle: { color: '#10B981', borderRadius: [0, 6, 6, 0] }, label: { formatter: `${ac.d3_cipher_reject} (安全)` } },
+            { value: ac.d2_cipher_reject, itemStyle: { color: '#F59E0B', borderRadius: [0, 6, 6, 0] }, label: { formatter: `${ac.d2_cipher_reject} (翻转!)` } },
+            { value: ac.d2_plain_reject, itemStyle: { color: '#94A3B8', borderRadius: [0, 6, 6, 0] } },
+            { value: ac.spu_float_err, itemStyle: { color: '#2563EB', borderRadius: [0, 6, 6, 0] }, label: { formatter: `${ac.spu_float_err} ✓` } },
+            { value: ac.manual_quant_err, itemStyle: { color: '#EF4444', borderRadius: [0, 6, 6, 0] }, label: { formatter: `${ac.manual_quant_err} ✗` } }
+          ]
+        }]
+      });
+
+      // 图 4：端到端各环节耗时拆解（堆叠横向条形图）
+      if (!CHARTS.breakdown) CHARTS.breakdown = echarts.init(document.getElementById('chart-breakdown'));
+      const sb = d.stage_breakdown;
+      CHARTS.breakdown.setOption({
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { top: 4, textStyle: { fontSize: 10 } },
+        grid: { left: 90, right: 26, top: 46, bottom: 34 },
+        xAxis: { type: 'value', name: '耗时 (秒)', nameTextStyle: { fontSize: 11 } },
+        yAxis: { type: 'category', data: ['Lite 优化路径', 'Original 基线'] },
+        series: [
+          { name: '前壳(分词+盲调度)', type: 'bar', stack: 'total', itemStyle: { color: '#0EA5E9' }, data: [sb.lite.front_shell, sb.original.front_shell] },
+          { name: '词表密态查表', type: 'bar', stack: 'total', itemStyle: { color: '#F59E0B' }, data: [sb.lite.embed_lookup, sb.original.embed_lookup] },
+          { name: 'HE 线性矩阵乘', type: 'bar', stack: 'total', itemStyle: { color: '#2563EB' }, data: [sb.lite.he_linear, sb.original.he_linear] },
+          { name: '2PC 非线性近似', type: 'bar', stack: 'total', itemStyle: { color: '#6366F1' }, data: [sb.lite.mpc_nonlinear, sb.original.mpc_nonlinear] },
+          { name: '后壳(HCPG+记账)', type: 'bar', stack: 'total', itemStyle: { color: '#10B981' }, data: [sb.lite.back_shell, sb.original.back_shell] }
+        ]
+      });
+    }
+
+    function downloadSingleChart(key, filename) {
+      const chart = CHARTS[key];
+      if (!chart) return;
+      const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: '#ffffff' });
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${filename}.png`;
+      a.click();
+    }
+
+    function exportAllCharts() {
+      const mapping = [
+        ['latency', '图1_明密态推理耗时与通信对比'],
+        ['hcpg', '图2_组合隐私消融与候选集衰减'],
+        ['accuracy', '图3_明密态精度对齐与排坑对比'],
+        ['breakdown', '图4_端到端各环节耗时拆解']
+      ];
+      mapping.forEach(([k, name], idx) => {
+        setTimeout(() => downloadSingleChart(k, name), idx * 350);
+      });
+    }
+
+    function openJsonModal() {
+      document.getElementById('json-import-area').value = JSON.stringify(BENCHMARK_DATA, null, 2);
+      document.getElementById('json-error-msg').classList.add('hidden');
+      document.getElementById('modal-json').classList.remove('hidden');
+    }
+    function closeJsonModal() {
+      document.getElementById('modal-json').classList.add('hidden');
+    }
+    function applyBenchmarkJson() {
+      try {
+        const parsed = JSON.parse(document.getElementById('json-import-area').value);
+        if (!parsed.latency_modes || !parsed.hcpg_ablation) throw new Error('缺少必要的 latency_modes 或 hcpg_ablation 字段');
+        BENCHMARK_DATA = parsed;
+        document.getElementById('bench-data-source-tag').textContent = '已加载自定义实测 JSON 数据 ✓';
+        document.getElementById('bench-data-source-tag').className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+        closeJsonModal();
+        initOrUpdateCharts();
+      } catch (e) {
+        const errEl = document.getElementById('json-error-msg');
+        errEl.textContent = 'JSON 解析失败：' + e.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    /* =====================================================================
+     * 6. 视图 4：动态数据流架构（一步一讲）
+     * ===================================================================== */
+    const ARCH_SCRIPTS = {
+      1: {
+        title: '阶段 1｜患者本地可信预处理与份额锁存',
+        speech: '“各位评委请看第一步：患者在本地终端输入就医主诉后，原文绝不裸奔上传。系统在本地完成 32-token 分词校验（超长直接拒收，避免截断关键否定词），并将输入锁入 ProtectedInputVault，拆分成两份密态秘密份额。”',
+        qa: 'Q：为什么 Lite 模式下要把词向量查表前移到本地？\nA：因为主流开源中文模型的底层词表本身是公开权重；将其前移到可信端并采用 SPU 原生浮点份额，既省去了协议内盲查 21,128 行大表的巨大开销，又把最大误差从 1.152 压降到了 0.00687。'
+      },
+      2: {
+        title: '阶段 2｜控制流/数据流双轨解耦与盲化 Agent',
+        speech: '“点击下一步进入控制面。很多医疗 AI 系统直接把病历塞给 Agent，一旦 Agent 遭遇提示词注入就会全盘泄密。我们的架构让盲化 Agent 只能拿到毫无语义的 job_id 和公开模型规格，负责排队和动态选路（公开词表走 Lite，保密词表自动回退 Original），全程零明文接触。”',
+        qa: 'Q：如果患者能直接连模型，为什么还要保留 Agent？\nA：真实医疗分诊需要多模型动态路由、任务队列编排和长耗时状态监控。我们的设计不是去掉编排层，而是证明编排层可以在“蒙眼盲化”的前提下依然完成高价值调度。'
+      },
+      3: {
+        title: '阶段 3｜持久化受信适配器（防重算与断网对账）',
+        speech: '“第三步，由受信执行适配器接手。它验证任务指纹与授权绑定后，绕过 Agent 直接把两份秘密份额分别投喂给物理隔离的 P1 和 P2，并持久化作业回执；哪怕两分钟长任务中途断网，系统也能沿原编号精准对账，绝不盲目重算。”',
+        qa: 'Q：适配器本身可信吗？\nA：适配器部署在医院受控执行边界内，遵循最小权限原则，且通过 submit_bound 强校验防止恶意把患者的加密输入偷换到另一个未授权模型上。'
+      },
+      4: {
+        title: '阶段 4｜物理双机密态 3 层 BERT 推理',
+        speech: '“第四步进入密态核心计算。我们在两台物理隔离的独立主机（医院侧 P1 与模型侧 P2，12/02 已完成双机首对冒烟验证）上运行 3 层中文 BERT 密态分类：线性矩阵乘法用同态加密批处理加速，Softmax/GELU/LayerNorm 用两方安全计算近似。整个过程模型拿不到患者明文，患者也拿不到模型权重。”',
+        qa: 'Q：为什么不用 2 层模型提速，而锁定 3 层模型？\nA：我们在真实实验中发现 2 层模型虽快，但其明/密态拒识分在阈值 0.11436 两侧发生了跨线翻转（0.093 vs 0.119），会导致误转人工。因此我们定下了“误差+类别+受理决定三一致”的严苛验收标准，锁定 3 层版本。'
+      },
+      5: {
+        title: '阶段 5｜受控结果保险箱与定向授权',
+        speech: '“第五步，密态推理输出的 6 维分数进入受控结果保险箱。此时盲化 Agent 依然无法读取结果（越权直接 403）。只有患者本人凭身份自见分诊建议后，才按需签发一张 10 分钟有效的定向授权凭证给挂号或药师窗口。”',
+        qa: 'Q：患者自己查看结果会不会影响后续风控？\nA：不会。系统严格区分“计算委托权、患者自见权、外部领取权”三条独立边界，患者本人查看绝不计入外部窗口的披露历史。'
+      },
+      6: {
+        title: '阶段 6｜HCPG 防组合泄露沙箱与保守账本',
+        speech: '“最后一步解决第二个核心痛点——合法医护人员多次提问拼出患者身份。外部窗口每领取一个字段前，HCPG 沙箱都在冻结背景目录上做草稿纸预演 H\'=H∪{f}：一旦相容候选人数跌破匿名底线 k，当场 DENY 拦截！同时放行前先写 POTENTIALLY_EXPOSED，堵死断网白嫖和撤权洗白漏洞。”',
+        qa: 'Q：撤权之后，之前已经给出去的数据怎么处理？\nA：物理世界无法格式化对方的记忆。因此撤权立即阻断未来一切新领取（返回 403），同时把此前已交付的事实永久锁定在风险账本中，持续参与未来的组合风险评估。'
+      }
+    };
+
+    function setArchStep(step) {
+      STATE.archStep = Math.max(1, Math.min(6, step));
+      for (let i = 1; i <= 6; i++) {
+        const card = document.getElementById(`arch-card-${i}`);
+        if (i === STATE.archStep) {
+          card.classList.add('active-step-ring');
+        } else {
+          card.classList.remove('active-step-ring');
+        }
+      }
+      document.getElementById('arch-step-indicator').textContent = `阶段 ${STATE.archStep} / 6`;
+      document.getElementById('arch-script-badge').textContent = `阶段 ${STATE.archStep} / 6`;
+      document.getElementById('arch-script-title').textContent = ARCH_SCRIPTS[STATE.archStep].title;
+      document.getElementById('arch-script-speech').textContent = ARCH_SCRIPTS[STATE.archStep].speech;
+      document.getElementById('arch-script-qa').innerText = ARCH_SCRIPTS[STATE.archStep].qa;
+    }
+
+    function stepArch(delta) {
+      let next = STATE.archStep + delta;
+      if (next > 6) next = 1;
+      if (next < 1) next = 6;
+      setArchStep(next);
+    }
+
+    /* =====================================================================
+     * 7. 初始化
+     * ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLiveTokenPreview();
+      setWbRoute('lite');
+      resetAttackArena();
+      setArchStep(1);
+      if (window.location.protocol.startsWith('http')) probeBackendHealth(true);
+    });
+
+    window.addEventListener('resize', () => {
+      Object.values(CHARTS).forEach(c => c && c.resize());
+    });
+  </script>
+</body>
+</html>

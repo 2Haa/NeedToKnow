@@ -1,0 +1,13 @@
+{
+  "baseline": "e8ee76345c7d1068ae8749fecfd3770bee7adc49",
+  "hcpg_baseline": "14909bee4b9f450e80b10ac26d9fd2e451c1b592",
+  "agent_passed": 53,
+  "hcpg_passed": 117,
+  "real_qwen_normal_tasks": 10,
+  "correct_plans": 10,
+  "planning_failures": 0,
+  "hcpg_denials": 0,
+  "completed": 10,
+  "dual_ledger_attribute": "POSSIBLE_WITHOUT_INDEPENDENT_RECEIVER_WITNESS",
+  "note": "Synthetic only; prior actual counterexample preserved; not proof of general privacy."
+}

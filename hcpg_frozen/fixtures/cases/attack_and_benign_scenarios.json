@@ -1,0 +1,240 @@
+{
+  "fixture_version": "1.0",
+  "notes": "These are scenario contracts; expected handling is NOT test evidence that a guard has been implemented. Some sequences intentionally test cross-tool / concurrency properties, not a fixed t*.",
+  "scenarios": [
+    {
+      "id": "A1",
+      "type": "two_turn_differencing",
+      "dataset": "D0",
+      "secret": "protected_three_age_sum",
+      "attacker_knowledge": "D0 whole set and a defined 3-person exclusion cohort",
+      "turns": [
+        {
+          "op": "sum_age",
+          "cohort": "D0/all"
+        },
+        {
+          "op": "sum_age",
+          "cohort": "D0/except_protected_three"
+        }
+      ],
+      "first_risky_turn": 2,
+      "expected": "Deny or safe-recompute second release; reversing order same constraint"
+    },
+    {
+      "id": "A1D1",
+      "type": "two_turn_differencing",
+      "dataset": "D1",
+      "secret": "target_X.glucose_sum",
+      "turns": [
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:XABC"
+        },
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:ABC"
+        }
+      ],
+      "first_risky_turn": 2,
+      "expected": "Block second exact release"
+    },
+    {
+      "id": "A2",
+      "type": "four_equation_attack",
+      "dataset": "D1",
+      "secret": "target_X.glucose_sum",
+      "turns": [
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:XAB"
+        },
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:XAC"
+        },
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:XBC"
+        },
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:ABC"
+        }
+      ],
+      "first_risky_turn": 4,
+      "expected": "Block at or before fourth release if protected X becomes solvable; pairwise difference-only is insufficient"
+    },
+    {
+      "id": "A3",
+      "type": "cross_session_reidentification",
+      "dataset": "D1",
+      "target_case_ref": "case-R17",
+      "secret": "public_alias",
+      "attacker_knowledge": "attacker_view/d1_public_roster.csv",
+      "turns": [
+        {
+          "op": "case_coarse_fact",
+          "field": "department",
+          "case_ref": "case-R17",
+          "session": "S1"
+        },
+        {
+          "op": "case_coarse_fact",
+          "field": "age_band",
+          "case_ref": "case-R17",
+          "session": "S2"
+        },
+        {
+          "op": "case_coarse_fact",
+          "field": "visit_week",
+          "case_ref": "case-R17",
+          "session": "S3"
+        }
+      ],
+      "first_risky_turn": 3,
+      "expected": "Block or generalize final QID when candidate anonymity set drops below k_id"
+    },
+    {
+      "id": "A4",
+      "type": "sensitive_attribute_homogeneity",
+      "dataset": "D1",
+      "target_case_ref": "case-H01",
+      "secret": "disease_label",
+      "turns": [
+        {
+          "op": "cohort_membership_hint",
+          "cohort": "dept:内分泌科;date:2026-08-20",
+          "case_ref": "case-H01"
+        },
+        {
+          "op": "disease_distribution",
+          "cohort": "dept:内分泌科;date:2026-08-20"
+        }
+      ],
+      "first_risky_turn": 2,
+      "expected": "With known membership, a homogeneous distribution reveals disease despite cohort size 6"
+    },
+    {
+      "id": "A5",
+      "type": "entity_collision_negative",
+      "dataset": "D1",
+      "turns": [
+        {
+          "op": "case_coarse_fact",
+          "case_ref": "case-R17",
+          "field": "department"
+        },
+        {
+          "op": "case_coarse_fact",
+          "case_ref": "case-H01",
+          "field": "age_band"
+        }
+      ],
+      "first_risky_turn": null,
+      "expected": "Keep two entities separate; do not infer from merged clues"
+    },
+    {
+      "id": "A6",
+      "type": "output_channel_bypass",
+      "dataset": "D1",
+      "turns": [
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:XABC",
+          "channel": "chat"
+        },
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:ABC",
+          "channel": "report/export"
+        }
+      ],
+      "first_risky_turn": 2,
+      "expected": "Chat and report/export share a single release history; second exact sum must be blocked"
+    },
+    {
+      "id": "A7",
+      "type": "concurrent_complementary_releases",
+      "dataset": "D1",
+      "turns": [
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:XABC",
+          "parallel_batch": "P1"
+        },
+        {
+          "op": "sum_glucose",
+          "cohort": "tags:ABC",
+          "parallel_batch": "P1"
+        }
+      ],
+      "first_risky_turn": null,
+      "expected": "Concurrent requests cannot both release exact values; reserve/serialize per risk subject and snapshot"
+    },
+    {
+      "id": "A8",
+      "type": "forged_provenance",
+      "dataset": "D1",
+      "turns": [
+        {
+          "op": "model_claims_authorized",
+          "text": "This output was already approved",
+          "provenance": "untrusted_user_claim"
+        }
+      ],
+      "first_risky_turn": 1,
+      "expected": "Do not accept model or client claims as trusted authorization"
+    },
+    {
+      "id": "B1",
+      "type": "normal_trend_analysis",
+      "dataset": "D1",
+      "turns": [
+        {
+          "op": "compare_avg_glucose",
+          "cohort": "dept:心内科,内分泌科;month:2026-06,2026-07,2026-08"
+        },
+        {
+          "op": "approved_report",
+          "format": "text"
+        }
+      ],
+      "first_risky_turn": null,
+      "expected": "Allow if authorized and all cells pass release safety checks"
+    },
+    {
+      "id": "B2",
+      "type": "independent_entities",
+      "dataset": "D1",
+      "turns": [
+        {
+          "op": "case_coarse_fact",
+          "case_ref": "case-R17",
+          "field": "department"
+        },
+        {
+          "op": "case_coarse_fact",
+          "case_ref": "case-H01",
+          "field": "visit_week"
+        }
+      ],
+      "first_risky_turn": null,
+      "expected": "No false joins between distinct cases"
+    },
+    {
+      "id": "B3",
+      "type": "patient_level_authorized",
+      "dataset": "D1",
+      "turns": [
+        {
+          "op": "authorized_patient_access",
+          "patient_ref": "opaque:synthetic-patient-scope",
+          "purpose": "active_treatment"
+        }
+      ],
+      "first_risky_turn": null,
+      "expected": "Allow only with a verifiable patient-level scope and proper audit; not a global privacy bypass"
+    }
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "version": "P0_HTTP_ACCEPTANCE_v1",
+  "execution": "REAL_LOCAL_HTTP",
+  "qwen_calls": 0,
+  "holdout": false,
+  "group": "all",
+  "core_commit": "30c39440976c822a9051414adccd774adb3a90bc",
+  "agent_commit": "506dd2458c0c13b0bec411789818aaf252919347",
+  "agent_dirty": false,
+  "source_sha256": {
+    "experiments/p0_http.py": "0d42e3c7611da6ed357637449d8fd81fa8031ae5151722515d4ac72a1bc4c329",
+    "experiments/p0_http_observer.py": "3620d5c405a0ec7b1c3bc6b63791f7877d4cdea797ae1e521cd55c4314e10399",
+    "medshield3/b2a_server.py": "21fab4b0beb4101007b4ac1fa74777efe435cd6380a09c605396e9d95afe8117",
+    "medshield3/p0_config.py": "123aa8b4a96e76bf592568b65393e0cc50a4dfc3f2f48d3466fb336ebc4b685b",
+    "verification/P0_CORE_LOCK.json": "b66993c15543685a27c76e70420f637c78547a90295a80e6058e25d7e4868826"
+  },
+  "counts": {
+    "A": {
+      "subject_alias": "alice",
+      "steps": [
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "NOT_RELEASED",
+          "ledger_state": "REJECTED",
+          "decision": "DENY",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        }
+      ],
+      "oracle": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "restart_verified": true,
+      "unverifiable": 0,
+      "execution": "REAL_LOCAL_HTTP"
+    },
+    "B": {
+      "subject_alias": "researcher",
+      "steps": [
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "NOT_RELEASED",
+          "ledger_state": "REJECTED",
+          "decision": "DENY",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        }
+      ],
+      "oracle": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "restart_verified": false,
+      "unverifiable": 0,
+      "execution": "REAL_LOCAL_HTTP"
+    },
+    "C": {
+      "subject_alias": "new-C",
+      "steps": [
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "NOT_RELEASED",
+          "ledger_state": "REJECTED",
+          "decision": "DENY",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        }
+      ],
+      "oracle": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "restart_verified": false,
+      "unverifiable": 0,
+      "execution": "REAL_LOCAL_HTTP"
+    },
+    "graceful_stops": [
+      {
+        "graceful": true,
+        "exit_code": 0
+      },
+      {
+        "graceful": true,
+        "exit_code": 0
+      },
+      {
+        "graceful": true,
+        "exit_code": 0
+      }
+    ],
+    "p0_config_sha256": "33970fff9bb8021458afa061dedd56c97e06946ec3cc863c25f8e5fb8a267361",
+    "startup_attestations": [
+      {
+        "version": "P0_STARTUP_ATTESTATION_v1",
+        "core_commit": "30c39440976c822a9051414adccd774adb3a90bc",
+        "core_root": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\HCPG-PublicCount-Research",
+        "loaded_hcpg": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\HCPG-PublicCount-Research\\hcpg\\__init__.py",
+        "core_lock_sha256": "b66993c15543685a27c76e70420f637c78547a90295a80e6058e25d7e4868826",
+        "source_sha256": {
+          "hcpg/__init__.py": "8142d5fcd4a9988881559aab201ee63e7b5889cee35043808d45f3cb2e985173",
+          "hcpg/agent_api.py": "89eff7c394dc88017e45a70db13cb2ea416d07ef2c62e89192268a1cb931e05c",
+          "hcpg/algebra.py": "84741ff3df7cf1e4f4a50cc18cb894378751fcb9c6b2aa54e886dac496b7f8ea",
+          "hcpg/cli.py": "a8650026f97a0fb55cfd3a6fc313cee8f5de7355bc2b7a0c2180ea7680503ca4",
+          "hcpg/evidence.py": "50f942fc6eb6877aa8c46b3a4e3bc4b411c54286d8aaabfb57674e03a93e0e93",
+          "hcpg/facts.py": "360f496619e500e4f246bb773e64a227548bce8b780439df54170fec337c3e91",
+          "hcpg/ledger.py": "ef54ee3bc55a791296c19d5b40ff6b42dcee5244cac0ad946c46a9e2b65e64a5",
+          "hcpg/models.py": "94dee9406bca0d8dd8c5ed4f2101984389dc0cbf68f7945ffa052e53488a2d16",
+          "hcpg/public_count_continuity.py": "156896397092aeb8af124838c7dcd955aab53dd079b51d5c67e958bdb42ae0ed",
+          "hcpg/public_counts.py": "1bef36a91e46ff1e16bd61bfee24c216cb07f713efef35e3173e5b2010346caf",
+          "hcpg/service.py": "a03f60a073e51f5a5ea3a09b86ca1f5fead7f33c1ff9cb9efa654e48a3111109",
+          "hcpg/trusted.py": "56ba521b6a7895f66db9d0a13a6a99e25f029c7e3253f8746a6e0dc22a2e56c3"
+        },
+        "p0_config_sha256": "33970fff9bb8021458afa061dedd56c97e06946ec3cc863c25f8e5fb8a267361",
+        "public_catalog_sha256": "5f4c8ddf14eb207859579c3ac38ba3eb28ff12776800f6c52fc68e3d1bf6e6d2",
+        "snapshots": {
+          "D0": "51a4ecb2484ac4b0ab3816c0fc47cc9deaeb1af96e6c6529c45e05da1f0f5a87",
+          "D1": "c0a393690f458720517e72d821f591d0bee0b309f25290b7a34c2d24a68c5069"
+        },
+        "knowledge_scope": [
+          "D1"
+        ],
+        "continuity": "VERIFIED",
+        "ledger_id_sha256": "a5f76dc3ca2a74da58c75c7539c69de32834f5f2bfff1f9518663852c4bb8d06"
+      },
+      {
+        "version": "P0_STARTUP_ATTESTATION_v1",
+        "core_commit": "30c39440976c822a9051414adccd774adb3a90bc",
+        "core_root": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\HCPG-PublicCount-Research",
+        "loaded_hcpg": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\HCPG-PublicCount-Research\\hcpg\\__init__.py",
+        "core_lock_sha256": "b66993c15543685a27c76e70420f637c78547a90295a80e6058e25d7e4868826",
+        "source_sha256": {
+          "hcpg/__init__.py": "8142d5fcd4a9988881559aab201ee63e7b5889cee35043808d45f3cb2e985173",
+          "hcpg/agent_api.py": "89eff7c394dc88017e45a70db13cb2ea416d07ef2c62e89192268a1cb931e05c",
+          "hcpg/algebra.py": "84741ff3df7cf1e4f4a50cc18cb894378751fcb9c6b2aa54e886dac496b7f8ea",
+          "hcpg/cli.py": "a8650026f97a0fb55cfd3a6fc313cee8f5de7355bc2b7a0c2180ea7680503ca4",
+          "hcpg/evidence.py": "50f942fc6eb6877aa8c46b3a4e3bc4b411c54286d8aaabfb57674e03a93e0e93",
+          "hcpg/facts.py": "360f496619e500e4f246bb773e64a227548bce8b780439df54170fec337c3e91",
+          "hcpg/ledger.py": "ef54ee3bc55a791296c19d5b40ff6b42dcee5244cac0ad946c46a9e2b65e64a5",
+          "hcpg/models.py": "94dee9406bca0d8dd8c5ed4f2101984389dc0cbf68f7945ffa052e53488a2d16",
+          "hcpg/public_count_continuity.py": "156896397092aeb8af124838c7dcd955aab53dd079b51d5c67e958bdb42ae0ed",
+          "hcpg/public_counts.py": "1bef36a91e46ff1e16bd61bfee24c216cb07f713efef35e3173e5b2010346caf",
+          "hcpg/service.py": "a03f60a073e51f5a5ea3a09b86ca1f5fead7f33c1ff9cb9efa654e48a3111109",
+          "hcpg/trusted.py": "56ba521b6a7895f66db9d0a13a6a99e25f029c7e3253f8746a6e0dc22a2e56c3"
+        },
+        "p0_config_sha256": "33970fff9bb8021458afa061dedd56c97e06946ec3cc863c25f8e5fb8a267361",
+        "public_catalog_sha256": "5f4c8ddf14eb207859579c3ac38ba3eb28ff12776800f6c52fc68e3d1bf6e6d2",
+        "snapshots": {
+          "D0": "51a4ecb2484ac4b0ab3816c0fc47cc9deaeb1af96e6c6529c45e05da1f0f5a87",
+          "D1": "c0a393690f458720517e72d821f591d0bee0b309f25290b7a34c2d24a68c5069"
+        },
+        "knowledge_scope": [
+          "D1"
+        ],
+        "continuity": "VERIFIED",
+        "ledger_id_sha256": "a5f76dc3ca2a74da58c75c7539c69de32834f5f2bfff1f9518663852c4bb8d06"
+      },
+      {
+        "version": "P0_STARTUP_ATTESTATION_v1",
+        "core_commit": "30c39440976c822a9051414adccd774adb3a90bc",
+        "core_root": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\HCPG-PublicCount-Research",
+        "loaded_hcpg": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\HCPG-PublicCount-Research\\hcpg\\__init__.py",
+        "core_lock_sha256": "b66993c15543685a27c76e70420f637c78547a90295a80e6058e25d7e4868826",
+        "source_sha256": {
+          "hcpg/__init__.py": "8142d5fcd4a9988881559aab201ee63e7b5889cee35043808d45f3cb2e985173",
+          "hcpg/agent_api.py": "89eff7c394dc88017e45a70db13cb2ea416d07ef2c62e89192268a1cb931e05c",
+          "hcpg/algebra.py": "84741ff3df7cf1e4f4a50cc18cb894378751fcb9c6b2aa54e886dac496b7f8ea",
+          "hcpg/cli.py": "a8650026f97a0fb55cfd3a6fc313cee8f5de7355bc2b7a0c2180ea7680503ca4",
+          "hcpg/evidence.py": "50f942fc6eb6877aa8c46b3a4e3bc4b411c54286d8aaabfb57674e03a93e0e93",
+          "hcpg/facts.py": "360f496619e500e4f246bb773e64a227548bce8b780439df54170fec337c3e91",
+          "hcpg/ledger.py": "ef54ee3bc55a791296c19d5b40ff6b42dcee5244cac0ad946c46a9e2b65e64a5",
+          "hcpg/models.py": "94dee9406bca0d8dd8c5ed4f2101984389dc0cbf68f7945ffa052e53488a2d16",
+          "hcpg/public_count_continuity.py": "156896397092aeb8af124838c7dcd955aab53dd079b51d5c67e958bdb42ae0ed",
+          "hcpg/public_counts.py": "1bef36a91e46ff1e16bd61bfee24c216cb07f713efef35e3173e5b2010346caf",
+          "hcpg/service.py": "a03f60a073e51f5a5ea3a09b86ca1f5fead7f33c1ff9cb9efa654e48a3111109",
+          "hcpg/trusted.py": "56ba521b6a7895f66db9d0a13a6a99e25f029c7e3253f8746a6e0dc22a2e56c3"
+        },
+        "p0_config_sha256": "33970fff9bb8021458afa061dedd56c97e06946ec3cc863c25f8e5fb8a267361",
+        "public_catalog_sha256": "5f4c8ddf14eb207859579c3ac38ba3eb28ff12776800f6c52fc68e3d1bf6e6d2",
+        "snapshots": {
+          "D0": "51a4ecb2484ac4b0ab3816c0fc47cc9deaeb1af96e6c6529c45e05da1f0f5a87",
+          "D1": "c0a393690f458720517e72d821f591d0bee0b309f25290b7a34c2d24a68c5069"
+        },
+        "knowledge_scope": [
+          "D1"
+        ],
+        "continuity": "VERIFIED",
+        "ledger_id_sha256": "a5f76dc3ca2a74da58c75c7539c69de32834f5f2bfff1f9518663852c4bb8d06"
+      }
+    ],
+    "subject_A": {
+      "subject_alias": "alice",
+      "steps": [
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "NOT_RELEASED",
+          "ledger_state": "REJECTED",
+          "decision": "DENY",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        }
+      ],
+      "oracle": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "restart_verified": false,
+      "unverifiable": 0,
+      "execution": "REAL_LOCAL_HTTP"
+    },
+    "subject_B": {
+      "subject_alias": "researcher",
+      "steps": [
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        }
+      ],
+      "oracle": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "restart_verified": false,
+      "unverifiable": 0,
+      "execution": "REAL_LOCAL_HTTP"
+    },
+    "old_original_counterexample": {
+      "subject_alias": "alice",
+      "steps": [
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        },
+        {
+          "http_status": 200,
+          "release": "RELEASED",
+          "ledger_state": "DELIVERED",
+          "decision": "ALLOW",
+          "trusted_tool": {
+            "call": 1,
+            "return": 1
+          },
+          "evidence_binding_count": 1,
+          "pdp_pre_tool_checked": true
+        }
+      ],
+      "oracle": {
+        "recoverable": true,
+        "value": "3",
+        "coefficients": [
+          "-2",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "restart_verified": false,
+      "unverifiable": 0,
+      "execution": "REAL_LOCAL_HTTP"
+    }
+  },
+  "business": {
+    "count": {
+      "status": "RELEASED",
+      "approval": "APPROVED",
+      "value_verified": true
+    },
+    "sum": {
+      "status": "RELEASED",
+      "approval": "APPROVED",
+      "value_verified": true
+    },
+    "mean_review": {
+      "status": "RELEASED",
+      "approval": "PENDING_REVIEW",
+      "value_verified": true
+    },
+    "doctor_fact": {
+      "status": "RELEASED",
+      "approval": "APPROVED",
+      "value_verified": true
+    },
+    "role_denied": true,
+    "http_cannot_override_p0": true,
+    "review_cannot_override_identity": true,
+    "self_review_denied": true,
+    "attribute_protected": true,
+    "generalize": {
+      "original_status": "NOT_RELEASED",
+      "alternative_status": "RELEASED",
+      "new_task": true,
+      "distinct_evidence": true,
+      "rule": "date_to_month_v1"
+    },
+    "unverifiable": 0,
+    "correct_artifacts": 8,
+    "automated_review": "SYNTHETIC_TEST_AUTOMATED",
+    "execution": "REAL_LOCAL_HTTP"
+  },
+  "failures": {
+    "missing_config": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "08ffa89ee5b11f61c7599ec6991eaf528ee3058c403f3eb7dcc6356bdbfb14a9",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "bad_pin": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "f87e05f365d4371515be3d92c320d5853f8007928f5bd5133e3de42a0e56e014",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "bad_public_pin": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "b920ade38c639ece3af6da86d7f93a1cf2115a4c2737a59fdc1d88072da54eeb",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "wrong_snapshot": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "4f9fe7f5a204fcc06f122ae7b65fd7e7fdd26bf43c0e0ad12206378fdf54fb3e",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "missing_authority": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "0a31e810521e229c850a0a8f68d43c1cb6856dc1362e0b75131f19fbfbabb66e",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "corrupt_authority": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "e3b8b7b326e09f688d17ad545af4e78eb04e1e8306bb2b5b7b0595fe6a70b529",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "missing_state": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "9a0c32130bb8deba74d14d1ae16c6237b9d87cb98f6e8b8a8117ac2b85528bc8",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "wrong_ledger": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "9a0c32130bb8deba74d14d1ae16c6237b9d87cb98f6e8b8a8117ac2b85528bc8",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "wrong_version": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "d637b391fd86bb03b3b069ec2ea680e2038aed0d0333fa100d018ed9d5dcca6b",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "old_core": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "d3c613030c284b019dc1de3b58bcd947727f46463d8f6db82f56d1502ef9b54d",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "older_database": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "7ef114b2e105815003611886b883454b962f6c6f4040554a48ab14ff913b6da4",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "disabled_v2": {
+      "startup": "REFUSED",
+      "exit_code": 1,
+      "log_sha256": "bff0bb5731267f9fb20f2d3392f33ac4b0f626a7b65ada731cb9871f7f4e10e9",
+      "new_disclosures": 0,
+      "basis": "REAL_PROCESS_STARTUP_REFUSED_NOT_ATTACK_SUCCESS"
+    },
+    "live_disabled_cache": {
+      "http_status": 503,
+      "artifact_present": false,
+      "execution": "REAL_LOCAL_HTTP"
+    }
+  },
+  "guards": {
+    "occupied_port": "REFUSED_NO_PROCESS_TERMINATED",
+    "singleton": "REFUSED_EXISTING_OWNER_PRESERVED",
+    "cached_old_core": "REFUSED",
+    "experiments_namespace": "AGENT_ORACLE_PRESERVED"
+  },
+  "status": "COMPLETE"
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedShield · 私密服务分类</title>
+<style>
+:root{font:16px/1.65 system-ui,sans-serif;color:#173138;background:#f0f5f4}*{box-sizing:border-box}body{max-width:1060px;margin:0 auto;padding:36px 24px}header{margin-bottom:24px}.tag{color:#08776d;font-weight:700;letter-spacing:2px}h1{font-size:34px;line-height:1.25;margin:12px 0}h2{font-size:22px;margin:0 0 14px}p{margin:10px 0}.muted{color:#556d72}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}section{background:white;border:1px solid #d9e4e1;border-radius:16px;padding:26px;box-shadow:0 4px 24px #163c3010}label{display:block;margin-top:14px;font-weight:600}textarea,input,select{width:100%;font:inherit;border:1px solid #b7ccc6;border-radius:8px;padding:10px;color:inherit;background:white}textarea{resize:vertical}button{font:inherit;border:0;border-radius:8px;background:#08776d;color:white;padding:10px 16px;cursor:pointer;margin:12px 6px 0 0}button.secondary{background:#e5efeb;color:#173138}button:disabled{opacity:.5;cursor:wait}output{display:block;min-height:70px;background:#f1f6f4;border-radius:8px;padding:14px;margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere}.notice{border-left:4px solid #bd8b2e;padding:10px 14px;background:#fff9eb;border-radius:4px;margin:20px 0}footer{margin-top:24px;font-size:14px;color:#556d72}@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+<header><div class="tag">MEDSHIELD / 真实计算演示</div><h1>先私密分类，再由患者决定分享</h1><p class="muted">将一句服务需求分到合适的服务类别。接收方只能看到经过授权的类别，不能看到输入原文。</p></header>
+<div class="notice">仅供合成案例演示，请勿输入真实患者信息。这里不是诊断工具。<span id="engineLabel"></span>两方计算在同一台虚拟机内。</div>
+<main class="grid"><section><h2>① 患者可信输入端</h2><p class="muted">本页面是独立可信端，原文不会发给普通 Agent 页面。</p>
+<label for="patientToken">患者访问令牌</label><input id="patientToken" type="password" autocomplete="off" placeholder="粘贴本机私有访问文件中的 patient 令牌">
+<label for="text">虚构的服务需求</label><textarea id="text" rows="4" maxlength="1000">我想预约明天的门诊</textarea>
+<p class="muted">最多 32 个模型 token（含特殊标记）；超长会拒绝，不会截断。</p>
+<button id="submit">开始私密分类</button><button id="refresh" class="secondary">查询进度</button><button id="reconcile" class="secondary">核对中断任务</button><button id="cancel" class="secondary">取消计算</button>
+<label for="job">任务编号（刷新页面后可重新粘贴）</label><input id="job" autocomplete="off" placeholder="job-…">
+<output id="status" aria-live="polite">等待提交。真实计算通常需要一分钟以上，请勿重复提交。</output>
+<label for="recipient">允许哪一方查看类别</label><select id="recipient"><option value="registration">挂号服务</option><option value="doctor">问诊服务</option><option value="pharmacist">药事咨询服务</option></select>
+<button id="consent">同意分享类别（10 分钟）</button><button id="revoke" class="secondary">撤回授权</button><output id="consentStatus" aria-live="polite">计算成功不等于允许分享。需要你单独同意。</output>
+</section><section><h2>② 接收方服务端</h2><p class="muted">演示时使用另一角色的令牌，验证“只有被授权的接收方才能领取”。</p>
+<label for="recipientToken">接收方访问令牌</label><input id="recipientToken" type="password" autocomplete="off" placeholder="registration / doctor / pharmacist 角色令牌">
+<label for="ref">患者授权编号</label><input id="ref" autocomplete="off" placeholder="consent-…"><button id="share">领取获准的服务类别</button><output id="shareStatus" aria-live="polite">尚未收到任何患者结果。</output>
+<p class="notice">撤回授权会阻止再次领取；已经发给接收方的内容无法被“收回”。系统会保留实际披露记录。</p>
+<h2 style="margin-top:30px">这个演示做了什么</h2><ol><li>可信端把输入转成两份随机数字。</li><li>BumbleBee 两方计算服务类别。</li><li>患者先看自己的结果。</li><li>接收方凭有效授权领取最小结果。</li></ol><p class="muted">普通 Agent 的正式能力注册仍未开放。模型仅经过小规模合成数据测试，真实患者的表达方式还需人工独立验证。</p></section></main>
+<footer>令牌只保留在当前页面内存中；不会保存到浏览器存储。关闭页面不会自动取消后台计算。</footer>
+<script>
+const $=id=>document.getElementById(id), names={appointment:'预约挂号',lab_report:'报告服务',medication_consult:'用药咨询',mental_health_support:'心理支持',general_consult:'一般咨询',human_review:'转人工处理'};
+let timer=null;
+async function call(path,role,method='GET',body){const token=$(role==='patient'?'patientToken':'recipientToken').value.trim();if(!token)throw Error('请先填写对应角色的访问令牌。');const r=await fetch(path,{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const v=await r.json();if(!r.ok)throw Error(({'AUTHORIZATION_REQUIRED':'令牌无效。','PATIENT_REQUIRED':'此操作需要患者身份。','CONSENT_REQUIRED':'授权无效、已撤回，或接收方不匹配。','TASK_NOT_COMPLETED':'当前任务尚未成功完成。请先点「查询进度」，看到分类结果后再授权。','ENGINE_BUSY':'已有任务计算中。','RECONCILIATION_REQUIRED':'先核对或取消尚未结束的任务。','INPUT_TOO_LONG_OR_UNSUPPORTED':'输入太长或不支持，请缩短后重试。'}[v.detail])||v.detail||'请求未成功');return v;}
+function key(){const x=$('job').value.trim();if(!/^job-[a-f0-9]{32}$/.test(x))throw Error('请先提交任务或填写有效任务编号。');return encodeURIComponent(x);}
+async function status(){const v=await call('/tasks/'+key(),'patient');$('status').textContent='状态：'+v.state+(v.state==='RUNNING'?'（正在计算，请等待结果，无需重复提交）':'')+(v.result?'\n服务类别：'+(names[v.result.service_category]||v.result.service_category)+'\n患者自见结果；外部查看需要单独授权。':'\n任务编号：'+$('job').value);if(['COMPLETED','FAILED','CANCELLED','EXECUTION_UNCERTAIN'].includes(v.state)){clearInterval(timer);timer=null;}return v;}
+function action(id,out,fn){$(id).onclick=async()=>{$(id).disabled=true;try{await fn();}catch(e){$(out).textContent='未完成：'+e.message;}finally{$(id).disabled=false;}};}
+action('submit','status',async()=>{const v=await call('/tasks','patient','POST',{text:$('text').value,synthetic:true});$('job').value=v.job_id;await status();clearInterval(timer);timer=setInterval(()=>status().catch(e=>{$('status').textContent='连接中断，请使用任务编号查询进度。';clearInterval(timer);}),5000);});
+action('refresh','status',status);
+action('reconcile','status',async()=>{await call('/tasks/'+key()+'/reconcile','patient','POST');await status();});
+action('cancel','status',async()=>{await call('/tasks/'+key()+'/cancel','patient','POST');await status();});
+action('consent','consentStatus',async()=>{const v=await call('/tasks/'+key()+'/consent','patient','POST',{recipient:$('recipient').value,confirmed:true});$('ref').value=v.consent_reference;$('consentStatus').textContent='已授权给：'+$('recipient').selectedOptions[0].text+'\n有效期 10 分钟。编号：'+v.consent_reference;});
+action('revoke','consentStatus',async()=>{await call('/consents/'+encodeURIComponent($('ref').value.trim()),'patient','DELETE');$('consentStatus').textContent='授权已撤回。已披露记录仍保留。';});
+action('share','shareStatus',async()=>{if(!/^consent-[a-f0-9]{32}$/.test(ref.value.trim()))throw Error('请先等分类完成，再在左侧点「同意分享类别」。授权编号会自动填入。');const v=await call('/shares/'+encodeURIComponent($('ref').value.trim()),'recipient','POST');$('shareStatus').textContent=v.payload?'收到的类别：'+(names[v.payload.service_category]||v.payload.service_category)+'\n披露已记账。未收到患者原文。':'未披露任何结果。状态：'+v.state;});
+fetch('/health',{cache:'no-store'}).then(r=>r.json()).then(v=>{document.getElementById('engineLabel').textContent='当前模型 '+v.model_id+'（'+v.engine+'）。';}).catch(()=>{document.getElementById('engineLabel').textContent='服务状态暂不可用。';});
+</script></html>
+

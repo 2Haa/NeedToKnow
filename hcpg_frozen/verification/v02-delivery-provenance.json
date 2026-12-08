@@ -1,0 +1,9 @@
+{
+  "evaluated_commit": "afccf1247e86067ac0ac7fbaa2a06d62f622607b",
+  "post_evaluation_change": "Only experiments/find_counterexamples.py now explicitly loads frozen v0.1 for reproduction; detector/generator/main evaluator/oracle unchanged",
+  "input_manifest_sha256": {
+    "artifacts\\v02-development-final\\trusted-inputs.json": "65469bd5ec64f3a73da634b1afce04a0ccc6e0013a8f4452e36e1982ad50d06a",
+    "artifacts\\v02-holdout-final\\trusted-inputs.json": "4461a2882cc651ade228ade701d47e9dac4fd4319b3d78fafc2f9ce99bb4e1e5"
+  },
+  "counterexample_reproduction": "v0.1 development counterexamples: 51\n{'family': 'unknown_union', 'seed': 1101, 'replicate': 0, 'target': ['p00051', 'p00052', 'p00053'], 'operations': ['sum', 'mean', 'mean', 'mean']}\n"
+}

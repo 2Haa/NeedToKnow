@@ -1,0 +1,22 @@
+................................F.                                       [100%]
+================================== FAILURES ===================================
+_______________ test_safe_legacy_off_activation_retains_history _______________
+
+lab = (<hcpg.trusted.TrustedData object at 0x000001ED799D1EE0>, <function lab.<locals>.auth at 0x000001ED788C8A40>, <functio...3', ...}, '1': {'0', '1', '10', '11', '12', '13', ...}, '2': {'0', '1', '22', '23', '24', '25', ...}}, {'0', '1'}, ...)
+tmp_path = WindowsPath('C:/Users/Fighting/AppData/Local/Temp/pytest-of-Fighting/pytest-105/test_safe_legacy_off_activatio0')
+
+    def test_safe_legacy_off_activation_retains_history(lab,tmp_path):
+        data,auth,registry,ledger,_,target,_=lab;old=HCPG(data,ledger)
+        receipts=chain(old,auth('B'),indices=(0,1));before=ledger.path.read_bytes()
+        public=registry();backup=tmp_path/'before-activation'
+        activate_public_counts(ledger,data,public,backup)
+>       assert backup.read_bytes()==before
+E       AssertionError: assert b'SQLite form...1\xfb\x97\x00' == b'SQLite form...1\xfb\x97\x00'
+E         
+E         At index 27 diff: b'\x01' != b'\x08'
+E         Use -v to get more diff
+
+tests\test_p0_public_scope.py:267: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_p0_public_scope.py::test_safe_legacy_off_activation_retains_history
+1 failed, 33 passed in 1.19s

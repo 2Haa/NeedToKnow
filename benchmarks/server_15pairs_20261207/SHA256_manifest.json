@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-07T14:43:07+08:00",
+  "run_id": "srv20261207-formal01",
+  "hostname": "mju-G5500-V7",
+  "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+  "files": {
+    "formal_srv20261207-formal01_evidence.tar.gz": {
+      "size_bytes": 189674,
+      "sha256": "d5ced35093772e9a25653635fb85b668bf085eb922687f3f2d8023a8502e4ee5"
+    },
+    "formal_srv20261207-formal01.stdout.log": {
+      "size_bytes": 3488,
+      "sha256": "cef658906f5312fc4f31068ea0b0fc933063f8adf7223a31bb6f7b216a735f29"
+    },
+    "formal_srv20261207-formal01/spec.json": {
+      "size_bytes": 2107,
+      "sha256": "861c5d2caf0bda2266b7e2ae023f160a3cc9cfffc53169981d460727f889e72d"
+    },
+    "formal_srv20261207-formal01/results.json": {
+      "size_bytes": 53818,
+      "sha256": "8b05d76842c22991f82bdcef324d8e7d46c2302edfb03ecba2d4c2140c45fabc"
+    },
+    "formal_srv20261207-formal01/paired_audit.json": {
+      "size_bytes": 935,
+      "sha256": "f955246f18fd40ca9f8506eea1437eb8eb829b981eda5c465f0988cd9e74a74e"
+    },
+    "formal_srv20261207-formal01/progress.json": {
+      "size_bytes": 1264,
+      "sha256": "a6824def3e689249947c08de30c7d49e3b74c22d4e005adff171b9968856c44a"
+    },
+    "formal_srv20261207-formal01/frontend_benchmark.json": {
+      "size_bytes": 1613,
+      "sha256": "793545d984d2bae99ccf133c8f562aeca5bd8d4e688c70a9720906cf2a953c88"
+    }
+  }
+}

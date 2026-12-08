@@ -1,0 +1,9 @@
+{
+  "sha256": "27f5689181901cac14253705a0faaf599fbb849756e90697bda84731216cf91a",
+  "normal_n": 30,
+  "challenge_n": 20,
+  "human_review_pending": true,
+  "selection": "fixed v3 heads; smallest auxiliary cutoff meeting v2 validation coverage .60, accepted accuracy .90, rejection .80; confidence cutoff 0; no final retuning",
+  "old_v3_final": "development only",
+  "independent_clinical_data": false
+}

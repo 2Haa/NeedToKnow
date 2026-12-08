@@ -1,0 +1,28 @@
+{
+  "transport": "REAL_EDGE_EXISTING_BFF_GET_ONLY",
+  "status": "PASS",
+  "screenshots": [
+    "product-home-1366x768.png",
+    "product-home-1920x1080.png",
+    "product-home-full-1920.png",
+    "product-home-mobile-390x844.png",
+    "platform-workbench-1366x768.png",
+    "platform-workbench-1920x1080.png",
+    "platform-privacy-1366x768.png",
+    "platform-privacy-1920x1080.png",
+    "platform-compute-1366x768.png",
+    "platform-compute-1920x1080.png",
+    "platform-records-1366x768.png",
+    "platform-records-1920x1080.png",
+    "platform-reviewer-1366x768.png"
+  ],
+  "checks": {
+    "home_to_real_workspace": true,
+    "home_mobile_navigation": true,
+    "four_business_views_real_api": true,
+    "reviewer_entry": true,
+    "real_unavailable_adapters": 2,
+    "mutating_requests": 0,
+    "browser_errors": 0
+  }
+}

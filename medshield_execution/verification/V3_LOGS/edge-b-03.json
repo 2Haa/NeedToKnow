@@ -1,0 +1,69 @@
+{
+  "transport": "REAL_LOCAL_HTTP_EDGE",
+  "phase": "b",
+  "checks": {
+    "real_multi_completed": 2,
+    "real_cross_session": [
+      "RELEASED",
+      "RELEASED",
+      "NOT_RELEASED"
+    ],
+    "real_qwen_no_downgrade": true
+  },
+  "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "screenshots": [
+    "v3-task-1366x768.png",
+    "v3-task-1920x1080.png",
+    "v3-capabilities-1366x768.png",
+    "v3-clarify-1366x768.png",
+    "v3-invalid-plan-1366x768.png",
+    "v3-real-multi-1-1366x768.png",
+    "v3-real-multi-2-1366x768.png",
+    "v3-not-released-1366x768.png",
+    "v3-algorithm-unavailable-1366x768.png"
+  ],
+  "planning": [
+    {
+      "status": "CLARIFY",
+      "source": "DETERMINISTIC_PREFLIGHT",
+      "goal_sha256": "cd7a484cb6aa6b73afbf8bf8aed7754119833998310254b0110d8c4bf5657c81"
+    },
+    {
+      "status": "INVALID_PLAN",
+      "source": "DETERMINISTIC_PREFLIGHT",
+      "goal_sha256": "dacf62ea7e67d7b1848e1b6e998b04620c581a6602c3db22ba84ae88612357f8"
+    },
+    {
+      "status": "READY",
+      "source": "REAL_LOCAL_QWEN",
+      "goal_sha256": "7b51255af7c724f5fd602099b7a076080fff307bafb8982bdf507f041a3bed33"
+    },
+    {
+      "status": "READY",
+      "source": "REAL_LOCAL_QWEN",
+      "goal_sha256": "5045840683faca62b7ea93dcbf05d5bece7074d0e046a50c7fe00edab95c2490"
+    },
+    {
+      "status": "READY",
+      "source": "REAL_LOCAL_QWEN",
+      "goal_sha256": "7c0cdeed0be9bfab9de12f2e4dbec23a37d0239e1f0869b9028f5bcc1115c837"
+    },
+    {
+      "status": "READY",
+      "source": "REAL_LOCAL_QWEN",
+      "goal_sha256": "fc581455de7589c6a63b8c157654aa7e0a28721ce57f809567b21570209c080d"
+    },
+    {
+      "status": "READY",
+      "source": "REAL_LOCAL_QWEN",
+      "goal_sha256": "751354bfe9e7979ee8ba05c5f9d21ba2c9076ee28da43041a29c6de5e98222ed"
+    },
+    {
+      "status": "READY",
+      "source": "REAL_LOCAL_QWEN",
+      "goal_sha256": "e2ff3782d7e510376efbbb35921d04bce25fdeb5489718e9ac40b732d862c76b"
+    }
+  ],
+  "failures": [],
+  "status": "FAIL"
+}

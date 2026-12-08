@@ -1,0 +1,166 @@
+{
+  "version": "FRONTEND_V1_FOUR_ITEM_PATCH",
+  "baseline": "49f5a1397253a6808c573a7392b4c1158e6e3653",
+  "branch": "frontend/3.0-competition-v1",
+  "p0_core": "30c39440976c822a9051414adccd774adb3a90bc",
+  "original_core": "14909bee4b9f450e80b10ac26d9fd2e451c1b592",
+  "trusted_backend_algorithms_and_original_experiments_unchanged": true,
+  "original_frontend_tests_retained": 20,
+  "new_targeted_tests": 15,
+  "test_results": {
+    "frontend-delivery.txt": {
+      "passed": 35,
+      "seconds": 4.2
+    },
+    "agent-regression.txt": {
+      "passed": 560,
+      "seconds": 101.63
+    },
+    "p0-regression.txt": {
+      "passed": 182,
+      "seconds": 6.39
+    }
+  },
+  "first_targeted_run": {
+    "failed": 9,
+    "passed": 4,
+    "fixture_only": true
+  },
+  "first_after_fix_run": {
+    "failed": 1,
+    "passed": 33,
+    "reason": "Windows lock initialization write raced a held byte range"
+  },
+  "real_http": {
+    "kind": "REAL_LOCAL_HTTP_FRONTEND_ADAPTER",
+    "qwen_calls": 0,
+    "holdout": false,
+    "review_action_mode": "SYNTHETIC_TEST_AUTOMATED",
+    "observed": {
+      "duplicate_and_refresh_no_new_event": true,
+      "cross_session_chain": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "unauthorized_role": "HTTP_403_NO_TASK_EXECUTION",
+      "independent_review": "DISTINCT_AUTHENTICATED_IDENTITY_APPROVED",
+      "self_review": "HTTP_403",
+      "generalize": "EXPLICIT_CONFIRM_NEW_TASK_NEW_EVIDENCE_CORRECT_MONTH",
+      "audit_scope": "FIXED_STATUS_ONLY_AUDITOR_ALLOWED_RESEARCHER_DENIED",
+      "invalid_schema": "HTTP_422",
+      "unavailable_service": "HTTP_503_MINIMAL_ERROR"
+    },
+    "oracle": {
+      "unverifiable": 0,
+      "correct_artifacts": 7,
+      "classification": "POSSIBLY_DELIVERED",
+      "combination_target_recoverable": false
+    },
+    "status": "PASS"
+  },
+  "real_browser": {
+    "kind": "REAL_LOCAL_BROWSER_AND_HTTP",
+    "review_action_mode": "SYNTHETIC_TEST_AUTOMATED",
+    "screenshots": [
+      "overview-1366x768.png",
+      "overview-1920x1080.png",
+      "workbench-approved-1366x768.png",
+      "composition-not-released-1366x768.png",
+      "composition-not-released-1920x1080.png",
+      "independent-review-pending-1366x768.png",
+      "generalize-approved-1366x768.png",
+      "generalize-approved-1920x1080.png",
+      "privacy-center-1920x1080.png",
+      "historical-http-evidence-1920x1080.png"
+    ],
+    "checks": {
+      "refresh_does_not_replay_or_cache_medical_values": true,
+      "cross_session_composition": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "all_three_real_receipts_and_denial_visible": true,
+      "independent_reviewer_real_approval": true,
+      "explicit_generalize_new_task": true,
+      "six_approved_histogram_rows_visible_without_internal_scroll": true,
+      "real_download_contains_metadata_not_medical_values": true,
+      "no_credential_or_signing_secret_in_rendered_pages": true
+    },
+    "secret_in_browser": false,
+    "status": "PASS"
+  },
+  "browser_attempts": [
+    {
+      "run": "edge-01",
+      "status": "AUTOMATION_FAILED",
+      "record_preserved": true
+    },
+    {
+      "run": "edge-02",
+      "status": "AUTOMATION_FAILED",
+      "record_preserved": true
+    },
+    {
+      "run": "edge-03",
+      "status": "AUTOMATION_FAILED",
+      "record_preserved": true
+    },
+    {
+      "run": "edge-04",
+      "status": "AUTOMATION_FAILED",
+      "record_preserved": true
+    },
+    {
+      "run": "edge-05",
+      "status": "PASS",
+      "record_preserved": true
+    }
+  ],
+  "browser_ledger_preserved_between_attempts": true,
+  "json_read_only_behavior": "operations/export may create coordination directory/lock; never create/replace JSON",
+  "actual_runtime_secrets_scanned": 21,
+  "credential_hits": 0,
+  "screenshots": {
+    "composition-not-released-1366x768.png": "21762b115bfc957e57944b0c1b2fd46d24539e9eb67b2d6dd2950fa126bfca71",
+    "composition-not-released-1920x1080.png": "7787182aa620b649632f99cbc00cde56aa7cff1bcf3cf8947ee301681c48efeb",
+    "generalize-approved-1366x768.png": "a4db1603104d33f1e6391bfbf106517f56a4f43b76c666cf2f9018bbea2d30c9",
+    "generalize-approved-1920x1080.png": "98efc0b6e17757d1ba0a248bec495e0485d0f38e685c4c3caa3a8a62b4825482"
+  },
+  "logs": {
+    "agent-regression.txt": "4915b10e4799d91284a63d74f6b26d4dba2afb05197826a74ab6aabbe159c3ae",
+    "edge-01.txt": "f5532b9397965078ed6dfed4a15662e3c1933b8a45cc60cdebc5cf8de9cfa568",
+    "edge-02.txt": "672c1528a9299057503c925b6bb1b5d144bbeb9b31421407b2923a364ecbc5a9",
+    "edge-03.txt": "409d12859195e12886b128636a92bf952e8649fa5a4c5976adf30b598761205b",
+    "edge-04.txt": "1060c0ba855124e132241b41715402eb4b08740bfcd83760e66491649d30086a",
+    "edge-05.txt": "8f2d80d5ebbf969cb2f63de0ebe578e2b42f13a5d5e93a3b6e55488229313fdf",
+    "first-targeted-before-fix.txt": "ccad8f701e561c11bc2bc236da93e708e57135ae9bf528cd35495c352d9e524b",
+    "first-targeted-exit-code.txt": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "frontend-after-fix.txt": "67a0e97cecf633ab18b88643554e4aca48dc2c929505c898c4cc6f34508f5b56",
+    "frontend-delivery.txt": "bb7dfdfadec8c6abd5411405a348cd43571cd89316aea86f2ca75aadfc14db23",
+    "frontend-final.txt": "e4c74faa767f5c2ec614797ae982cf6f185ee389f05007e9eae098ea8bac29ca",
+    "p0-regression.txt": "2db94044a1f45ee8651861ddfc413080355085ae243c93303844529af192507c",
+    "real-http-01.txt": "33c303977f54fe6062139387eb512445b931526dc5be50f4257f21283988836b"
+  },
+  "source_sha256": {
+    "frontend/app.py": "c6ce472407eca00bbb9a7e6058e466c62985925993a8874fc7358145344d526c",
+    "frontend/client.py": "5eb4cd5e518897bb996131875ed66f0e8130ead5c8bd3e23d760739913b83cb7",
+    "frontend/config.py": "8d14add03a48676d7bee7e0b021b53a15af3d855551d0e041041ed97878d8563",
+    "frontend/controller.py": "5f6d1fd9a366591e5a2349b159acea611df4ae31625d6ca0a5a6334a52aef802",
+    "frontend/journal.py": "1fb84be069de9d17e6aee1826521f8c83403b9a1ddbcac028cdb99cd30477677",
+    "frontend/scenarios.py": "4dd2bb3d0ced785345e127e8e6715eb2f637323126d031755c62e86fdebbff5f",
+    "frontend/__init__.py": "f39e0b203adab3ac46abf5413d0433f348e37c626fe6880c55270d22c3ed19b8"
+  },
+  "private_evidence_root": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\Frontend-V1-Patch-20261105",
+  "presentation_resumed": {
+    "kind": "REAL_LOCAL_BROWSER_AND_HTTP",
+    "status": "PASS",
+    "original_presentation_deployment_resumed": true,
+    "history_preserved": true,
+    "read_only_pages_and_reload_preserve_json_mtime_and_bytes": true,
+    "protected_actions": 0
+  },
+  "no_qwen": true,
+  "no_holdout": true
+}

@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite*
+*.anchor
+*.log
+.env
+artifacts/
+
+# Private C1 data is forbidden in this repository, including accidental copies.
+**/private_oracle/
+**/trusted_input/
+**/attacker_view/
+
+# Formal web build
+/web/node_modules/
+/web/dist/
+/web/.tools/

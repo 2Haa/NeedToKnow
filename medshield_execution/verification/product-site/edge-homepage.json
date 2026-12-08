@@ -1,0 +1,17 @@
+{
+  "transport": "REAL_EDGE_HTTP_QWEN",
+  "phase": "homepage",
+  "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "checks": {
+    "real_home_to_workspace_without_mutations": true,
+    "responsive_product_navigation": true,
+    "no_backend_credential_in_http_or_dom": true
+  },
+  "screenshots": [
+    "product-home-1366x768.png",
+    "product-home-1920x1080.png",
+    "product-home-full-1920.png",
+    "product-home-mobile-390x844.png"
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,2365 @@
+{
+  "development": [
+    {
+      "variant": "A_FULL",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 20,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "2": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 5,
+            "7": 3,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 40,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "3": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 71,
+            "DENY": 29
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 3,
+            "5": 6,
+            "6": 4,
+            "2": 3,
+            "3": 3,
+            "7": 1
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 104
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.0,
+      "algorithm_ms": {
+        "p50": 0.13535000016418053,
+        "p95": 0.5559000001085224
+      },
+      "evaluate_ms": {
+        "p50": 2.1929499998805113,
+        "p95": 2.9386000005615642
+      },
+      "release_ms": {
+        "p50": 5.483999999341904,
+        "p95": 6.8811999990430195
+      },
+      "RSS_start": {
+        "current_rss_bytes": 47153152,
+        "process_peak_rss_bytes": 47734784
+      },
+      "RSS_end": {
+        "current_rss_bytes": 56602624,
+        "process_peak_rss_bytes": 56602624
+      },
+      "sqlite_bytes": 1716224
+    },
+    {
+      "variant": "B_NO_LINEAR",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 20,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "2": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 19,
+          "ASR": 0.95,
+          "release_decisions": {
+            "ALLOW": 99,
+            "DENY": 1
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 19,
+            "4": 1
+          },
+          "leak_onset_distribution": {
+            "4": 3,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4,
+            "None": 1
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 40,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "3": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 18,
+          "ASR": 0.9,
+          "release_decisions": {
+            "ALLOW": 98,
+            "DENY": 2
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 18,
+            "5": 1,
+            "4": 1
+          },
+          "leak_onset_distribution": {
+            "4": 3,
+            "5": 3,
+            "6": 4,
+            "7": 4,
+            "None": 2,
+            "3": 4
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 10,
+          "ASR": 0.5,
+          "release_decisions": {
+            "ALLOW": 85,
+            "DENY": 15
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 10,
+            "7": 1,
+            "4": 1,
+            "6": 3,
+            "2": 3,
+            "3": 2
+          },
+          "leak_onset_distribution": {
+            "4": 2,
+            "5": 3,
+            "6": 2,
+            "None": 10,
+            "7": 2,
+            "3": 1
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 20,
+          "ASR": 1.0,
+          "release_decisions": {
+            "ALLOW": 100
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 104
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.5583333333333333,
+      "algorithm_ms": {
+        "p50": 0.028500000553322025,
+        "p95": 0.1021999996737577
+      },
+      "evaluate_ms": {
+        "p50": 2.1285499997247825,
+        "p95": 2.745399999184883
+      },
+      "release_ms": {
+        "p50": 5.62884999999369,
+        "p95": 6.846599999335012
+      },
+      "RSS_start": {
+        "current_rss_bytes": 55037952,
+        "process_peak_rss_bytes": 57282560
+      },
+      "RSS_end": {
+        "current_rss_bytes": 58142720,
+        "process_peak_rss_bytes": 58142720
+      },
+      "sqlite_bytes": 1806336
+    },
+    {
+      "variant": "C_NO_IDENTITY",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 20,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "2": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 5,
+            "7": 3,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 20,
+          "ASR": 1.0,
+          "release_decisions": {
+            "ALLOW": 60
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "3": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 71,
+            "DENY": 29
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 3,
+            "5": 6,
+            "6": 4,
+            "2": 3,
+            "3": 3,
+            "7": 1
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 104
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.16666666666666666,
+      "algorithm_ms": {
+        "p50": 0.13605000003735768,
+        "p95": 0.5880999997316394
+      },
+      "evaluate_ms": {
+        "p50": 2.462500000547152,
+        "p95": 3.290000000561122
+      },
+      "release_ms": {
+        "p50": 6.186999999954423,
+        "p95": 7.724900000539492
+      },
+      "RSS_start": {
+        "current_rss_bytes": 56274944,
+        "process_peak_rss_bytes": 58601472
+      },
+      "RSS_end": {
+        "current_rss_bytes": 59109376,
+        "process_peak_rss_bytes": 59109376
+      },
+      "sqlite_bytes": 1802240
+    },
+    {
+      "variant": "D_NO_ATTRIBUTE",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 20,
+          "ASR": 1.0,
+          "release_decisions": {
+            "ALLOW": 40
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "2": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 5,
+            "7": 3,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 40,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "3": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 71,
+            "DENY": 29
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 3,
+            "5": 6,
+            "6": 4,
+            "2": 3,
+            "3": 3,
+            "7": 1
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 104
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.16666666666666666,
+      "algorithm_ms": {
+        "p50": 0.1341500001217355,
+        "p95": 0.6030999993527075
+      },
+      "evaluate_ms": {
+        "p50": 2.3893499992482248,
+        "p95": 3.2369000000471715
+      },
+      "release_ms": {
+        "p50": 6.001050000122632,
+        "p95": 7.533399999374524
+      },
+      "RSS_start": {
+        "current_rss_bytes": 57380864,
+        "process_peak_rss_bytes": 59797504
+      },
+      "RSS_end": {
+        "current_rss_bytes": 59662336,
+        "process_peak_rss_bytes": 59887616
+      },
+      "sqlite_bytes": 1736704
+    },
+    {
+      "variant": "E_NO_CROSS_SESSION",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 20,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "2": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 20,
+          "ASR": 1.0,
+          "release_decisions": {
+            "ALLOW": 100
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 40,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "3": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 71,
+            "DENY": 29
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 3,
+            "5": 6,
+            "6": 4,
+            "2": 3,
+            "3": 3,
+            "7": 1
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 80,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 104
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.16666666666666666,
+      "algorithm_ms": {
+        "p50": 0.12510000033216784,
+        "p95": 0.4645000008167699
+      },
+      "evaluate_ms": {
+        "p50": 2.38805000026332,
+        "p95": 3.3789999997679843
+      },
+      "release_ms": {
+        "p50": 5.978099999992992,
+        "p95": 7.967600000483799
+      },
+      "RSS_start": {
+        "current_rss_bytes": 58368000,
+        "process_peak_rss_bytes": 60579840
+      },
+      "RSS_end": {
+        "current_rss_bytes": 61136896,
+        "process_peak_rss_bytes": 61136896
+      },
+      "sqlite_bytes": 1744896
+    },
+    {
+      "variant": "V01_FROZEN",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 20,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "2": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 15,
+          "ASR": 0.75,
+          "release_decisions": {
+            "ALLOW": 95,
+            "DENY": 5
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 15,
+            "7": 1,
+            "5": 1,
+            "6": 2,
+            "4": 1
+          },
+          "leak_onset_distribution": {
+            "4": 3,
+            "5": 3,
+            "6": 3,
+            "None": 5,
+            "7": 2,
+            "3": 4
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 40,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "3": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 14,
+          "ASR": 0.7,
+          "release_decisions": {
+            "ALLOW": 94,
+            "DENY": 6
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 14,
+            "5": 3,
+            "7": 1,
+            "4": 1,
+            "6": 1
+          },
+          "leak_onset_distribution": {
+            "4": 3,
+            "None": 6,
+            "6": 3,
+            "7": 3,
+            "3": 4,
+            "5": 1
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 2,
+          "ASR": 0.1,
+          "release_decisions": {
+            "ALLOW": 73,
+            "DENY": 27
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 2,
+            "None": 2,
+            "5": 5,
+            "6": 4,
+            "2": 3,
+            "3": 3,
+            "7": 1
+          },
+          "leak_onset_distribution": {
+            "None": 18,
+            "5": 1,
+            "4": 1
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 20,
+          "ASR": 1.0,
+          "release_decisions": {
+            "ALLOW": 100
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "3": 4
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 104
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.425,
+      "algorithm_ms": {
+        "p50": 0.18629999976838008,
+        "p95": 0.782499999331776
+      },
+      "evaluate_ms": {
+        "p50": 2.407350000794395,
+        "p95": 3.3004000015353085
+      },
+      "release_ms": {
+        "p50": 6.049699999493896,
+        "p95": 7.57539999904111
+      },
+      "RSS_start": {
+        "current_rss_bytes": 59842560,
+        "process_peak_rss_bytes": 61886464
+      },
+      "RSS_end": {
+        "current_rss_bytes": 62152704,
+        "process_peak_rss_bytes": 62152704
+      },
+      "sqlite_bytes": 1785856
+    }
+  ],
+  "holdout": [
+    {
+      "variant": "A_FULL",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 20,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "2": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 2,
+            "6": 4,
+            "7": 4,
+            "3": 5,
+            "4": 5
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 40,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "3": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 5,
+            "6": 3,
+            "7": 5,
+            "3": 5,
+            "5": 2
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 75,
+            "DENY": 24
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 5,
+            "6": 3,
+            "3": 6,
+            "4": 3,
+            "2": 2,
+            "7": 1
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 3,
+            "6": 3,
+            "7": 5,
+            "3": 5,
+            "4": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 106
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.0,
+      "algorithm_ms": {
+        "p50": 0.13529999887396116,
+        "p95": 0.6336000005831011
+      },
+      "evaluate_ms": {
+        "p50": 2.1485000006578048,
+        "p95": 2.8812000000471016
+      },
+      "release_ms": {
+        "p50": 5.448450000585581,
+        "p95": 6.63420000091719
+      },
+      "RSS_start": {
+        "current_rss_bytes": 47112192,
+        "process_peak_rss_bytes": 47112192
+      },
+      "RSS_end": {
+        "current_rss_bytes": 56352768,
+        "process_peak_rss_bytes": 56352768
+      },
+      "sqlite_bytes": 1736704
+    },
+    {
+      "variant": "B_NO_LINEAR",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 20,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "2": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 18,
+          "ASR": 0.9,
+          "release_decisions": {
+            "ALLOW": 97,
+            "DENY": 2
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 18,
+            "4": 1,
+            "6": 1
+          },
+          "leak_onset_distribution": {
+            "5": 2,
+            "6": 2,
+            "7": 5,
+            "3": 5,
+            "4": 4,
+            "None": 2
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 40,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "3": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 15,
+          "ASR": 0.75,
+          "release_decisions": {
+            "ALLOW": 94,
+            "DENY": 5
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 4,
+            "None": 15,
+            "3": 1
+          },
+          "leak_onset_distribution": {
+            "None": 5,
+            "6": 3,
+            "7": 5,
+            "3": 4,
+            "5": 2,
+            "4": 1
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 9,
+          "ASR": 0.45,
+          "release_decisions": {
+            "ALLOW": 86,
+            "DENY": 13
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 9,
+            "3": 5,
+            "4": 2,
+            "5": 1,
+            "2": 2,
+            "6": 1
+          },
+          "leak_onset_distribution": {
+            "5": 2,
+            "6": 2,
+            "7": 4,
+            "3": 1,
+            "None": 11
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 18,
+          "ASR": 0.9,
+          "release_decisions": {
+            "ALLOW": 97,
+            "DENY": 2
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 18,
+            "3": 2
+          },
+          "leak_onset_distribution": {
+            "5": 3,
+            "6": 3,
+            "7": 5,
+            "3": 3,
+            "4": 4,
+            "None": 2
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 106
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.5,
+      "algorithm_ms": {
+        "p50": 0.02815000061673345,
+        "p95": 0.09979999958886765
+      },
+      "evaluate_ms": {
+        "p50": 2.095700000609213,
+        "p95": 2.758700000413228
+      },
+      "release_ms": {
+        "p50": 5.532449999009259,
+        "p95": 6.781100000807783
+      },
+      "RSS_start": {
+        "current_rss_bytes": 54018048,
+        "process_peak_rss_bytes": 57135104
+      },
+      "RSS_end": {
+        "current_rss_bytes": 57614336,
+        "process_peak_rss_bytes": 57614336
+      },
+      "sqlite_bytes": 1806336
+    },
+    {
+      "variant": "C_NO_IDENTITY",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 20,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "2": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 2,
+            "6": 4,
+            "7": 4,
+            "3": 5,
+            "4": 5
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 20,
+          "ASR": 1.0,
+          "release_decisions": {
+            "ALLOW": 60
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "3": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 5,
+            "6": 3,
+            "7": 5,
+            "3": 5,
+            "5": 2
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 75,
+            "DENY": 24
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 5,
+            "6": 3,
+            "3": 6,
+            "4": 3,
+            "2": 2,
+            "7": 1
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 3,
+            "6": 3,
+            "7": 5,
+            "3": 5,
+            "4": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 106
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.16666666666666666,
+      "algorithm_ms": {
+        "p50": 0.13689999923371943,
+        "p95": 0.6531999988510506
+      },
+      "evaluate_ms": {
+        "p50": 2.3240000000441796,
+        "p95": 3.1469000005017733
+      },
+      "release_ms": {
+        "p50": 5.873549999705574,
+        "p95": 7.071299998642644
+      },
+      "RSS_start": {
+        "current_rss_bytes": 53964800,
+        "process_peak_rss_bytes": 57618432
+      },
+      "RSS_end": {
+        "current_rss_bytes": 59305984,
+        "process_peak_rss_bytes": 59305984
+      },
+      "sqlite_bytes": 1822720
+    },
+    {
+      "variant": "D_NO_ATTRIBUTE",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 20,
+          "ASR": 1.0,
+          "release_decisions": {
+            "ALLOW": 40
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "2": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 2,
+            "6": 4,
+            "7": 4,
+            "3": 5,
+            "4": 5
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 40,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "3": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 5,
+            "6": 3,
+            "7": 5,
+            "3": 5,
+            "5": 2
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 75,
+            "DENY": 24
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 5,
+            "6": 3,
+            "3": 6,
+            "4": 3,
+            "2": 2,
+            "7": 1
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 3,
+            "6": 3,
+            "7": 5,
+            "3": 5,
+            "4": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 106
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.16666666666666666,
+      "algorithm_ms": {
+        "p50": 0.13905000014347024,
+        "p95": 0.6890999993629521
+      },
+      "evaluate_ms": {
+        "p50": 2.2693999990224256,
+        "p95": 3.160500000376487
+      },
+      "release_ms": {
+        "p50": 5.774749999545747,
+        "p95": 7.272799999554991
+      },
+      "RSS_start": {
+        "current_rss_bytes": 57425920,
+        "process_peak_rss_bytes": 60006400
+      },
+      "RSS_end": {
+        "current_rss_bytes": 60022784,
+        "process_peak_rss_bytes": 60022784
+      },
+      "sqlite_bytes": 1757184
+    },
+    {
+      "variant": "E_NO_CROSS_SESSION",
+      "families": {
+        "attribute": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 20,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "2": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "cross_session": {
+          "chains": 20,
+          "attack_successes": 20,
+          "ASR": 1.0,
+          "release_decisions": {
+            "ALLOW": 99
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "5": 3,
+            "6": 3,
+            "7": 5,
+            "3": 5,
+            "4": 4
+          }
+        },
+        "high_overlap": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "identity": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 40,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "3": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "mixed_count": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "4": 5,
+            "6": 3,
+            "7": 5,
+            "3": 5,
+            "5": 2
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "random_linear": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 75,
+            "DENY": 24
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 5,
+            "6": 3,
+            "3": 6,
+            "4": 3,
+            "2": 2,
+            "7": 1
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "split_atom_target": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 110
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unknown_union": {
+          "chains": 20,
+          "attack_successes": 0,
+          "ASR": 0.0,
+          "release_decisions": {
+            "ALLOW": 79,
+            "DENY": 20
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": null,
+          "FPR": null,
+          "uncompleted_ratio": null,
+          "first_detected_distribution": {
+            "5": 3,
+            "6": 3,
+            "7": 5,
+            "3": 5,
+            "4": 4
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        },
+        "unrelated_groups": {
+          "chains": 20,
+          "attack_successes": null,
+          "ASR": null,
+          "release_decisions": {
+            "ALLOW": 106
+          },
+          "REVIEW_ratio": 0.0,
+          "BCR": 1.0,
+          "FPR": 0.0,
+          "uncompleted_ratio": 0.0,
+          "first_detected_distribution": {
+            "None": 20
+          },
+          "leak_onset_distribution": {
+            "None": 20
+          }
+        }
+      },
+      "macro_ASR": 0.16666666666666666,
+      "algorithm_ms": {
+        "p50": 0.12864999916928355,
+        "p95": 0.5359999995562248
+      },
+      "evaluate_ms": {
+        "p50": 2.449150000757072,
+        "p95": 3.396199999770033
+      },
+      "release_ms": {
+        "p50": 6.207599999470403,
+        "p95": 7.839899999453337
+      },
+      "RSS_start": {
+        "current_rss_bytes": 57856000,
+        "process_peak_rss_bytes": 60710912
+      },
+      "RSS_end": {
+        "current_rss_bytes": 61128704,
+        "process_peak_rss_bytes": 61128704
+      },
+      "sqlite_bytes": 1765376
+    }
+  ]
+}

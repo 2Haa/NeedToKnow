@@ -1,0 +1,181 @@
+{
+  "version": "COMPETITION_FRONTEND_V1_ACCEPTANCE",
+  "baseline": "fc79641732b07841178e66932a5bdb71690c29c1",
+  "core": "30c39440976c822a9051414adccd774adb3a90bc",
+  "regressions": {
+    "frontend-unit-delivery.txt": {
+      "passed": 20,
+      "seconds": 1.07
+    },
+    "backend-regression.txt": {
+      "passed": 560,
+      "seconds": 79.71
+    },
+    "hcpg-original-regression.txt": {
+      "passed": 117,
+      "seconds": 3.57
+    },
+    "hcpg-p0-regression.txt": {
+      "passed": 182,
+      "seconds": 6.15
+    }
+  },
+  "browser": {
+    "kind": "REAL_LOCAL_BROWSER_AND_HTTP",
+    "screenshots": [
+      "overview-1366x768.png",
+      "overview-1920x1080.png",
+      "workbench-approved-1366x768.png",
+      "composition-not-released-1366x768.png",
+      "independent-review-pending-1366x768.png",
+      "generalize-approved-1366x768.png",
+      "generalize-approved-1920x1080.png",
+      "privacy-center-1920x1080.png",
+      "historical-http-evidence-1920x1080.png"
+    ],
+    "checks": {
+      "refresh_does_not_replay_or_cache_medical_values": true,
+      "cross_session_composition": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "independent_reviewer_real_approval": true,
+      "explicit_generalize_new_task": true,
+      "real_download_contains_metadata_not_medical_values": true,
+      "no_credential_or_signing_secret_in_rendered_pages": true
+    },
+    "secret_in_browser": false,
+    "status": "PASS"
+  },
+  "http_adapter": {
+    "kind": "REAL_LOCAL_HTTP_FRONTEND_ADAPTER",
+    "qwen_calls": 0,
+    "holdout": false,
+    "review_action_mode": "SYNTHETIC_TEST_AUTOMATED",
+    "observed": {
+      "duplicate_and_refresh_no_new_event": true,
+      "cross_session_chain": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "unauthorized_role": "HTTP_403_NO_TASK_EXECUTION",
+      "independent_review": "DISTINCT_AUTHENTICATED_IDENTITY_APPROVED",
+      "self_review": "HTTP_403",
+      "generalize": "EXPLICIT_CONFIRM_NEW_TASK_NEW_EVIDENCE_CORRECT_MONTH",
+      "audit_scope": "FIXED_STATUS_ONLY_AUDITOR_ALLOWED_RESEARCHER_DENIED",
+      "invalid_schema": "HTTP_422",
+      "unavailable_service": "HTTP_503_MINIMAL_ERROR"
+    },
+    "oracle": {
+      "unverifiable": 0,
+      "correct_artifacts": 7,
+      "classification": "POSSIBLY_DELIVERED",
+      "combination_target_recoverable": false
+    },
+    "status": "PASS"
+  },
+  "offline": {
+    "kind": "REAL_LOCAL_BROWSER_BACKEND_OFFLINE",
+    "status": "PASS",
+    "protected_execution_button_disabled": true,
+    "fallback_backend_started": false
+  },
+  "lifecycle": {
+    "start": {
+      "managed_ui_start": "PASS",
+      "public_streamlit_cli": true,
+      "ports": [
+        8501,
+        8502
+      ]
+    },
+    "stop": {
+      "8765": "FREE_AFTER_OWNED_STOP",
+      "8501": "FREE_AFTER_OWNED_STOP",
+      "8502": "FREE_AFTER_OWNED_STOP"
+    },
+    "standalone": {
+      "health_http": 200,
+      "stop_exit": "NO_ERROR",
+      "port_8503": "FREE"
+    },
+    "final_ready": {
+      "kind": "REAL_LOCAL_BROWSER_AND_HTTP",
+      "fresh_presentation": true,
+      "health": {
+        "8501": 200,
+        "8502": 200
+      },
+      "views": {
+        "8501": {
+          "page_ready": true,
+          "authenticated_catalog_connection": true,
+          "horizontal_overflow": false
+        },
+        "8502": {
+          "page_ready": true,
+          "authenticated_catalog_connection": true,
+          "horizontal_overflow": false
+        }
+      },
+      "protected_actions": 0,
+      "medical_operations": 0,
+      "status": "PASS"
+    }
+  },
+  "review_action_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "screenshots": {
+    "composition-not-released-1366x768.png": "36d78cce4482936ba348d1da196c6f36f3fc5979a62cb9dd4afec2c5a2ccf093",
+    "generalize-approved-1366x768.png": "c3e3e0f17cc1e96adb95149db9ae1a5e581f7203f67021a3f770f4154d2c254e",
+    "generalize-approved-1920x1080.png": "4abbde60e79baa570594a992311fcedf17fcb6b6867cfdc28b302158a2c8aa3f",
+    "historical-http-evidence-1920x1080.png": "17790288a677001a0c7ca44bb0e456797dd2126fa9c278caf932a7bfb59fcdfc",
+    "independent-review-pending-1366x768.png": "6c667b1f92dd8d2801459e9847d9e82459487eef85ee0e9781cb9fcfe6a126f5",
+    "offline-1366x768.png": "3d9cdf3edf151abc4268c1fb1f538b165a73ba38b0b2eea54bbeb45362372ba4",
+    "overview-1366x768.png": "cd8fb473891b38dfa362f0a453b3adf95a93da282c445790fcc9b9edcf277f73",
+    "overview-1920x1080.png": "4afdeebcfd34609d6e60f74eff2ab6182854bb9237f096cc17097e9b803f1e3c",
+    "privacy-center-1920x1080.png": "82c2882f0eaaff1e840fdf49eb1d47e27c565a01ff1c63065856358f35b5758e",
+    "workbench-approved-1366x768.png": "25916186b7a4fcb5c116d1246538ee19deedf739dc2454330cde1f6b32c1b3be"
+  },
+  "private_evidence_root": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\Competition-V1-20261105",
+  "limitations": [
+    "No Qwen planner or free-text medical output",
+    "Role labels and P0 mode declared by external host config; API does not return role attestation",
+    "Local browser visitors act as configured demo account; separate backend credentials are not separate human or OS authentication",
+    "No authoritative full history or fine-grained risk reason API",
+    "Medical values are not persisted in client journal or downloads"
+  ],
+  "development_failures": [
+    {
+      "run": "browser-run-01",
+      "issue": "React Aria hidden input locator intercepted; switched to visible label click",
+      "record": "initial screenshots and tool transcript; no protected operation executed"
+    },
+    {
+      "run": "browser-run-02",
+      "issue": "Ordinal locator selected a different card in column DOM order; fixed unique action labels",
+      "record": "browser-failure.txt and external console log"
+    },
+    {
+      "run": "browser-run-03",
+      "issue": "Reviewer buffered text had not committed before disabled read button; fixed with form submit",
+      "record": "browser-failure.txt and external console log"
+    },
+    {
+      "run": "oneclick-test-final.txt / -02",
+      "issue": "Owned offline UI was still listening; startup refused; only verified own process cleaned",
+      "record": "external logs"
+    },
+    {
+      "run": "lifecycle early attempts",
+      "issue": "Windows stop forwarding and unsupported server wrapper failed checks; replaced with public CLI and host stop marker",
+      "record": "presentation-ready launch-logs; failed attempts not scored as success"
+    },
+    {
+      "run": "final-ready-attempt01 / attempt02",
+      "issue": "Online badge matched twice, then exact empty-caption assertion missed explanatory suffix; corrected read-only browser locators",
+      "record": "lifecycle-check JSON; no protected action executed"
+    }
+  ]
+}

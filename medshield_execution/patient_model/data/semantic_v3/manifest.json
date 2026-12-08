@@ -1,0 +1,37 @@
+{
+  "sha256": "fc1aa330faabd9445cbdfad441d233e87393fbaa66de2dc5c93062324733444c",
+  "normal_train_added": 32,
+  "rejection_train_added": 60,
+  "final_normal": 40,
+  "final_challenge": 20,
+  "selection": "semantic_v2 validation only; old heldout now development regression",
+  "auxiliary_head": "binary auto-routing eligibility; no extra service label; no plaintext rule fallback",
+  "grid": {
+    "ridge_alpha": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "classifier_confidence": [
+      0.0,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "reject_cutoff": "validation scores only"
+  },
+  "gates": {
+    "normal_macro_f1": 0.8,
+    "minimum_recall": 0.6,
+    "accepted_accuracy": 0.9,
+    "normal_coverage": 0.6,
+    "challenge_rejection": 0.8
+  },
+  "independent_human_review": false,
+  "clinical_validated": false
+}

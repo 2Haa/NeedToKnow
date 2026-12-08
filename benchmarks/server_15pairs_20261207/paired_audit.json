@@ -1,0 +1,46 @@
+{
+  "planned_pairs": 15,
+  "completed_runs": 30,
+  "valid_pairs": 15,
+  "stable_speedup_established": true,
+  "spu_seconds": {
+    "original": {
+      "n": 15,
+      "p50": 74.13048151600015,
+      "p95": 85.14558183999998
+    },
+    "native_words": {
+      "n": 15,
+      "p50": 45.946282478000285,
+      "p95": 49.626846232999924
+    }
+  },
+  "wall_seconds": {
+    "original": {
+      "n": 15,
+      "p50": 83.46275464200016,
+      "p95": 95.68144872099992
+    },
+    "native_words": {
+      "n": 15,
+      "p50": 55.40707972200016,
+      "p95": 59.127128908999566
+    }
+  },
+  "process_group_peak_sum_rss_bytes": {
+    "original": {
+      "n": 15,
+      "p50": 43491745792,
+      "p95": 43602518016
+    },
+    "native_words": {
+      "n": 15,
+      "p50": 42212724736,
+      "p95": 42284011520
+    }
+  },
+  "median_reduction": 0.38019716669338843,
+  "paired_wins": 15,
+  "all_inputs_improved": true,
+  "exact_protocol_bytes": null
+}

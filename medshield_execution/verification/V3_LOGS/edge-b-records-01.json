@@ -1,0 +1,15 @@
+{
+  "transport": "REAL_LOCAL_HTTP_EDGE",
+  "phase": "records",
+  "checks": {
+    "read_only_pages_and_refresh": true
+  },
+  "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "screenshots": [
+    "v3-task-1366x768.png",
+    "v3-task-1920x1080.png",
+    "v3-records-1366x768.png",
+    "v3-audit-1366x768.png"
+  ],
+  "status": "PASS"
+}

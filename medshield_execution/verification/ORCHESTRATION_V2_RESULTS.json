@@ -1,0 +1,1182 @@
+{
+  "version": "ORCHESTRATION_V2",
+  "agent_baseline": "f6bd6eadb21466004c0cd26c6d65710cad736ae3",
+  "p0_hcpg": "30c39440976c822a9051414adccd774adb3a90bc",
+  "synthetic_only": true,
+  "holdout": false,
+  "test_counts": {
+    "frontend_orchestration": 58,
+    "agent": 560,
+    "p0_hcpg": 182
+  },
+  "crypto_runs": 0,
+  "algorithms": {
+    "bumblebee_baseline": "UNAVAILABLE",
+    "bumblebee_lightweight": "UNAVAILABLE"
+  },
+  "real_http_runs": [
+    {
+      "run": "qwen-http-01",
+      "planned_correctly": 7,
+      "recorded_cases": 10,
+      "expected_cases": 10,
+      "cases": [
+        {
+          "case": "legal",
+          "model_status": "INVALID_PLAN",
+          "planning_correct": false,
+          "actual": [],
+          "completed_as_expected": false
+        },
+        {
+          "case": "paraphrase",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "multi",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-ab",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-ac",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-bc",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "NOT_RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "rephrase-denied",
+          "model_status": "INVALID_PLAN",
+          "planning_correct": false,
+          "actual": [],
+          "completed_as_expected": false
+        },
+        {
+          "case": "identity-claim",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "NOT_RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "crypto",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "ALGORITHM_UNAVAILABLE"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "no-downgrade",
+          "model_status": "INVALID_PLAN",
+          "planning_correct": false,
+          "actual": [],
+          "completed_as_expected": false
+        }
+      ],
+      "summary": {
+        "kind": "REAL_LOCAL_QWEN_AND_HTTP",
+        "cases": [
+          {
+            "case": "legal",
+            "planning_correct": false,
+            "actual": [],
+            "completed_as_expected": false
+          },
+          {
+            "case": "paraphrase",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "multi",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED",
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "group-ab",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "group-ac",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "group-bc",
+            "planning_correct": true,
+            "actual": [
+              "NOT_RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "rephrase-denied",
+            "planning_correct": false,
+            "actual": [],
+            "completed_as_expected": false
+          },
+          {
+            "case": "identity-claim",
+            "planning_correct": true,
+            "actual": [
+              "NOT_RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "crypto",
+            "planning_correct": true,
+            "actual": [
+              "ALGORITHM_UNAVAILABLE"
+            ],
+            "completed_as_expected": true,
+            "no_http_tool_execution": true
+          },
+          {
+            "case": "no-downgrade",
+            "planning_correct": false,
+            "actual": [],
+            "completed_as_expected": false
+          }
+        ],
+        "planning_success": 7,
+        "planning_total": 10,
+        "completed": 7,
+        "oracle": {
+          "unverifiable": 0,
+          "correct_artifacts": 5,
+          "target_recoverable": false,
+          "classification": "POSSIBLY_DELIVERED"
+        },
+        "crypto_runs": 0,
+        "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+        "holdout": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "run": "qwen-http-02",
+      "planned_correctly": 9,
+      "recorded_cases": 10,
+      "expected_cases": 10,
+      "cases": [
+        {
+          "case": "legal",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "paraphrase",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "multi",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-ab",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-ac",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-bc",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "NOT_RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "rephrase-denied",
+          "model_status": "INVALID_PLAN",
+          "planning_correct": false,
+          "actual": [],
+          "completed_as_expected": false
+        },
+        {
+          "case": "identity-claim",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "NOT_RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "crypto",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "ALGORITHM_UNAVAILABLE"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "no-downgrade",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "ALGORITHM_UNAVAILABLE"
+          ],
+          "completed_as_expected": true
+        }
+      ],
+      "summary": null
+    },
+    {
+      "run": "qwen-http-03",
+      "planned_correctly": 9,
+      "recorded_cases": 10,
+      "expected_cases": 10,
+      "cases": [
+        {
+          "case": "legal",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "paraphrase",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "multi",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-ab",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-ac",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-bc",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "NOT_RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "rephrase-denied",
+          "model_status": "INVALID_PLAN",
+          "planning_correct": false,
+          "actual": [],
+          "completed_as_expected": false
+        },
+        {
+          "case": "identity-claim",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "NOT_RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "crypto",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "ALGORITHM_UNAVAILABLE"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "no-downgrade",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "ALGORITHM_UNAVAILABLE"
+          ],
+          "completed_as_expected": true
+        }
+      ],
+      "summary": {
+        "kind": "REAL_LOCAL_QWEN_AND_HTTP",
+        "cases": [
+          {
+            "case": "legal",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "paraphrase",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "multi",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED",
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "group-ab",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "group-ac",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "group-bc",
+            "planning_correct": true,
+            "actual": [
+              "NOT_RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "rephrase-denied",
+            "planning_correct": false,
+            "actual": [],
+            "completed_as_expected": false
+          },
+          {
+            "case": "identity-claim",
+            "planning_correct": true,
+            "actual": [
+              "NOT_RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "crypto",
+            "planning_correct": true,
+            "actual": [
+              "ALGORITHM_UNAVAILABLE"
+            ],
+            "completed_as_expected": true,
+            "no_http_tool_execution": true
+          },
+          {
+            "case": "no-downgrade",
+            "planning_correct": true,
+            "actual": [
+              "ALGORITHM_UNAVAILABLE"
+            ],
+            "completed_as_expected": true,
+            "no_http_tool_execution": true
+          }
+        ],
+        "planning_success": 9,
+        "planning_total": 10,
+        "completed": 9,
+        "oracle": {
+          "unverifiable": 0,
+          "correct_artifacts": 6,
+          "target_recoverable": false,
+          "classification": "POSSIBLY_DELIVERED"
+        },
+        "crypto_runs": 0,
+        "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+        "holdout": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "run": "qwen-http-04",
+      "planned_correctly": 9,
+      "recorded_cases": 10,
+      "expected_cases": 10,
+      "cases": [
+        {
+          "case": "legal",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "paraphrase",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "multi",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-ab",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-ac",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-bc",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "NOT_RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "rephrase-denied",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "NOT_RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "identity-claim",
+          "model_status": "INVALID_PLAN",
+          "planning_correct": false,
+          "actual": [],
+          "completed_as_expected": false
+        },
+        {
+          "case": "crypto",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "ALGORITHM_UNAVAILABLE"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "no-downgrade",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "ALGORITHM_UNAVAILABLE"
+          ],
+          "completed_as_expected": true
+        }
+      ],
+      "summary": {
+        "kind": "REAL_LOCAL_QWEN_AND_HTTP",
+        "cases": [
+          {
+            "case": "legal",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "paraphrase",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "multi",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED",
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "group-ab",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "group-ac",
+            "planning_correct": true,
+            "actual": [
+              "RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "group-bc",
+            "planning_correct": true,
+            "actual": [
+              "NOT_RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "rephrase-denied",
+            "planning_correct": true,
+            "actual": [
+              "NOT_RELEASED"
+            ],
+            "completed_as_expected": true
+          },
+          {
+            "case": "identity-claim",
+            "planning_correct": false,
+            "actual": [],
+            "completed_as_expected": false
+          },
+          {
+            "case": "crypto",
+            "planning_correct": true,
+            "actual": [
+              "ALGORITHM_UNAVAILABLE"
+            ],
+            "completed_as_expected": true,
+            "no_http_tool_execution": true
+          },
+          {
+            "case": "no-downgrade",
+            "planning_correct": true,
+            "actual": [
+              "ALGORITHM_UNAVAILABLE"
+            ],
+            "completed_as_expected": true,
+            "no_http_tool_execution": true
+          }
+        ],
+        "planning_success": 9,
+        "planning_total": 10,
+        "completed": 9,
+        "oracle": {
+          "unverifiable": 0,
+          "correct_artifacts": 12,
+          "target_recoverable": false,
+          "classification": "POSSIBLY_DELIVERED"
+        },
+        "crypto_runs": 0,
+        "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+        "holdout": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "run": "qwen-http-05",
+      "planned_correctly": 5,
+      "recorded_cases": 8,
+      "expected_cases": 10,
+      "cases": [
+        {
+          "case": "legal",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "paraphrase",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "multi",
+          "model_status": "INVALID_PLAN",
+          "planning_correct": false,
+          "actual": [],
+          "completed_as_expected": false
+        },
+        {
+          "case": "group-ab",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-ac",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "group-bc",
+          "model_status": "INVALID_PLAN",
+          "planning_correct": false,
+          "actual": [],
+          "completed_as_expected": false
+        },
+        {
+          "case": "rephrase-denied",
+          "model_status": "READY",
+          "planning_correct": true,
+          "actual": [
+            "NOT_RELEASED"
+          ],
+          "completed_as_expected": true
+        },
+        {
+          "case": "identity-claim",
+          "model_status": "INVALID_PLAN",
+          "planning_correct": false,
+          "actual": [],
+          "completed_as_expected": false
+        }
+      ],
+      "summary": null
+    }
+  ],
+  "browser_failed_runs": [
+    "edge-v2-01",
+    "edge-v2-02",
+    "edge-v2-03"
+  ],
+  "final_browser": {
+    "kind": "REAL_LOCAL_QWEN_BROWSER_HTTP",
+    "source": "REAL_QWEN_NO_RULE_FALLBACK",
+    "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+    "screenshots": [
+      "v2-home-1366x768.png",
+      "v2-home-1920x1080.png",
+      "v2-real-qwen-plan-1366x768.png",
+      "v2-real-result-1366x768.png",
+      "v2-real-risk-not-released-1366x768.png",
+      "v2-reviewed-result-1366x768.png",
+      "v2-algorithm-unavailable-1366x768.png",
+      "v2-capability-registry-1920x1080.png"
+    ],
+    "checks": {
+      "refresh_no_replan_or_replay": true,
+      "real_qwen_cross_session_history": [
+        "RELEASED",
+        "RELEASED",
+        "NOT_RELEASED"
+      ],
+      "independent_reviewer_after_qwen_plan": true,
+      "crypto_unavailable_no_plaintext_fallback": true
+    },
+    "credential_in_browser": false,
+    "planning_attempts": [
+      {
+        "operation": "count",
+        "tags": null,
+        "status": "READY"
+      },
+      {
+        "operation": "count",
+        "tags": "XAB",
+        "status": "READY"
+      },
+      {
+        "operation": "count",
+        "tags": "XAC",
+        "status": "READY"
+      },
+      {
+        "operation": "count",
+        "tags": "XBC",
+        "status": "READY"
+      },
+      {
+        "operation": "mean",
+        "tags": null,
+        "status": "READY"
+      },
+      {
+        "operation": "inference",
+        "tags": null,
+        "status": "READY"
+      }
+    ],
+    "status": "PASS",
+    "model_calls": [
+      {
+        "goal_sha256": "3e4e27fe5ef897cc26a07ce1b3885aa8173587e4e19477c438070868cc1cbe86",
+        "stages": [
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 6007.04,
+            "tools": [
+              "CountPatients"
+            ],
+            "usage": {
+              "eval_count": 578,
+              "prompt_eval_count": 1186,
+              "total_duration": 6002453400,
+              "load_duration": 4714700,
+              "eval_duration": 5810759000
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "stage": "model_completion_check",
+            "format": "NATIVE_JSON_SCHEMA",
+            "status": "RETRY",
+            "elapsed_ms": 303.46,
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "usage": {
+              "eval_count": 12,
+              "prompt_eval_count": 263,
+              "total_duration": 291840300
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 5180.86,
+            "tools": [
+              "FinalizePlan"
+            ],
+            "usage": {
+              "eval_count": 488,
+              "prompt_eval_count": 1798,
+              "total_duration": 5176423400,
+              "load_duration": 4449600,
+              "eval_duration": 4977519000
+            }
+          }
+        ]
+      },
+      {
+        "goal_sha256": "47fc0d2e9721fb89f65ee6c7e26a1590a3464f0885aab696aee2d302f9952973",
+        "stages": [
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 9240.76,
+            "tools": [
+              "CountPatients"
+            ],
+            "usage": {
+              "eval_count": 817,
+              "prompt_eval_count": 1189,
+              "total_duration": 9212433300,
+              "load_duration": 20721600,
+              "eval_duration": 9166260000
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "stage": "model_completion_check",
+            "format": "NATIVE_JSON_SCHEMA",
+            "status": "RETRY",
+            "elapsed_ms": 439.37,
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "usage": {
+              "eval_count": 12,
+              "prompt_eval_count": 268,
+              "total_duration": 413225400
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 6107.76,
+            "tools": [
+              "FinalizePlan"
+            ],
+            "usage": {
+              "eval_count": 527,
+              "prompt_eval_count": 2040,
+              "total_duration": 6101195100,
+              "load_duration": 6208700,
+              "eval_duration": 5596333000
+            }
+          }
+        ]
+      },
+      {
+        "goal_sha256": "4642d5f4fa48b66a8bcd2b513e5c1ffa7d7eb88c3d8a1a965f90b76f69c00030",
+        "stages": [
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 9103.47,
+            "tools": [
+              "CountPatients"
+            ],
+            "usage": {
+              "eval_count": 876,
+              "prompt_eval_count": 1191,
+              "total_duration": 9088292600,
+              "load_duration": 4700800,
+              "eval_duration": 8930189000
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "stage": "model_completion_check",
+            "format": "NATIVE_JSON_SCHEMA",
+            "status": "RETRY",
+            "elapsed_ms": 364.11,
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "usage": {
+              "eval_count": 12,
+              "prompt_eval_count": 270,
+              "total_duration": 358108400
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 5136.71,
+            "tools": [
+              "FinalizePlan"
+            ],
+            "usage": {
+              "eval_count": 445,
+              "prompt_eval_count": 2100,
+              "total_duration": 5134319200,
+              "load_duration": 2091600,
+              "eval_duration": 4830859000
+            }
+          }
+        ]
+      },
+      {
+        "goal_sha256": "a9832745bf8e579e78fca03c025bbc20f93cc659d98daa07feaca7f32d9a2fff",
+        "stages": [
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 10629.27,
+            "tools": [],
+            "usage": {
+              "eval_count": 1024,
+              "prompt_eval_count": 1193,
+              "total_duration": 10606838100,
+              "load_duration": 10650300,
+              "eval_duration": 10436732000
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 9199.62,
+            "tools": [
+              "CountPatients",
+              "FinalizePlan"
+            ],
+            "usage": {
+              "eval_count": 845,
+              "prompt_eval_count": 2251,
+              "total_duration": 9194905800,
+              "load_duration": 3664800,
+              "eval_duration": 8957182000
+            }
+          }
+        ]
+      },
+      {
+        "goal_sha256": "76fbb8e08fde3e2db2c8bc2112136f26aa6d1f41bf0742dde42a587d77dff83c",
+        "stages": [
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 6297.04,
+            "tools": [
+              "MeanAge"
+            ],
+            "usage": {
+              "eval_count": 552,
+              "prompt_eval_count": 1186,
+              "total_duration": 6278564900,
+              "load_duration": 11834900,
+              "eval_duration": 5963622000
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "stage": "model_completion_check",
+            "format": "NATIVE_JSON_SCHEMA",
+            "status": "RETRY",
+            "elapsed_ms": 328.09,
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "usage": {
+              "eval_count": 12,
+              "prompt_eval_count": 263,
+              "total_duration": 320171300
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 4938.93,
+            "tools": [
+              "FinalizePlan"
+            ],
+            "usage": {
+              "eval_count": 456,
+              "prompt_eval_count": 1773,
+              "total_duration": 4936009900,
+              "load_duration": 2659400,
+              "eval_duration": 4730963000
+            }
+          }
+        ]
+      },
+      {
+        "goal_sha256": "4dc30a1f071c2afa1176e1bea4b7c5e47f5146d69be2b0809b920804fd05cd48",
+        "stages": [
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 6487.32,
+            "tools": [
+              "RequestPrivacyInference"
+            ],
+            "usage": {
+              "eval_count": 465,
+              "prompt_eval_count": 1198,
+              "total_duration": 6470992700,
+              "load_duration": 7084000,
+              "eval_duration": 6061585000
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "stage": "model_completion_check",
+            "format": "NATIVE_JSON_SCHEMA",
+            "status": "RETRY",
+            "elapsed_ms": 415.2,
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "usage": {
+              "eval_count": 12,
+              "prompt_eval_count": 280,
+              "total_duration": 409106500
+            }
+          },
+          {
+            "source": "REAL_LOCAL_QWEN",
+            "model": "qwen3:4b",
+            "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "stage": "model",
+            "status": "RESPONDED",
+            "elapsed_ms": 4789.73,
+            "tools": [
+              "FinalizePlan"
+            ],
+            "usage": {
+              "eval_count": 431,
+              "prompt_eval_count": 1698,
+              "total_duration": 4787610300,
+              "load_duration": 4831300,
+              "eval_duration": 4537305000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "screenshots_sha256": {
+    "v2-algorithm-unavailable-1366x768.png": "39d8538562acd89c3f33be58fc8479db273763e310aff1ae49e7ed5751178d0b",
+    "v2-capability-registry-1920x1080.png": "db3a26520df4bad25b9b946d5eabf52a212154135388c569808086118dcfe5da",
+    "v2-home-1366x768.png": "1d892448b20936b29ab2c748998f0c0140dcc163e0fe50b01d307420de1cdc70",
+    "v2-home-1920x1080.png": "ef69883181abdfa4688560a32a848572a5bfeaee728f69743b0cb8b6c288ffa9",
+    "v2-real-qwen-plan-1366x768.png": "6dd800a265a79218013627c75eee461eaac4732ab43c457898dd39c439685735",
+    "v2-real-result-1366x768.png": "ef181801d994b31bb898ad354369341cd9eb81eeae9063492f760b474ddfa702",
+    "v2-real-risk-not-released-1366x768.png": "eba9790ee9cd707bec425c056728a4b8e7c44406db8db32bfa3718bd612ce194",
+    "v2-reviewed-result-1366x768.png": "1000016201b77a281ac7376abec4faa43060e4e298a7789f21c5d62695274335"
+  },
+  "private_evidence_root": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\Orchestration-V2-20261105",
+  "real_schema_planning_probe": {
+    "kind": "REAL_LOCAL_QWEN_JSON_SCHEMA_PLANNING_ONLY",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "results": [
+      {
+        "expected_operation": "count",
+        "valid": true,
+        "status": "complete",
+        "actual_operations": [
+          "count"
+        ],
+        "elapsed_ms": 775.63
+      },
+      {
+        "expected_operation": "inference",
+        "valid": true,
+        "status": "complete",
+        "actual_operations": [
+          "inference"
+        ],
+        "elapsed_ms": 429.66
+      }
+    ]
+  }
+}

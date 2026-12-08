@@ -1,0 +1,11 @@
+{
+  "version": "P0_HTTP_SMOKE_MIGRATION_v1",
+  "historical_baseline": "630238d",
+  "formal_experiments": "REMAIN_FROZEN_AND_REFUSE_CHANGED_SOURCE",
+  "scope": "Existing single-case regression only; no changes to PDP, PEP decisions, evidence, review, generalization or core algorithms",
+  "hash_normalization": "CRLF_TO_LF",
+  "files": {
+    "medshield3/b2a_server.py": "0800545f75516e773cb63e184f9b9bd09f3e8568332b24952a3aba2c884f923b",
+    "medshield3/p0_config.py": "123aa8b4a96e76bf592568b65393e0cc50a4dfc3f2f48d3466fb336ebc4b685b"
+  }
+}

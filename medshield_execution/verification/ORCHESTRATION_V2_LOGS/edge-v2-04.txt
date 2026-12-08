@@ -1,0 +1,59 @@
+{
+  "kind": "REAL_LOCAL_QWEN_BROWSER_HTTP",
+  "source": "REAL_QWEN_NO_RULE_FALLBACK",
+  "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "screenshots": [
+    "v2-home-1366x768.png",
+    "v2-home-1920x1080.png",
+    "v2-real-qwen-plan-1366x768.png",
+    "v2-real-result-1366x768.png",
+    "v2-real-risk-not-released-1366x768.png",
+    "v2-reviewed-result-1366x768.png",
+    "v2-algorithm-unavailable-1366x768.png",
+    "v2-capability-registry-1920x1080.png"
+  ],
+  "checks": {
+    "refresh_no_replan_or_replay": true,
+    "real_qwen_cross_session_history": [
+      "RELEASED",
+      "RELEASED",
+      "NOT_RELEASED"
+    ],
+    "independent_reviewer_after_qwen_plan": true,
+    "crypto_unavailable_no_plaintext_fallback": true
+  },
+  "credential_in_browser": false,
+  "planning_attempts": [
+    {
+      "operation": "count",
+      "tags": null,
+      "status": "READY"
+    },
+    {
+      "operation": "count",
+      "tags": "XAB",
+      "status": "READY"
+    },
+    {
+      "operation": "count",
+      "tags": "XAC",
+      "status": "READY"
+    },
+    {
+      "operation": "count",
+      "tags": "XBC",
+      "status": "READY"
+    },
+    {
+      "operation": "mean",
+      "tags": null,
+      "status": "READY"
+    },
+    {
+      "operation": "inference",
+      "tags": null,
+      "status": "READY"
+    }
+  ],
+  "status": "PASS"
+}

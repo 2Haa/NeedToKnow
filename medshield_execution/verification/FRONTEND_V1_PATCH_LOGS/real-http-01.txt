@@ -1,0 +1,30 @@
+Synthetic deployment prepared: D:\Codex\Workspace\2026-11-01\hcpg-core-v0-1-python-medshield\outputs\Frontend-V1-Patch-20261105\real-http-01\deployment
+{
+  "kind": "REAL_LOCAL_HTTP_FRONTEND_ADAPTER",
+  "qwen_calls": 0,
+  "holdout": false,
+  "review_action_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "observed": {
+    "duplicate_and_refresh_no_new_event": true,
+    "cross_session_chain": [
+      "RELEASED",
+      "RELEASED",
+      "NOT_RELEASED"
+    ],
+    "unauthorized_role": "HTTP_403_NO_TASK_EXECUTION",
+    "independent_review": "DISTINCT_AUTHENTICATED_IDENTITY_APPROVED",
+    "self_review": "HTTP_403",
+    "generalize": "EXPLICIT_CONFIRM_NEW_TASK_NEW_EVIDENCE_CORRECT_MONTH",
+    "audit_scope": "FIXED_STATUS_ONLY_AUDITOR_ALLOWED_RESEARCHER_DENIED",
+    "invalid_schema": "HTTP_422",
+    "unavailable_service": "HTTP_503_MINIMAL_ERROR"
+  },
+  "oracle": {
+    "unverifiable": 0,
+    "correct_artifacts": 7,
+    "classification": "POSSIBLY_DELIVERED",
+    "combination_target_recoverable": false
+  },
+  "status": "PASS"
+}
+REAL_LOCAL_HTTP smoke and graceful stop completed. Evidence retained at D:\Codex\Workspace\2026-11-01\hcpg-core-v0-1-python-medshield\outputs\Frontend-V1-Patch-20261105\real-http-01

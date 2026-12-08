@@ -1,0 +1,1 @@
+"""Isolated stage-one synthetic evaluation. Never import experiment arms in serving code."""

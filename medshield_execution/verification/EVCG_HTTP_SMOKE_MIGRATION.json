@@ -1,0 +1,8 @@
+{
+  "version": "EVCG_HTTP_SMOKE_MIGRATION_v1",
+  "scope": "Legacy one-case smoke only. Formal historical runs continue to refuse changed source.",
+  "files": {
+    "medshield3/b2a_server.py": "4e9b91bc89aabba1bdaf3c0cdc88eda33ac697909ea6975c6ed3948880339dc1",
+    "medshield3/p0_config.py": "123aa8b4a96e76bf592568b65393e0cc50a4dfc3f2f48d3466fb336ebc4b685b"
+  }
+}

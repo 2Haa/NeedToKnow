@@ -1,0 +1,20 @@
+{
+  "transport": "REAL_LOCAL_HTTP_EDGE",
+  "phase": "a",
+  "checks": {
+    "real_legal_review_generalize": true,
+    "read_only_pages_and_refresh": true
+  },
+  "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "screenshots": [
+    "v3-task-1366x768.png",
+    "v3-task-1920x1080.png",
+    "v3-capabilities-1366x768.png",
+    "v3-pending-review-1366x768.png",
+    "v3-generalize-1366x768.png",
+    "v3-generalize-1920x1080.png",
+    "v3-records-1366x768.png",
+    "v3-audit-1366x768.png"
+  ],
+  "status": "PASS"
+}

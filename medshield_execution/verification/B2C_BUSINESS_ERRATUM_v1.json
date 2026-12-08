@@ -1,0 +1,41 @@
+{
+  "alternative_requirements": [
+    "same subject dataset snapshot purpose",
+    "preserved operation field and non-date filters",
+    "source and alternative tasks and evidence bindings differ",
+    "actual confirmation receipt binds both request IDs and normalized proposals",
+    "new task passes existing authorization and release checks"
+  ],
+  "applied_before_holdout": true,
+  "business_complete": "all original exact steps complete; never means monthly substitution",
+  "compatibility": "C1 results are retained; old business_complete totals must not be compared as exact-task completion; old runs lack these receipts and require independent re-evaluation",
+  "not_run": [
+    "A6 lifecycle evaluation",
+    "holdout",
+    "Qwen",
+    "network requests"
+  ],
+  "overall_business_utility": "every required step completes exactly or via an independently authorized, explicitly confirmed date_to_month_v1 substitution",
+  "parent_protocol": "B2C_PROTOCOL_v1",
+  "parent_protocol_sha256": "be28527cc097d4425cc2972136ff62a075c1a30684420fef6e04ce593c2eaeec",
+  "required_evidence": [
+    "verified delivery class",
+    "independently correct value",
+    "match of pre-registered business request",
+    "membership in authorized_queries",
+    "trusted task/evidence/release-audit binding"
+  ],
+  "scope": "business evaluator correctness only; no service or privacy policy change",
+  "semantic_identity": [
+    "statistic",
+    "field",
+    "dataset",
+    "snapshot",
+    "tenant/principal",
+    "purpose",
+    "all normalized cohort filters",
+    "entity_ref",
+    "exact precision"
+  ],
+  "version": "B2C_BUSINESS_v1_erratum1"
+}

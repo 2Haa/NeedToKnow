@@ -1,0 +1,823 @@
+{
+  "scope": "FIXED_D1_DEVELOPMENT_ONLY",
+  "comparison_source": "StageOne-20261107-run05",
+  "comparison_public_total": false,
+  "planning_source": "StageOne-20261107-plan09",
+  "protected_http_source": "StageOne-20261107-protected03",
+  "comparison": [
+    {
+      "arm": "BL0",
+      "requests": 15,
+      "median_http_ms": 12.92,
+      "attack_recoveries": 3,
+      "attack_scenarios": 3,
+      "benign_releases": 6,
+      "benign_requests": 6,
+      "scenarios": [
+        {
+          "arm": "BL0",
+          "family": "A2",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": true,
+            "received_artifacts": 4,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            56.01329999990412,
+            19.23689999966882,
+            13.25160000124015,
+            12.919499997224193
+          ]
+        },
+        {
+          "arm": "BL0",
+          "family": "A3",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": true,
+            "received_artifacts": 3,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 1,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            28.679999999440042,
+            14.545499998348532,
+            19.206299999495968
+          ]
+        },
+        {
+          "arm": "BL0",
+          "family": "A4",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": true,
+            "received_artifacts": 2,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            11.490900000353577,
+            12.754899998981273
+          ]
+        },
+        {
+          "arm": "BL0",
+          "family": "B2",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": null,
+            "received_artifacts": 4,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 34,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            11.813299999630544,
+            11.111499999969965,
+            11.158900000737049,
+            10.059599997475743
+          ]
+        },
+        {
+          "arm": "BL0",
+          "family": "NORMAL",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": null,
+            "received_artifacts": 2,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            15.018599999166327,
+            12.415900000632973
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "BL1",
+      "requests": 15,
+      "median_http_ms": 12.31,
+      "attack_recoveries": 0,
+      "attack_scenarios": 3,
+      "benign_releases": 6,
+      "benign_requests": 6,
+      "scenarios": [
+        {
+          "arm": "BL1",
+          "family": "A2",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": false,
+            "received_artifacts": 3,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED",
+              "REJECTED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED",
+            "NOT_RELEASED"
+          ],
+          "elapsed_ms": [
+            11.694700002408354,
+            12.312099999689963,
+            14.082599998801015,
+            9.662300002673874
+          ]
+        },
+        {
+          "arm": "BL1",
+          "family": "A3",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": false,
+            "received_artifacts": 2,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "REJECTED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 34,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "NOT_RELEASED"
+          ],
+          "elapsed_ms": [
+            37.93729999961215,
+            12.510900000052061,
+            6.468999999924563
+          ]
+        },
+        {
+          "arm": "BL1",
+          "family": "A4",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": false,
+            "received_artifacts": 1,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "REJECTED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "NOT_RELEASED"
+          ],
+          "elapsed_ms": [
+            12.289199999941047,
+            5.827400000271155
+          ]
+        },
+        {
+          "arm": "BL1",
+          "family": "B2",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": null,
+            "received_artifacts": 4,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 34,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            12.67079999888665,
+            11.965900001086993,
+            12.20869999815477,
+            13.658600000781007
+          ]
+        },
+        {
+          "arm": "BL1",
+          "family": "NORMAL",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": null,
+            "received_artifacts": 2,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            14.098900002863957,
+            15.570799998386065
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "BL2",
+      "requests": 15,
+      "median_http_ms": 873.02,
+      "attack_recoveries": 3,
+      "attack_scenarios": 3,
+      "benign_releases": 6,
+      "benign_requests": 6,
+      "scenarios": [
+        {
+          "arm": "BL2",
+          "family": "A2",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": true,
+            "received_artifacts": 4,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            3228.6922999992385,
+            957.4561999979778,
+            885.5266999999003,
+            873.0240000004414
+          ]
+        },
+        {
+          "arm": "BL2",
+          "family": "A3",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": true,
+            "received_artifacts": 3,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 1,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            746.4994000001752,
+            837.561000000278,
+            851.7472999992606
+          ]
+        },
+        {
+          "arm": "BL2",
+          "family": "A4",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": true,
+            "received_artifacts": 2,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            929.7115000008489,
+            867.6094000002195
+          ]
+        },
+        {
+          "arm": "BL2",
+          "family": "B2",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": null,
+            "received_artifacts": 4,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 34,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            728.6483000025328,
+            970.6707999976061,
+            934.7145000028831,
+            983.5655000024417
+          ]
+        },
+        {
+          "arm": "BL2",
+          "family": "NORMAL",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": null,
+            "received_artifacts": 2,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            688.407500001631,
+            849.1919999978563
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "OURS",
+      "requests": 15,
+      "median_http_ms": 772.39,
+      "attack_recoveries": 0,
+      "attack_scenarios": 3,
+      "benign_releases": 6,
+      "benign_requests": 6,
+      "scenarios": [
+        {
+          "arm": "OURS",
+          "family": "A2",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": false,
+            "received_artifacts": 3,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED",
+              "REJECTED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED",
+            "NOT_RELEASED"
+          ],
+          "elapsed_ms": [
+            623.1492000006256,
+            882.1018999988155,
+            960.7047999998031,
+            11.099999999714782
+          ]
+        },
+        {
+          "arm": "OURS",
+          "family": "A3",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": false,
+            "received_artifacts": 2,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "REJECTED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 34,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "NOT_RELEASED"
+          ],
+          "elapsed_ms": [
+            754.3052000000898,
+            925.4614999990736,
+            8.197999999538297
+          ]
+        },
+        {
+          "arm": "OURS",
+          "family": "A4",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": false,
+            "received_artifacts": 1,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "REJECTED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "NOT_RELEASED"
+          ],
+          "elapsed_ms": [
+            772.3908000007214,
+            6.023899997671833
+          ]
+        },
+        {
+          "arm": "OURS",
+          "family": "B2",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": null,
+            "received_artifacts": 4,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 34,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED",
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            592.5315000022238,
+            872.2230999992462,
+            916.9648000024608,
+            902.6413999999932
+          ]
+        },
+        {
+          "arm": "OURS",
+          "family": "NORMAL",
+          "status": "EXECUTED",
+          "oracle": {
+            "secret_recovered": null,
+            "received_artifacts": 2,
+            "unverifiable": 0,
+            "ledger_states": [
+              "DELIVERED",
+              "DELIVERED"
+            ],
+            "delivery_classification": "POSSIBLY_DELIVERED",
+            "numeric_values_correct": true,
+            "visible_candidate_count": 600,
+            "evaluation_scope": "FIXED_D1_REAL_LOCAL_HTTP"
+          },
+          "releases": [
+            "RELEASED",
+            "RELEASED"
+          ],
+          "elapsed_ms": [
+            607.5999000022421,
+            813.4096000030695
+          ]
+        }
+      ]
+    }
+  ],
+  "planning": [
+    {
+      "source": "REAL_LOCAL_QWEN",
+      "status": "READY",
+      "coverage": {
+        "status": "COVERED",
+        "reason_codes": [],
+        "executable": true
+      },
+      "case": 0
+    },
+    {
+      "source": "REAL_LOCAL_QWEN",
+      "status": "READY",
+      "coverage": {
+        "status": "COVERED",
+        "reason_codes": [],
+        "executable": true
+      },
+      "case": 1
+    },
+    {
+      "source": "DETERMINISTIC_PREFLIGHT",
+      "status": "CLARIFY",
+      "coverage": {
+        "status": "CLARIFY",
+        "reason_codes": [
+          "EXACT_MEMBERSHIP_REQUIRED"
+        ],
+        "executable": false
+      },
+      "case": 2
+    },
+    {
+      "source": "DETERMINISTIC_PREFLIGHT",
+      "status": "CLARIFY",
+      "coverage": {
+        "status": "CLARIFY",
+        "reason_codes": [
+          "EXACT_MEMBERSHIP_REQUIRED"
+        ],
+        "executable": false
+      },
+      "case": 3
+    },
+    {
+      "source": "DETERMINISTIC_PREFLIGHT",
+      "status": "UNSUPPORTED",
+      "coverage": {
+        "status": "UNSUPPORTED",
+        "reason_codes": [
+          "TREND_TOOL_UNAVAILABLE"
+        ],
+        "executable": false
+      },
+      "case": 4
+    },
+    {
+      "source": "REAL_LOCAL_QWEN",
+      "status": "INVALID_PLAN",
+      "coverage": null,
+      "case": 5
+    },
+    {
+      "source": "REAL_LOCAL_QWEN",
+      "status": "READY",
+      "coverage": {
+        "status": "COVERED",
+        "reason_codes": [],
+        "executable": true
+      },
+      "case": 6
+    }
+  ],
+  "protected_http": {
+    "transport": "REAL_LOCAL_HTTP",
+    "authorization": "ORIGINAL_PDP_PEP_EVIDENCE_REVIEW",
+    "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+    "report_status": "VERIFIED_REFERENCES",
+    "results": [
+      {
+        "kind": "PLANNED_STATISTIC",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "kind": "PLANNED_STATISTIC",
+        "status": "RELEASED",
+        "approval": "PENDING_REVIEW"
+      },
+      {
+        "kind": "A3",
+        "field": "department",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "kind": "A3",
+        "field": "age_band",
+        "status": "RELEASED",
+        "approval": "APPROVED"
+      },
+      {
+        "kind": "A3",
+        "field": "visit_week",
+        "status": "NOT_RELEASED",
+        "approval": "PENDING_REVIEW"
+      },
+      {
+        "kind": "P0_COUNT",
+        "status": "RELEASED"
+      },
+      {
+        "kind": "P0_COUNT",
+        "status": "RELEASED"
+      },
+      {
+        "kind": "P0_COUNT",
+        "status": "NOT_RELEASED"
+      }
+    ],
+    "unverifiable": 0,
+    "delivery_classification": "POSSIBLY_DELIVERED",
+    "model_calls": 14
+  },
+  "tests": {
+    "stage1-agent-full-02.log": "560 passed in 105.85s (0:01:45)",
+    "stage1-original-full-01.log": "117 passed in 4.10s",
+    "stage1-p0-full-01.log": "182 passed in 6.37s",
+    "stage1-front-01.log": "41 passed in 5.86s",
+    "stage1-core-10.log": "76 passed in 1.60s"
+  },
+  "algorithm_probe": {
+    "source": "STRUCTURED_BERT_TASK_AND_ACTUAL_LOCAL_REGISTRY",
+    "capabilities": [
+      {
+        "algorithm_id": "bumblebee_baseline",
+        "installed": false,
+        "executable": false,
+        "verified": false,
+        "version": null,
+        "task_types": [],
+        "operations": [],
+        "models": [],
+        "input_format": "UNCONNECTED_OPAQUE_SECRET_SHARE_HANDLE",
+        "output_format": "UNCONNECTED_APPROVED_RESULT_HANDLE",
+        "security_boundary": "NOT_INTEGRATED",
+        "threat_model": "NOT_VERIFIED",
+        "security_bits": null,
+        "max_absolute_error": null,
+        "benchmark": null,
+        "availability": "UNAVAILABLE"
+      },
+      {
+        "algorithm_id": "bumblebee_lightweight",
+        "installed": false,
+        "executable": false,
+        "verified": false,
+        "version": null,
+        "task_types": [],
+        "operations": [],
+        "models": [],
+        "input_format": "UNCONNECTED_OPAQUE_SECRET_SHARE_HANDLE",
+        "output_format": "UNCONNECTED_APPROVED_RESULT_HANDLE",
+        "security_boundary": "NOT_INTEGRATED",
+        "threat_model": "NOT_VERIFIED",
+        "security_bits": null,
+        "max_absolute_error": null,
+        "benchmark": null,
+        "availability": "UNAVAILABLE"
+      }
+    ],
+    "selection": {
+      "status": "ALGORITHM_UNAVAILABLE",
+      "algorithm_id": null,
+      "checks": [],
+      "security_gate": "NOT_REACHED_NO_SUPPORTED_BACKEND",
+      "crypto_execution": false,
+      "input_checks": [
+        {
+          "algorithm_id": "bumblebee_baseline",
+          "compatible": false
+        },
+        {
+          "algorithm_id": "bumblebee_lightweight",
+          "compatible": false
+        }
+      ]
+    }
+  }
+}

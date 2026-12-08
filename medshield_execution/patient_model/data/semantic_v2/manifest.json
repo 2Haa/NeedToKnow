@@ -1,0 +1,20 @@
+{
+  "sha256": "8827243dd9cd9a3f858d8ccd8469b7e36ea5db0a851a96ddcacdfcd15c8ff21b",
+  "normal_families": 100,
+  "rows": 220,
+  "normal_train": 120,
+  "normal_validation": 40,
+  "normal_heldout": 40,
+  "challenge_validation": 10,
+  "challenge_heldout": 10,
+  "human_review": "PENDING",
+  "author": "AGENT_SYNTHETIC",
+  "independent_clinical_evaluation": false,
+  "label_boundary": "service routing only; no diagnosis; multi-intent, emergencies, unrelated or ambiguous inputs require human review",
+  "limitations": [
+    "same author creates splits",
+    "semantic themes may overlap old corpus; only exact overlap excluded",
+    "small challenge sample",
+    "all texts <=32 tokens"
+  ]
+}

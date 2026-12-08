@@ -1,0 +1,12 @@
+{
+  "transport": "REAL_LOCAL_HTTP_EDGE",
+  "phase": "offline",
+  "checks": {
+    "offline_pauses_new_tasks": true
+  },
+  "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "screenshots": [
+    "v3-offline-1366x768.png"
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,72 @@
+{
+  "is_real_measured": true,
+  "measurement_scope": "学院服务器同机两进程实测 (15/15 对, p50 中位数; 物理双机隔离另见 12/02 报告)",
+  "latency_modes": [
+    {
+      "name": "明文 3层 BERT\n(无隐私保护)",
+      "time_sec": 0.9936,
+      "comm_mb": 0.0
+    },
+    {
+      "name": "Original 密态\n(服务器 15 次中位)",
+      "time_sec": 74.13,
+      "comm_mb": 576.2
+    },
+    {
+      "name": "Lite 路由优化\n(服务器 15 次中位)",
+      "time_sec": 45.95,
+      "comm_mb": 479.8
+    }
+  ],
+  "stage_breakdown": {
+    "original": {
+      "front_shell": 0.09,
+      "embed_lookup": 28.18,
+      "he_linear": 26.19,
+      "mpc_nonlinear": 19.76,
+      "back_shell": 0.05
+    },
+    "lite": {
+      "front_shell": 0.11,
+      "embed_lookup": 0.03,
+      "he_linear": 26.19,
+      "mpc_nonlinear": 19.76,
+      "back_shell": 0.05
+    }
+  },
+  "hcpg_ablation": {
+    "rounds": [
+      "初始目录",
+      "第1轮(类别)",
+      "第2轮(子类)",
+      "第3轮(时段)"
+    ],
+    "traditional_candidates": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "needtoknow_candidates": [
+      8,
+      4,
+      2,
+      2
+    ],
+    "traditional_leak_pct": 100,
+    "needtoknow_leak_pct": 0,
+    "traditional_utility_pct": 100,
+    "needtoknow_utility_pct": 66.7
+  },
+  "accuracy_compare": {
+    "manual_quant_err": 1.15229,
+    "spu_float_err": 0.02611,
+    "accept_limit": 0.05,
+    "d2_plain_reject": 0.09326,
+    "d2_cipher_reject": 0.11929,
+    "d2_threshold": 0.11436,
+    "d3_plain_reject": -0.021,
+    "d3_cipher_reject": -0.02,
+    "d3_threshold": 0.22234
+  }
+}

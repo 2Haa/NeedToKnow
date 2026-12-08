@@ -1,0 +1,14 @@
+{
+  "agent_baseline": "ccf1ca7a6724c9fb336331fb09ff83e069ba8126",
+  "hcpg_baseline": "14909bee4b9f450e80b10ac26d9fd2e451c1b592",
+  "agent_tests_passed": 41,
+  "original_agent_tests_passed": 14,
+  "hcpg_tests_passed": 117,
+  "single_ledger_identity_recovered": false,
+  "single_ledger_attribute_recovered": false,
+  "unsafe_same_subject_dual_ledger_attribute_recovered": true,
+  "shared_registry_second_ledger": "REJECTED",
+  "selected_benign_tasks": 6,
+  "selected_benign_correct": 6,
+  "notes": "Synthetic data only; detailed audit artifacts are intentionally excluded from git."
+}

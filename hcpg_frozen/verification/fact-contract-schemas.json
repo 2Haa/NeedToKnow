@@ -1,0 +1,322 @@
+{
+  "ProposedFact": {
+    "additionalProperties": false,
+    "properties": {
+      "proposal_id": {
+        "title": "Proposal Id",
+        "type": "string"
+      },
+      "dataset_id": {
+        "title": "Dataset Id",
+        "type": "string"
+      },
+      "entity_ref": {
+        "title": "Entity Ref",
+        "type": "string"
+      },
+      "field": {
+        "title": "Field",
+        "type": "string"
+      },
+      "proposed_value": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Proposed Value"
+      },
+      "tool_receipt": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Tool Receipt"
+      },
+      "claimed_source": {
+        "default": "model",
+        "title": "Claimed Source",
+        "type": "string"
+      }
+    },
+    "required": [
+      "proposal_id",
+      "dataset_id",
+      "entity_ref",
+      "field"
+    ],
+    "title": "ProposedFact",
+    "type": "object"
+  },
+  "TrustedFact": {
+    "additionalProperties": false,
+    "properties": {
+      "fact_id": {
+        "title": "Fact Id",
+        "type": "string"
+      },
+      "dataset_id": {
+        "title": "Dataset Id",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "entity_ref": {
+        "title": "Entity Ref",
+        "type": "string"
+      },
+      "entity_binding_ref": {
+        "title": "Entity Binding Ref",
+        "type": "string"
+      },
+      "field": {
+        "title": "Field",
+        "type": "string"
+      },
+      "source": {
+        "const": "trusted-python-v1",
+        "title": "Source",
+        "type": "string"
+      },
+      "tool_receipt": {
+        "title": "Tool Receipt",
+        "type": "string"
+      },
+      "value_ref": {
+        "title": "Value Ref",
+        "type": "string"
+      }
+    },
+    "required": [
+      "fact_id",
+      "dataset_id",
+      "snapshot_id",
+      "entity_ref",
+      "entity_binding_ref",
+      "field",
+      "source",
+      "tool_receipt",
+      "value_ref"
+    ],
+    "title": "TrustedFact",
+    "type": "object"
+  },
+  "DisclosureIntent": {
+    "additionalProperties": false,
+    "properties": {
+      "task_id": {
+        "default": "default-task",
+        "title": "Task Id",
+        "type": "string"
+      },
+      "requester": {
+        "title": "Requester",
+        "type": "string"
+      },
+      "purpose": {
+        "title": "Purpose",
+        "type": "string"
+      },
+      "session_id": {
+        "title": "Session Id",
+        "type": "string"
+      },
+      "idempotency_key": {
+        "maxLength": 256,
+        "minLength": 1,
+        "title": "Idempotency Key",
+        "type": "string"
+      },
+      "dataset_id": {
+        "title": "Dataset Id",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "cohort_expression": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Cohort Expression",
+        "type": "object"
+      },
+      "statistic": {
+        "title": "Statistic",
+        "type": "string"
+      },
+      "candidate_result_ref": {
+        "title": "Candidate Result Ref",
+        "type": "string"
+      },
+      "output_fields": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Output Fields",
+        "type": "array"
+      },
+      "source": {
+        "title": "Source",
+        "type": "string"
+      },
+      "channel": {
+        "default": "agent_context",
+        "enum": [
+          "agent_context",
+          "chat",
+          "report",
+          "export"
+        ],
+        "title": "Channel",
+        "type": "string"
+      }
+    },
+    "required": [
+      "requester",
+      "purpose",
+      "session_id",
+      "idempotency_key",
+      "dataset_id",
+      "snapshot_id",
+      "cohort_expression",
+      "statistic",
+      "candidate_result_ref",
+      "output_fields",
+      "source"
+    ],
+    "title": "DisclosureIntent",
+    "type": "object"
+  },
+  "PrivacyDecision": {
+    "$defs": {
+      "Verdict": {
+        "enum": [
+          "ALLOW",
+          "GENERALIZE",
+          "CLARIFY",
+          "REVIEW",
+          "DENY"
+        ],
+        "title": "Verdict",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "decision_id": {
+        "title": "Decision Id",
+        "type": "string"
+      },
+      "verdict": {
+        "$ref": "#/$defs/Verdict"
+      },
+      "reason_codes": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Reason Codes",
+        "type": "array"
+      },
+      "explanation": {
+        "title": "Explanation",
+        "type": "string"
+      },
+      "reservation_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Reservation Id"
+      },
+      "policy_version": {
+        "default": "HCPG-0.2",
+        "title": "Policy Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "decision_id",
+      "verdict",
+      "reason_codes",
+      "explanation"
+    ],
+    "title": "PrivacyDecision",
+    "type": "object"
+  },
+  "ReleasedArtifact": {
+    "additionalProperties": false,
+    "properties": {
+      "artifact_id": {
+        "title": "Artifact Id",
+        "type": "string"
+      },
+      "decision_id": {
+        "title": "Decision Id",
+        "type": "string"
+      },
+      "content_sha256": {
+        "title": "Content Sha256",
+        "type": "string"
+      },
+      "payload": {
+        "additionalProperties": true,
+        "title": "Payload",
+        "type": "object"
+      }
+    },
+    "required": [
+      "artifact_id",
+      "decision_id",
+      "content_sha256",
+      "payload"
+    ],
+    "title": "ReleasedArtifact",
+    "type": "object"
+  },
+  "PreviewAssessment": {
+    "additionalProperties": false,
+    "properties": {
+      "would_allow": {
+        "title": "Would Allow",
+        "type": "boolean"
+      },
+      "release_authorized": {
+        "const": false,
+        "default": false,
+        "title": "Release Authorized",
+        "type": "boolean"
+      },
+      "reason_codes": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Reason Codes",
+        "type": "array"
+      }
+    },
+    "required": [
+      "would_allow",
+      "reason_codes"
+    ],
+    "title": "PreviewAssessment",
+    "type": "object"
+  }
+}

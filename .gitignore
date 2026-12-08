@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite*
+*.anchor
+*.log
+.env
+artifacts/
+node_modules/
+dist/
+**/private_oracle/
+**/trusted_input/
+**/attacker_view/

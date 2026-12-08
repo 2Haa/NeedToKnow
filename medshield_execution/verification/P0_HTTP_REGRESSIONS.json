@@ -1,0 +1,81 @@
+{
+  "version": "P0_HTTP_LOG_INDEX_v1",
+  "private_root": "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\P0-HTTP-20261105",
+  "all_execution_log_sha256": {
+    "agent-candidate-full.txt": "33e63835cf0ad7c64d64cc8088b3cebc691e237bd1bd3a63b5a2bca22a71b165",
+    "agent-original-full.txt": "412a1cb43f8086fffb21d1709c8e305ee7d10b17bb51df560b0027fe28db7355",
+    "business-dev-02.txt": "78a4b9aec207d3046aa71985d61f2e0f9d2a1af343380c18a5fbf92529d93733",
+    "counts-dev-01.txt": "d68fa970cfcd0b0c525f77459012e2663bf8552fe69e447bbc4a0d2cceb59d3c",
+    "formal-oneclick-01.txt": "070d82d9101e753f6c11c11226c0721b1d88ea3847b56c9570bde831b0ff6b1a",
+    "guard-and-legacy-integrity.txt": "884ca139d438fe1407f2f0390adf18bd05fe73e058576f5d86ed61b9e4e14784",
+    "hcpg-candidate-full.txt": "dc5bd45f3a2ffd85f9ded7876cce70b15749432ecc438dd8b9841815bb772d72",
+    "hcpg-original-full.txt": "74dd418efb0dea652236e22aa1d52661188212a18c4a2538d2116561d203318f",
+    "http-targeted-01.txt": "8a4bd9c1ec530eb0693c91eed66382c12299171f7c29f385fdf1e62e9bd8faf2",
+    "http-targeted-02.txt": "dc13c103487ad35695dcb61f759d0b106c38ac2d7a0771aeee2ba6edfb078f47",
+    "legacy-migration-tests.txt": "cd7c0bcd3ae614a6f4e12be5eddcd16838828f41e47b8941458fb9d8a7184e08",
+    "stage1-tests.txt": "880f67c8273dcc5ba13157d593c527eaee7e362c46dfabdc7d2593983153c086",
+    "http-persistent-storage-tests.txt": "1961decacabccb4f8f68395f882d2c8cd150d831312d65222c629b7ea7f05348"
+  },
+  "regressions": {
+    "agent-original-full.txt": {
+      "passed": 560,
+      "seconds": 420.35,
+      "sha256": "412a1cb43f8086fffb21d1709c8e305ee7d10b17bb51df560b0027fe28db7355"
+    },
+    "agent-candidate-full.txt": {
+      "passed": 560,
+      "seconds": 111.16,
+      "sha256": "33e63835cf0ad7c64d64cc8088b3cebc691e237bd1bd3a63b5a2bca22a71b165"
+    },
+    "hcpg-original-full.txt": {
+      "passed": 117,
+      "seconds": 11.58,
+      "sha256": "74dd418efb0dea652236e22aa1d52661188212a18c4a2538d2116561d203318f"
+    },
+    "hcpg-candidate-full.txt": {
+      "passed": 182,
+      "seconds": 18.78,
+      "sha256": "dc5bd45f3a2ffd85f9ded7876cce70b15749432ecc438dd8b9841815bb772d72"
+    },
+    "stage1-tests.txt": {
+      "passed": 50,
+      "seconds": 21.83,
+      "sha256": "880f67c8273dcc5ba13157d593c527eaee7e362c46dfabdc7d2593983153c086"
+    },
+    "legacy-migration-tests.txt": {
+      "passed": 7,
+      "seconds": 7.15,
+      "sha256": "cd7c0bcd3ae614a6f4e12be5eddcd16838828f41e47b8941458fb9d8a7184e08"
+    },
+    "http-persistent-storage-tests.txt": {
+      "passed": 4,
+      "seconds": 35.55,
+      "sha256": "1961decacabccb4f8f68395f882d2c8cd150d831312d65222c629b7ea7f05348"
+    }
+  },
+  "failed_development_runs": [
+    {
+      "log": "counts-dev-01.txt",
+      "reason": "Evaluator legacy Uvicorn graceful-stop adapter missing; EXECUTION_ERROR, no security credit"
+    },
+    {
+      "log": "http-targeted-01.txt",
+      "reason": "GENERALIZE null-filter canonicalization mismatch; 1 failed, 2 passed"
+    },
+    {
+      "log": "http-targeted-02.txt",
+      "reason": "Guard summary test assumed dictionary instead of string; 1 failed, 8 passed"
+    },
+    {
+      "log": "guard-and-legacy-integrity.txt",
+      "reason": "Historical formal source freeze correctly refused changed initialization; 1 passed, 1 error; narrow smoke-only source migration added"
+    }
+  ],
+  "retention_erratum": "Early pytest temporary request files rotated away; console diagnostics retained; formal606-file run unaffected. Final four HTTP groups rerun in persistent external directories.",
+  "persistent_regression_directories": [
+    "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\P0-HTTP-20261105\\regression-persistent\\MedShield-P0-HTTP-ae6kfo9t",
+    "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\P0-HTTP-20261105\\regression-persistent\\MedShield-P0-HTTP-jvlid81v",
+    "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\P0-HTTP-20261105\\regression-persistent\\MedShield-P0-HTTP-svd6ufce",
+    "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\outputs\\P0-HTTP-20261105\\regression-persistent\\MedShield-P0-HTTP-zoeadtxa"
+  ]
+}

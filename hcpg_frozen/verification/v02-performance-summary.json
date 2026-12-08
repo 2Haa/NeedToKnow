@@ -1,0 +1,1189 @@
+{
+  "scales": [
+    {
+      "patients": 24,
+      "requested_membership_probability": 0.25,
+      "coarse_atoms": 4,
+      "loading_ms": 1.8947000007756287,
+      "prepare_ms": {
+        "p50": 0.07424999967042822,
+        "p95": 0.08610000077169389
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 0.04450000051292591,
+            "p95": 0.04450000051292591
+          },
+          "evaluate_ms": {
+            "p50": 1.8612999992910773,
+            "p95": 1.8612999992910773
+          },
+          "release_ms": {
+            "p50": 4.979900000762427,
+            "p95": 4.979900000762427
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 0.05330000021785963,
+            "p95": 0.05779999992228113
+          },
+          "evaluate_ms": {
+            "p50": 1.7845000002125744,
+            "p95": 1.8894000004365807
+          },
+          "release_ms": {
+            "p50": 5.062399999587797,
+            "p95": 5.0759000005200505
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 0.08090000119409524,
+            "p95": 0.09089999912248459
+          },
+          "evaluate_ms": {
+            "p50": 1.8817000000126427,
+            "p95": 2.128699999957462
+          },
+          "release_ms": {
+            "p50": 4.995149999558635,
+            "p95": 5.441699999209959
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 0.10275000022375025,
+            "p95": 0.11539999832166359
+          },
+          "evaluate_ms": {
+            "p50": 2.064849999442231,
+            "p95": 2.453600000080769
+          },
+          "release_ms": {
+            "p50": 5.213800000092306,
+            "p95": 5.631500000163214
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 122880,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 255.10319999921194,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 34844672,
+        "process_peak_rss_bytes": 34844672
+      },
+      "RSS_after": {
+        "current_rss_bytes": 35803136,
+        "process_peak_rss_bytes": 36990976
+      }
+    },
+    {
+      "patients": 24,
+      "requested_membership_probability": 0.5,
+      "coarse_atoms": 4,
+      "loading_ms": 1.8043000000034226,
+      "prepare_ms": {
+        "p50": 0.08419999994657701,
+        "p95": 0.10859999929380137
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 0.04020000051241368,
+            "p95": 0.04020000051241368
+          },
+          "evaluate_ms": {
+            "p50": 1.7755999997461913,
+            "p95": 1.7755999997461913
+          },
+          "release_ms": {
+            "p50": 5.517700001291814,
+            "p95": 5.517700001291814
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 0.047700001232442446,
+            "p95": 0.051900000471505336
+          },
+          "evaluate_ms": {
+            "p50": 1.741500000207452,
+            "p95": 1.948400000401307
+          },
+          "release_ms": {
+            "p50": 4.886999999143882,
+            "p95": 5.151299999852199
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 0.08049999905779259,
+            "p95": 0.1067000011971686
+          },
+          "evaluate_ms": {
+            "p50": 2.043049999883806,
+            "p95": 2.392399999735062
+          },
+          "release_ms": {
+            "p50": 5.367100000512437,
+            "p95": 6.29799999842362
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 0.12925000010000076,
+            "p95": 0.1584999990882352
+          },
+          "evaluate_ms": {
+            "p50": 2.1698500004276866,
+            "p95": 2.4808999987726565
+          },
+          "release_ms": {
+            "p50": 5.365500000152679,
+            "p95": 5.8494999993854435
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 122880,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 273.61999999993714,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 36495360,
+        "process_peak_rss_bytes": 36990976
+      },
+      "RSS_after": {
+        "current_rss_bytes": 36659200,
+        "process_peak_rss_bytes": 37457920
+      }
+    },
+    {
+      "patients": 24,
+      "requested_membership_probability": 0.75,
+      "coarse_atoms": 4,
+      "loading_ms": 1.7095000002882443,
+      "prepare_ms": {
+        "p50": 0.0974000004134723,
+        "p95": 0.1174000008177245
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 0.04149999949731864,
+            "p95": 0.04149999949731864
+          },
+          "evaluate_ms": {
+            "p50": 1.7649000001256354,
+            "p95": 1.7649000001256354
+          },
+          "release_ms": {
+            "p50": 4.899600000499049,
+            "p95": 4.899600000499049
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 0.05059999966761097,
+            "p95": 0.05609999971056823
+          },
+          "evaluate_ms": {
+            "p50": 1.8028000013146084,
+            "p95": 1.9013000000995817
+          },
+          "release_ms": {
+            "p50": 5.012999999962631,
+            "p95": 5.161899998711306
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 0.09124999996856786,
+            "p95": 0.10829999882844277
+          },
+          "evaluate_ms": {
+            "p50": 2.1017499993831734,
+            "p95": 2.5724999995873077
+          },
+          "release_ms": {
+            "p50": 5.603900000096473,
+            "p95": 6.787599999370286
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 0.1358499994239537,
+            "p95": 0.1816000003600493
+          },
+          "evaluate_ms": {
+            "p50": 2.177000001211127,
+            "p95": 2.406400000836584
+          },
+          "release_ms": {
+            "p50": 5.397150001044793,
+            "p95": 5.949300000793301
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 126976,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 177.23470000055386,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 37064704,
+        "process_peak_rss_bytes": 37457920
+      },
+      "RSS_after": {
+        "current_rss_bytes": 37306368,
+        "process_peak_rss_bytes": 38125568
+      }
+    },
+    {
+      "patients": 600,
+      "requested_membership_probability": 0.25,
+      "coarse_atoms": 32,
+      "loading_ms": 2.696399998967536,
+      "prepare_ms": {
+        "p50": 0.27564999982132576,
+        "p95": 0.3541000005498063
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 0.42079999911948107,
+            "p95": 0.42079999911948107
+          },
+          "evaluate_ms": {
+            "p50": 2.338700000109384,
+            "p95": 2.338700000109384
+          },
+          "release_ms": {
+            "p50": 5.5020999989210395,
+            "p95": 5.5020999989210395
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 0.7516999994550133,
+            "p95": 0.8465999999316409
+          },
+          "evaluate_ms": {
+            "p50": 2.5758000010682736,
+            "p95": 2.9441000006045215
+          },
+          "release_ms": {
+            "p50": 6.136899999546586,
+            "p95": 6.782200000088778
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 1.865899999756948,
+            "p95": 2.4921000003814697
+          },
+          "evaluate_ms": {
+            "p50": 4.037050000988529,
+            "p95": 4.687900000135414
+          },
+          "release_ms": {
+            "p50": 7.369550000476011,
+            "p95": 7.980899999893154
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 3.993399999671965,
+            "p95": 4.915499999697204
+          },
+          "evaluate_ms": {
+            "p50": 6.4739999988887575,
+            "p95": 7.703100000071572
+          },
+          "release_ms": {
+            "p50": 9.840349999649334,
+            "p95": 11.368699999366072
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 294912,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 242.73700000048848,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 38371328,
+        "process_peak_rss_bytes": 38371328
+      },
+      "RSS_after": {
+        "current_rss_bytes": 42811392,
+        "process_peak_rss_bytes": 43597824
+      }
+    },
+    {
+      "patients": 600,
+      "requested_membership_probability": 0.5,
+      "coarse_atoms": 32,
+      "loading_ms": 3.212199999325094,
+      "prepare_ms": {
+        "p50": 0.44314999922789866,
+        "p95": 0.5514000004041009
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 0.387399999453919,
+            "p95": 0.387399999453919
+          },
+          "evaluate_ms": {
+            "p50": 2.284700000018347,
+            "p95": 2.284700000018347
+          },
+          "release_ms": {
+            "p50": 5.786099998658756,
+            "p95": 5.786099998658756
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 0.7191000004240777,
+            "p95": 1.0124000000359956
+          },
+          "evaluate_ms": {
+            "p50": 2.8667000005953014,
+            "p95": 3.647600000476814
+          },
+          "release_ms": {
+            "p50": 6.670900000244728,
+            "p95": 7.88269999975455
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 2.166450000004261,
+            "p95": 3.102700000454206
+          },
+          "evaluate_ms": {
+            "p50": 4.663050000090152,
+            "p95": 5.942699999650358
+          },
+          "release_ms": {
+            "p50": 8.508849999998347,
+            "p95": 9.706099999675644
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 5.017249999582418,
+            "p95": 6.338200000755023
+          },
+          "evaluate_ms": {
+            "p50": 8.313299999826995,
+            "p95": 9.840800001256866
+          },
+          "release_ms": {
+            "p50": 12.231049999172683,
+            "p95": 14.113499999439227
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 327680,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 189.47680000019318,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 43421696,
+        "process_peak_rss_bytes": 43597824
+      },
+      "RSS_after": {
+        "current_rss_bytes": 45735936,
+        "process_peak_rss_bytes": 48148480
+      }
+    },
+    {
+      "patients": 600,
+      "requested_membership_probability": 0.75,
+      "coarse_atoms": 32,
+      "loading_ms": 3.7984999999025604,
+      "prepare_ms": {
+        "p50": 0.6286999996518716,
+        "p95": 0.701300001310301
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 0.43259999984002206,
+            "p95": 0.43259999984002206
+          },
+          "evaluate_ms": {
+            "p50": 2.43399999999383,
+            "p95": 2.43399999999383
+          },
+          "release_ms": {
+            "p50": 5.593599998974241,
+            "p95": 5.593599998974241
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 0.8398000009037787,
+            "p95": 0.9716999993543141
+          },
+          "evaluate_ms": {
+            "p50": 3.237899998566718,
+            "p95": 3.8098999993962934
+          },
+          "release_ms": {
+            "p50": 7.436799998686183,
+            "p95": 10.293299999830197
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 2.4834999994709506,
+            "p95": 3.7016999995103106
+          },
+          "evaluate_ms": {
+            "p50": 5.246250000709551,
+            "p95": 6.976399999985006
+          },
+          "release_ms": {
+            "p50": 9.157400000731286,
+            "p95": 10.368900000685244
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 6.2956000001577195,
+            "p95": 7.815499999196618
+          },
+          "evaluate_ms": {
+            "p50": 10.1813499995842,
+            "p95": 11.68370000050345
+          },
+          "release_ms": {
+            "p50": 14.307750000625674,
+            "p95": 16.30219999969995
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 413696,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 227.57519999868236,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 45047808,
+        "process_peak_rss_bytes": 48148480
+      },
+      "RSS_after": {
+        "current_rss_bytes": 48111616,
+        "process_peak_rss_bytes": 53088256
+      }
+    },
+    {
+      "patients": 2000,
+      "requested_membership_probability": 0.25,
+      "coarse_atoms": 32,
+      "loading_ms": 5.437100000563078,
+      "prepare_ms": {
+        "p50": 0.8239500002673594,
+        "p95": 1.0980000006384216
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 1.3927999989391537,
+            "p95": 1.3927999989391537
+          },
+          "evaluate_ms": {
+            "p50": 3.775000001041917,
+            "p95": 3.775000001041917
+          },
+          "release_ms": {
+            "p50": 8.174000000508386,
+            "p95": 8.174000000508386
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 2.4672999988979427,
+            "p95": 2.912000001742854
+          },
+          "evaluate_ms": {
+            "p50": 5.121700000017881,
+            "p95": 5.772299999080133
+          },
+          "release_ms": {
+            "p50": 9.131700000580167,
+            "p95": 10.360999998738407
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 6.379000000379165,
+            "p95": 8.456600000499748
+          },
+          "evaluate_ms": {
+            "p50": 9.458900000026915,
+            "p95": 11.70040000033623
+          },
+          "release_ms": {
+            "p50": 13.095199999952456,
+            "p95": 16.434000001027016
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 13.77634999971633,
+            "p95": 17.56509999904665
+          },
+          "evaluate_ms": {
+            "p50": 17.568400000527618,
+            "p95": 23.164599999290658
+          },
+          "release_ms": {
+            "p50": 22.164400000292517,
+            "p95": 28.028200000335346
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 483328,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 174.8948999993445,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 45441024,
+        "process_peak_rss_bytes": 53088256
+      },
+      "RSS_after": {
+        "current_rss_bytes": 49668096,
+        "process_peak_rss_bytes": 53440512
+      }
+    },
+    {
+      "patients": 2000,
+      "requested_membership_probability": 0.5,
+      "coarse_atoms": 32,
+      "loading_ms": 7.030799999483861,
+      "prepare_ms": {
+        "p50": 1.3405499994405545,
+        "p95": 1.9458000006125076
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 1.3455000007525086,
+            "p95": 1.3455000007525086
+          },
+          "evaluate_ms": {
+            "p50": 3.845799999908195,
+            "p95": 3.845799999908195
+          },
+          "release_ms": {
+            "p50": 7.778199998938362,
+            "p95": 7.778199998938362
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 2.345900000364054,
+            "p95": 2.9389999999693828
+          },
+          "evaluate_ms": {
+            "p50": 4.872200001045712,
+            "p95": 5.86479999947187
+          },
+          "release_ms": {
+            "p50": 10.079100000439212,
+            "p95": 10.830600000190316
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 6.50229999973817,
+            "p95": 9.891699999570847
+          },
+          "evaluate_ms": {
+            "p50": 9.618349999982456,
+            "p95": 13.284200000271085
+          },
+          "release_ms": {
+            "p50": 13.666249999914726,
+            "p95": 18.5817000001407
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 16.445899999780522,
+            "p95": 20.92570000058913
+          },
+          "evaluate_ms": {
+            "p50": 22.26864999920508,
+            "p95": 28.265999999348423
+          },
+          "release_ms": {
+            "p50": 27.638900000965805,
+            "p95": 33.94599999955972
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 819200,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 213.5112999985722,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 47992832,
+        "process_peak_rss_bytes": 53440512
+      },
+      "RSS_after": {
+        "current_rss_bytes": 53633024,
+        "process_peak_rss_bytes": 60342272
+      }
+    },
+    {
+      "patients": 2000,
+      "requested_membership_probability": 0.75,
+      "coarse_atoms": 32,
+      "loading_ms": 11.104299999715295,
+      "prepare_ms": {
+        "p50": 1.99609999981476,
+        "p95": 2.7508000002853805
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 2.0370000002003508,
+            "p95": 2.0370000002003508
+          },
+          "evaluate_ms": {
+            "p50": 5.191500000364613,
+            "p95": 5.191500000364613
+          },
+          "release_ms": {
+            "p50": 9.51100000020233,
+            "p95": 9.51100000020233
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 2.6132000002689892,
+            "p95": 3.359199999977136
+          },
+          "evaluate_ms": {
+            "p50": 6.073299999115989,
+            "p95": 6.762500001059379
+          },
+          "release_ms": {
+            "p50": 10.001099999499274,
+            "p95": 99.04389999974228
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 9.20510000014474,
+            "p95": 14.416599999094615
+          },
+          "evaluate_ms": {
+            "p50": 13.272350000988808,
+            "p95": 21.28409999932046
+          },
+          "release_ms": {
+            "p50": 17.636050000874093,
+            "p95": 26.417799999762792
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 24.35444999991887,
+            "p95": 32.60220000083791
+          },
+          "evaluate_ms": {
+            "p50": 32.1106499995949,
+            "p95": 41.355299999850104
+          },
+          "release_ms": {
+            "p50": 37.3184999998557,
+            "p95": 47.83980000138399
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 1142784,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 234.61609999867505,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 55373824,
+        "process_peak_rss_bytes": 61665280
+      },
+      "RSS_after": {
+        "current_rss_bytes": 65765376,
+        "process_peak_rss_bytes": 84779008
+      }
+    },
+    {
+      "patients": 10000,
+      "requested_membership_probability": 0.25,
+      "coarse_atoms": 32,
+      "loading_ms": 22.083500000007916,
+      "prepare_ms": {
+        "p50": 3.8148500007082475,
+        "p95": 5.745799999203882
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 6.244399999559391,
+            "p95": 6.244399999559391
+          },
+          "evaluate_ms": {
+            "p50": 10.42539999980363,
+            "p95": 10.42539999980363
+          },
+          "release_ms": {
+            "p50": 14.904800000294927,
+            "p95": 14.904800000294927
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 10.80529999853752,
+            "p95": 14.123699998890515
+          },
+          "evaluate_ms": {
+            "p50": 15.473600000404986,
+            "p95": 18.882200000007288
+          },
+          "release_ms": {
+            "p50": 20.86280000003171,
+            "p95": 24.285899999085814
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 31.259899999895424,
+            "p95": 43.94669999965117
+          },
+          "evaluate_ms": {
+            "p50": 38.72815000067931,
+            "p95": 53.13139999998384
+          },
+          "release_ms": {
+            "p50": 46.702999999070016,
+            "p95": 59.17849999968894
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 78.18720000068424,
+            "p95": 97.87990000040736
+          },
+          "evaluate_ms": {
+            "p50": 90.14039999965462,
+            "p95": 115.30270000002929
+          },
+          "release_ms": {
+            "p50": 95.25200000007317,
+            "p95": 121.8417000000045
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 1847296,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 165.9421000003931,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 60043264,
+        "process_peak_rss_bytes": 84779008
+      },
+      "RSS_after": {
+        "current_rss_bytes": 72339456,
+        "process_peak_rss_bytes": 96538624
+      }
+    },
+    {
+      "patients": 10000,
+      "requested_membership_probability": 0.5,
+      "coarse_atoms": 32,
+      "loading_ms": 33.755300000848365,
+      "prepare_ms": {
+        "p50": 6.786049999391253,
+        "p95": 9.066100001291488
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 5.960500000583124,
+            "p95": 5.960500000583124
+          },
+          "evaluate_ms": {
+            "p50": 11.336899999150774,
+            "p95": 11.336899999150774
+          },
+          "release_ms": {
+            "p50": 16.86840000002121,
+            "p95": 16.86840000002121
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 11.803899998994893,
+            "p95": 15.1557999997749
+          },
+          "evaluate_ms": {
+            "p50": 19.15220000046247,
+            "p95": 23.30150000125286
+          },
+          "release_ms": {
+            "p50": 24.246099999800208,
+            "p95": 28.384400000504684
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 40.86245000053168,
+            "p95": 67.61179999921296
+          },
+          "evaluate_ms": {
+            "p50": 51.29014999965875,
+            "p95": 79.43169999998645
+          },
+          "release_ms": {
+            "p50": 57.94765000064217,
+            "p95": 85.87210000041523
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 109.638900000391,
+            "p95": 145.81770000040706
+          },
+          "evaluate_ms": {
+            "p50": 129.50790000013512,
+            "p95": 172.23400000148104
+          },
+          "release_ms": {
+            "p50": 136.23594999990019,
+            "p95": 178.64250000093307
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 3457024,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 180.58139999993728,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 92524544,
+        "process_peak_rss_bytes": 98238464
+      },
+      "RSS_after": {
+        "current_rss_bytes": 126046208,
+        "process_peak_rss_bytes": 168308736
+      }
+    },
+    {
+      "patients": 10000,
+      "requested_membership_probability": 0.75,
+      "coarse_atoms": 32,
+      "loading_ms": 53.78030000065337,
+      "prepare_ms": {
+        "p50": 9.560899999996764,
+        "p95": 11.531599999216269
+      },
+      "history_buckets": [
+        {
+          "history_up_to": 1,
+          "samples": 1,
+          "algorithm_ms": {
+            "p50": 7.124300000214134,
+            "p95": 7.124300000214134
+          },
+          "evaluate_ms": {
+            "p50": 13.911300000472693,
+            "p95": 13.911300000472693
+          },
+          "release_ms": {
+            "p50": 20.43469999989611,
+            "p95": 20.43469999989611
+          }
+        },
+        {
+          "history_up_to": 8,
+          "samples": 7,
+          "algorithm_ms": {
+            "p50": 13.446499999190564,
+            "p95": 17.76890000110143
+          },
+          "evaluate_ms": {
+            "p50": 23.373500000161584,
+            "p95": 27.48329999849375
+          },
+          "release_ms": {
+            "p50": 29.424300000755466,
+            "p95": 33.810799999628216
+          }
+        },
+        {
+          "history_up_to": 32,
+          "samples": 24,
+          "algorithm_ms": {
+            "p50": 51.53985000015382,
+            "p95": 77.75180000135151
+          },
+          "evaluate_ms": {
+            "p50": 63.94464999993943,
+            "p95": 98.19659999993746
+          },
+          "release_ms": {
+            "p50": 70.34755000040605,
+            "p95": 104.88930000065011
+          }
+        },
+        {
+          "history_up_to": 64,
+          "samples": 32,
+          "algorithm_ms": {
+            "p50": 142.62425000015355,
+            "p95": 206.41319999958796
+          },
+          "evaluate_ms": {
+            "p50": 165.59139999935724,
+            "p95": 233.81850000077975
+          },
+          "release_ms": {
+            "p50": 171.10224999942147,
+            "p95": 240.12170000059996
+          }
+        }
+      ],
+      "decisions": {
+        "ALLOW": 64
+      },
+      "sqlite_bytes": 5021696,
+      "events_after_retries": 64,
+      "eight_concurrent_retries_ms": 185.67129999973986,
+      "retry_same_artifact": true,
+      "RSS_before": {
+        "current_rss_bytes": 89817088,
+        "process_peak_rss_bytes": 168308736
+      },
+      "RSS_after": {
+        "current_rss_bytes": 143712256,
+        "process_peak_rss_bytes": 219451392
+      }
+    }
+  ],
+  "fragmented_uncovered": [
+    {
+      "patients": 600,
+      "queries": 12,
+      "result": "REVIEW",
+      "algorithm_ms": 152.48699999938253
+    },
+    {
+      "patients": 2000,
+      "queries": 12,
+      "result": "REVIEW",
+      "algorithm_ms": 1343.293799998719
+    },
+    {
+      "patients": 10000,
+      "queries": 12,
+      "result": "REVIEW",
+      "algorithm_ms": 8165.381800001342
+    }
+  ],
+  "matched_history_module_cpu_ms": {
+    "A_FULL": {
+      "linear_prefix": {
+        "p50": 0.8127999999487656,
+        "p95": 0.9210000007442432
+      },
+      "identity_last": {
+        "p50": 0.1924499993037898,
+        "p95": 0.22220000028028153
+      },
+      "attribute_last": {
+        "p50": 0.2654999998412677,
+        "p95": 0.2720000011322554
+      }
+    },
+    "B_NO_LINEAR": {
+      "linear_prefix": {
+        "p50": 0.08225000055972487,
+        "p95": 0.17350000052829273
+      },
+      "identity_last": {
+        "p50": 0.21039999955974054,
+        "p95": 0.2616000001580687
+      },
+      "attribute_last": {
+        "p50": 0.10300000030838419,
+        "p95": 0.11270000140939374
+      }
+    },
+    "C_NO_IDENTITY": {
+      "linear_prefix": {
+        "p50": 0.8144000003085239,
+        "p95": 1.087099999494967
+      },
+      "identity_last": {
+        "p50": 0.2056499997706851,
+        "p95": 0.25289999939559493
+      },
+      "attribute_last": {
+        "p50": 0.26324999998905696,
+        "p95": 0.28080000083718915
+      }
+    },
+    "D_NO_ATTRIBUTE": {
+      "linear_prefix": {
+        "p50": 0.8006500002011308,
+        "p95": 0.8627999995951541
+      },
+      "identity_last": {
+        "p50": 0.2150999989680713,
+        "p95": 0.27100000079371966
+      },
+      "attribute_last": {
+        "p50": 0.25255000036850106,
+        "p95": 0.2640000002429588
+      }
+    },
+    "E_NO_CROSS_SESSION": {
+      "linear_prefix": {
+        "p50": 0.799449999249191,
+        "p95": 1.247000000148546
+      },
+      "identity_last": {
+        "p50": 0.20575000053213444,
+        "p95": 0.2303000001120381
+      },
+      "attribute_last": {
+        "p50": 0.25769999956537504,
+        "p95": 0.2795999989757547
+      }
+    }
+  },
+  "measurement": "perf_counter; no model; data/prepare separated; algorithm excludes SQLite; RSS via Windows GetProcessMemoryInfo"
+}

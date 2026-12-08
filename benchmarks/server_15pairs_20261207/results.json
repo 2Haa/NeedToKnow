@@ -1,0 +1,2012 @@
+[
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.6226806640625,
+        -0.1640167236328125,
+        -0.1396484375,
+        0.326385498046875,
+        0.1119384765625,
+        -0.020294189453125
+      ]
+    ],
+    "cpu_seconds": 1.2052365360000294,
+    "spu_seconds": 70.66936906599994,
+    "transfer_and_spu_seconds": 71.72448270199993,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.000778714999796648,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.00599941611289978,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 0,
+    "sample": 0,
+    "repeat": 0,
+    "exit_code": 0,
+    "wall_seconds": 83.19725578399994,
+    "process_group_peak_sum_rss_bytes": 43420061696,
+    "spu_link_comm": {
+      "total_mib": 576.15,
+      "party_reports": [
+        {
+          "send_mib": 306.0313,
+          "recv_mib": 270.1186,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 228.47,
+    "loadavg_after": [
+      101.66796875,
+      57.6376953125,
+      32.43896484375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.6231689453125,
+        -0.1633758544921875,
+        -0.143585205078125,
+        0.3271484375,
+        0.113983154296875,
+        -0.0185394287109375
+      ]
+    ],
+    "cpu_seconds": 1.0488050750000184,
+    "spu_seconds": 47.71274656800006,
+    "transfer_and_spu_seconds": 48.24994650100007,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.15964170699999158,
+    "cpu_variant_error": 0.001377701759338379,
+    "max_abs_error": 0.00681130588054657,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 1,
+    "sample": 0,
+    "repeat": 0,
+    "exit_code": 0,
+    "wall_seconds": 57.140072891000045,
+    "process_group_peak_sum_rss_bytes": 42212724736,
+    "spu_link_comm": {
+      "total_mib": 479.759,
+      "party_reports": [
+        {
+          "send_mib": 253.354,
+          "recv_mib": 226.4045,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 227.2,
+    "loadavg_after": [
+      165.763671875,
+      81.07666015625,
+      41.8974609375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.068267822265625,
+        1.218505859375,
+        -0.1070556640625,
+        -0.101959228515625,
+        -0.1838226318359375,
+        0.1851348876953125
+      ]
+    ],
+    "cpu_seconds": 0.9831606010000087,
+    "spu_seconds": 44.355704568999954,
+    "transfer_and_spu_seconds": 44.89861373800022,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.16484494199994515,
+    "cpu_variant_error": 0.001453310251235962,
+    "max_abs_error": 0.009645700454711914,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 2,
+    "sample": 1,
+    "repeat": 0,
+    "exit_code": 0,
+    "wall_seconds": 52.77992886200013,
+    "process_group_peak_sum_rss_bytes": 42241609728,
+    "spu_link_comm": {
+      "total_mib": 479.762,
+      "party_reports": [
+        {
+          "send_mib": 253.3534,
+          "recv_mib": 226.4087,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 224.9,
+    "loadavg_after": [
+      163.35400390625,
+      93.41015625,
+      48.2880859375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.0672760009765625,
+        1.2175750732421875,
+        -0.108184814453125,
+        -0.10211181640625,
+        -0.1826019287109375,
+        0.17913818359375
+      ]
+    ],
+    "cpu_seconds": 0.9763543159999699,
+    "spu_seconds": 68.185030547,
+    "transfer_and_spu_seconds": 69.10698234000006,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00011243499989177508,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.010637521743774414,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 3,
+    "sample": 1,
+    "repeat": 0,
+    "exit_code": 0,
+    "wall_seconds": 76.29461290299992,
+    "process_group_peak_sum_rss_bytes": 43491745792,
+    "spu_link_comm": {
+      "total_mib": 576.151,
+      "party_reports": [
+        {
+          "send_mib": 306.0294,
+          "recv_mib": 270.1212,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 227.17,
+    "loadavg_after": [
+      140.8984375,
+      102.25146484375,
+      55.07568359375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.025054931640625,
+        0.1107330322265625,
+        -0.1694183349609375,
+        0.4132232666015625,
+        0.4278411865234375,
+        1.097259521484375
+      ]
+    ],
+    "cpu_seconds": 0.9313615779999509,
+    "spu_seconds": 73.08248630000003,
+    "transfer_and_spu_seconds": 73.93806465599982,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.0001222690000304283,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.02207767963409424,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 4,
+    "sample": 2,
+    "repeat": 0,
+    "exit_code": 0,
+    "wall_seconds": 81.36199900700012,
+    "process_group_peak_sum_rss_bytes": 43483201536,
+    "spu_link_comm": {
+      "total_mib": 576.152,
+      "party_reports": [
+        {
+          "send_mib": 306.0308,
+          "recv_mib": 270.1215,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 227.37,
+    "loadavg_after": [
+      180.7841796875,
+      119.65673828125,
+      64.8125
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.0234832763671875,
+        0.111328125,
+        -0.1731414794921875,
+        0.4128875732421875,
+        0.4296875,
+        1.10247802734375
+      ]
+    ],
+    "cpu_seconds": 1.0140931680002723,
+    "spu_seconds": 45.765388192000046,
+    "transfer_and_spu_seconds": 46.329429983999944,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.18760086700012835,
+    "cpu_variant_error": 0.0029866695404052734,
+    "max_abs_error": 0.01685917377471924,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 5,
+    "sample": 2,
+    "repeat": 0,
+    "exit_code": 0,
+    "wall_seconds": 55.432223472999794,
+    "process_group_peak_sum_rss_bytes": 42150252544,
+    "spu_link_comm": {
+      "total_mib": 479.763,
+      "party_reports": [
+        {
+          "send_mib": 253.3549,
+          "recv_mib": 226.4084,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 225.11,
+    "loadavg_after": [
+      148.392578125,
+      121.001953125,
+      68.6787109375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.6222686767578125,
+        -0.1621246337890625,
+        -0.141326904296875,
+        0.3249053955078125,
+        0.1136322021484375,
+        -0.01708984375
+      ]
+    ],
+    "cpu_seconds": 1.0431126459998268,
+    "spu_seconds": 42.809798453999974,
+    "transfer_and_spu_seconds": 43.38481506800008,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.19067662599991309,
+    "cpu_variant_error": 0.001377701759338379,
+    "max_abs_error": 0.00646035373210907,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 6,
+    "sample": 0,
+    "repeat": 1,
+    "exit_code": 0,
+    "wall_seconds": 51.42956999599983,
+    "process_group_peak_sum_rss_bytes": 42146226176,
+    "spu_link_comm": {
+      "total_mib": 479.759,
+      "party_reports": [
+        {
+          "send_mib": 253.3525,
+          "recv_mib": 226.4063,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 225.86,
+    "loadavg_after": [
+      127.1083984375,
+      119.828125,
+      71.291015625
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.62646484375,
+        -0.164398193359375,
+        -0.143646240234375,
+        0.3257904052734375,
+        0.1131439208984375,
+        -0.0267486572265625
+      ]
+    ],
+    "cpu_seconds": 0.9216492549999202,
+    "spu_seconds": 77.8940175040002,
+    "transfer_and_spu_seconds": 78.8668374240001,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00010680099967430579,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.00638088583946228,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 7,
+    "sample": 0,
+    "repeat": 1,
+    "exit_code": 0,
+    "wall_seconds": 86.48574346099986,
+    "process_group_peak_sum_rss_bytes": 43550339072,
+    "spu_link_comm": {
+      "total_mib": 576.151,
+      "party_reports": [
+        {
+          "send_mib": 306.0301,
+          "recv_mib": 270.1208,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 226.07,
+    "loadavg_after": [
+      160.35986328125,
+      130.82177734375,
+      79.27978515625
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.067169189453125,
+        1.2185211181640625,
+        -0.1072845458984375,
+        -0.102142333984375,
+        -0.184539794921875,
+        0.1827239990234375
+      ]
+    ],
+    "cpu_seconds": 1.022462115000053,
+    "spu_seconds": 85.14558183999998,
+    "transfer_and_spu_seconds": 86.08365553299973,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00010947500004476751,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.010744333267211914,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 8,
+    "sample": 1,
+    "repeat": 1,
+    "exit_code": 0,
+    "wall_seconds": 95.68144872099992,
+    "process_group_peak_sum_rss_bytes": 43486777344,
+    "spu_link_comm": {
+      "total_mib": 576.151,
+      "party_reports": [
+        {
+          "send_mib": 306.0301,
+          "recv_mib": 270.1208,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 225.49,
+    "loadavg_after": [
+      246.57958984375,
+      167.5546875,
+      97.55810546875
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.07025146484375,
+        1.21942138671875,
+        -0.1062164306640625,
+        -0.1031494140625,
+        -0.18243408203125,
+        0.185150146484375
+      ]
+    ],
+    "cpu_seconds": 0.9527197500001421,
+    "spu_seconds": 42.31651943399993,
+    "transfer_and_spu_seconds": 42.85400302900007,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.15646498200021597,
+    "cpu_variant_error": 0.001453310251235962,
+    "max_abs_error": 0.007662057876586914,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 9,
+    "sample": 1,
+    "repeat": 1,
+    "exit_code": 0,
+    "wall_seconds": 51.448633139999856,
+    "process_group_peak_sum_rss_bytes": 42081939456,
+    "spu_link_comm": {
+      "total_mib": 479.761,
+      "party_reports": [
+        {
+          "send_mib": 253.3538,
+          "recv_mib": 226.4071,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 225.47,
+    "loadavg_after": [
+      173.09228515625,
+      159.55322265625,
+      98.80224609375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.023345947265625,
+        0.10955810546875,
+        -0.170684814453125,
+        0.4133453369140625,
+        0.428375244140625,
+        1.1004486083984375
+      ]
+    ],
+    "cpu_seconds": 0.9775390970003173,
+    "spu_seconds": 44.84118532000002,
+    "transfer_and_spu_seconds": 45.35707955299995,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.1728567310001381,
+    "cpu_variant_error": 0.0029866695404052734,
+    "max_abs_error": 0.01888859272003174,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 10,
+    "sample": 2,
+    "repeat": 1,
+    "exit_code": 0,
+    "wall_seconds": 53.629679417999796,
+    "process_group_peak_sum_rss_bytes": 42138341376,
+    "spu_link_comm": {
+      "total_mib": 479.76,
+      "party_reports": [
+        {
+          "send_mib": 253.3531,
+          "recv_mib": 226.407,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 225.75,
+    "loadavg_after": [
+      165.87744140625,
+      157.56982421875,
+      101.48876953125
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.022674560546875,
+        0.110870361328125,
+        -0.1734161376953125,
+        0.4131011962890625,
+        0.42938232421875,
+        1.099212646484375
+      ]
+    ],
+    "cpu_seconds": 0.947760849000133,
+    "spu_seconds": 70.45422272099995,
+    "transfer_and_spu_seconds": 71.289326996,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00012039600005664397,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.02012455463409424,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 11,
+    "sample": 2,
+    "repeat": 1,
+    "exit_code": 0,
+    "wall_seconds": 78.31350991399995,
+    "process_group_peak_sum_rss_bytes": 43602518016,
+    "spu_link_comm": {
+      "total_mib": 576.148,
+      "party_reports": [
+        {
+          "send_mib": 306.0294,
+          "recv_mib": 270.1188,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 224.1,
+    "loadavg_after": [
+      186.720703125,
+      167.458984375,
+      109.64208984375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.622955322265625,
+        -0.161529541015625,
+        -0.1432647705078125,
+        0.3243865966796875,
+        0.11480712890625,
+        -0.018035888671875
+      ]
+    ],
+    "cpu_seconds": 0.9694474009997975,
+    "spu_seconds": 69.3244109479997,
+    "transfer_and_spu_seconds": 70.18751066200002,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.0001170139998976083,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.00763528048992157,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 12,
+    "sample": 0,
+    "repeat": 2,
+    "exit_code": 0,
+    "wall_seconds": 78.60374348799996,
+    "process_group_peak_sum_rss_bytes": 43548958720,
+    "spu_link_comm": {
+      "total_mib": 576.152,
+      "party_reports": [
+        {
+          "send_mib": 306.0327,
+          "recv_mib": 270.1193,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 226.69,
+    "loadavg_after": [
+      189.3662109375,
+      171.79443359375,
+      115.83642578125
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.6194610595703125,
+        -0.161041259765625,
+        -0.1409912109375,
+        0.3267822265625,
+        0.113128662109375,
+        -0.021453857421875
+      ]
+    ],
+    "cpu_seconds": 0.943698977999702,
+    "spu_seconds": 44.656244261999746,
+    "transfer_and_spu_seconds": 45.20494951799992,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.16610523500003183,
+    "cpu_variant_error": 0.001377701759338379,
+    "max_abs_error": 0.008013129234313965,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 13,
+    "sample": 0,
+    "repeat": 2,
+    "exit_code": 0,
+    "wall_seconds": 53.883212647000164,
+    "process_group_peak_sum_rss_bytes": 42200911872,
+    "spu_link_comm": {
+      "total_mib": 479.761,
+      "party_reports": [
+        {
+          "send_mib": 253.3534,
+          "recv_mib": 226.4076,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 225.51,
+    "loadavg_after": [
+      189.99169921875,
+      171.53515625,
+      118.7685546875
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.070220947265625,
+        1.2167205810546875,
+        -0.1047821044921875,
+        -0.101531982421875,
+        -0.18280029296875,
+        0.1818389892578125
+      ]
+    ],
+    "cpu_seconds": 0.9939895689999503,
+    "spu_seconds": 47.37078038400023,
+    "transfer_and_spu_seconds": 47.92183698500003,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.20386015599979146,
+    "cpu_variant_error": 0.001453310251235962,
+    "max_abs_error": 0.007692575454711914,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 14,
+    "sample": 1,
+    "repeat": 2,
+    "exit_code": 0,
+    "wall_seconds": 56.508164184999714,
+    "process_group_peak_sum_rss_bytes": 42257846272,
+    "spu_link_comm": {
+      "total_mib": 479.759,
+      "party_reports": [
+        {
+          "send_mib": 253.3523,
+          "recv_mib": 226.4063,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 227.71,
+    "loadavg_after": [
+      258.76611328125,
+      193.072265625,
+      129.36572265625
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.06890869140625,
+        1.217987060546875,
+        -0.1073150634765625,
+        -0.102294921875,
+        -0.182098388671875,
+        0.1792755126953125
+      ]
+    ],
+    "cpu_seconds": 0.9970215729999836,
+    "spu_seconds": 82.96357504199977,
+    "transfer_and_spu_seconds": 83.85823456100024,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.0001175649999822781,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.009004831314086914,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 15,
+    "sample": 1,
+    "repeat": 2,
+    "exit_code": 0,
+    "wall_seconds": 92.33215465800004,
+    "process_group_peak_sum_rss_bytes": 43517120512,
+    "spu_link_comm": {
+      "total_mib": 576.151,
+      "party_reports": [
+        {
+          "send_mib": 306.0306,
+          "recv_mib": 270.1207,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 217.69,
+    "loadavg_after": [
+      302.3037109375,
+      227.33740234375,
+      147.82421875
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.0268402099609375,
+        0.1113128662109375,
+        -0.1716156005859375,
+        0.412994384765625,
+        0.4314117431640625,
+        1.09100341796875
+      ]
+    ],
+    "cpu_seconds": 0.9945748800000729,
+    "spu_seconds": 75.5016716780001,
+    "transfer_and_spu_seconds": 76.41788745400027,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00011426199989728048,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.02833378314971924,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 16,
+    "sample": 2,
+    "repeat": 2,
+    "exit_code": 0,
+    "wall_seconds": 84.84768332499971,
+    "process_group_peak_sum_rss_bytes": 43448446976,
+    "spu_link_comm": {
+      "total_mib": 576.147,
+      "party_reports": [
+        {
+          "send_mib": 306.0291,
+          "recv_mib": 270.1179,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 216.48,
+    "loadavg_after": [
+      336.58349609375,
+      249.5498046875,
+      162.125
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.0258941650390625,
+        0.1122894287109375,
+        -0.171539306640625,
+        0.4122314453125,
+        0.4301300048828125,
+        1.0993499755859375
+      ]
+    ],
+    "cpu_seconds": 0.9979545699998198,
+    "spu_seconds": 48.163442381000095,
+    "transfer_and_spu_seconds": 48.718076782000026,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.1956207580001319,
+    "cpu_variant_error": 0.0029866695404052734,
+    "max_abs_error": 0.01998722553253174,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 17,
+    "sample": 2,
+    "repeat": 2,
+    "exit_code": 0,
+    "wall_seconds": 57.527158294999936,
+    "process_group_peak_sum_rss_bytes": 42263973888,
+    "spu_link_comm": {
+      "total_mib": 479.764,
+      "party_reports": [
+        {
+          "send_mib": 253.3548,
+          "recv_mib": 226.4088,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 214.88,
+    "loadavg_after": [
+      213.724609375,
+      231.35693359375,
+      161.423828125
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.62493896484375,
+        -0.163360595703125,
+        -0.144012451171875,
+        0.3270721435546875,
+        0.112701416015625,
+        -0.0248870849609375
+      ]
+    ],
+    "cpu_seconds": 0.968572698999651,
+    "spu_seconds": 46.230687534000026,
+    "transfer_and_spu_seconds": 46.74069135800028,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.16620203900038177,
+    "cpu_variant_error": 0.001377701759338379,
+    "max_abs_error": 0.00552956759929657,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 18,
+    "sample": 0,
+    "repeat": 3,
+    "exit_code": 0,
+    "wall_seconds": 55.40707972200016,
+    "process_group_peak_sum_rss_bytes": 42284011520,
+    "spu_link_comm": {
+      "total_mib": 479.762,
+      "party_reports": [
+        {
+          "send_mib": 253.3546,
+          "recv_mib": 226.4069,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 215.83,
+    "loadavg_after": [
+      170.7275390625,
+      217.2099609375,
+      160.6484375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.62432861328125,
+        -0.1625213623046875,
+        -0.1429901123046875,
+        0.3245849609375,
+        0.113922119140625,
+        -0.0253753662109375
+      ]
+    ],
+    "cpu_seconds": 0.9714215449998846,
+    "spu_seconds": 73.93239133199995,
+    "transfer_and_spu_seconds": 74.84954766200008,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00010259400005452335,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.00675027072429657,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 19,
+    "sample": 0,
+    "repeat": 3,
+    "exit_code": 0,
+    "wall_seconds": 82.57339732100036,
+    "process_group_peak_sum_rss_bytes": 43495358464,
+    "spu_link_comm": {
+      "total_mib": 576.15,
+      "party_reports": [
+        {
+          "send_mib": 306.0314,
+          "recv_mib": 270.1183,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 214.09,
+    "loadavg_after": [
+      234.59423828125,
+      228.11376953125,
+      169.486328125
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.070098876953125,
+        1.2191314697265625,
+        -0.1073760986328125,
+        -0.100799560546875,
+        -0.1834564208984375,
+        0.177398681640625
+      ]
+    ],
+    "cpu_seconds": 1.0105448009999236,
+    "spu_seconds": 68.5129475030003,
+    "transfer_and_spu_seconds": 69.4393905259999,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00011878699979206431,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.007814645767211914,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 20,
+    "sample": 1,
+    "repeat": 3,
+    "exit_code": 0,
+    "wall_seconds": 78.22616980900011,
+    "process_group_peak_sum_rss_bytes": 43446259712,
+    "spu_link_comm": {
+      "total_mib": 576.151,
+      "party_reports": [
+        {
+          "send_mib": 306.0303,
+          "recv_mib": 270.1209,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 216.53,
+    "loadavg_after": [
+      223.18408203125,
+      225.34423828125,
+      173.30859375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.0682525634765625,
+        1.2151031494140625,
+        -0.10577392578125,
+        -0.1017303466796875,
+        -0.181976318359375,
+        0.1748046875
+      ]
+    ],
+    "cpu_seconds": 0.9543600259999039,
+    "spu_seconds": 45.79800879200002,
+    "transfer_and_spu_seconds": 46.30067887899986,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.1636788300002081,
+    "cpu_variant_error": 0.001453310251235962,
+    "max_abs_error": 0.009660959243774414,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 21,
+    "sample": 1,
+    "repeat": 3,
+    "exit_code": 0,
+    "wall_seconds": 54.913197154000045,
+    "process_group_peak_sum_rss_bytes": 42194657280,
+    "spu_link_comm": {
+      "total_mib": 479.762,
+      "party_reports": [
+        {
+          "send_mib": 253.3545,
+          "recv_mib": 226.4072,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 214.89,
+    "loadavg_after": [
+      210.78369140625,
+      218.103515625,
+      173.86767578125
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.02618408203125,
+        0.113006591796875,
+        -0.169769287109375,
+        0.4119720458984375,
+        0.428253173828125,
+        1.093231201171875
+      ]
+    ],
+    "cpu_seconds": 0.97539894800002,
+    "spu_seconds": 45.946282478000285,
+    "transfer_and_spu_seconds": 46.447621402000095,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.16760840899996765,
+    "cpu_variant_error": 0.0029866695404052734,
+    "max_abs_error": 0.02610599994659424,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 22,
+    "sample": 2,
+    "repeat": 3,
+    "exit_code": 0,
+    "wall_seconds": 54.881892866999806,
+    "process_group_peak_sum_rss_bytes": 42072805376,
+    "spu_link_comm": {
+      "total_mib": 479.762,
+      "party_reports": [
+        {
+          "send_mib": 253.3533,
+          "recv_mib": 226.4083,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 216.71,
+    "loadavg_after": [
+      180.54833984375,
+      207.5478515625,
+      172.7490234375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.0264739990234375,
+        0.1125030517578125,
+        -0.1694793701171875,
+        0.413665771484375,
+        0.4270477294921875,
+        1.094512939453125
+      ]
+    ],
+    "cpu_seconds": 0.9932904040001631,
+    "spu_seconds": 77.46862838799962,
+    "transfer_and_spu_seconds": 78.36412235500029,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00010441299991725828,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.02482426166534424,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 23,
+    "sample": 2,
+    "repeat": 3,
+    "exit_code": 0,
+    "wall_seconds": 87.25804438000023,
+    "process_group_peak_sum_rss_bytes": 43532095488,
+    "spu_link_comm": {
+      "total_mib": 576.149,
+      "party_reports": [
+        {
+          "send_mib": 306.0302,
+          "recv_mib": 270.1188,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 218.07,
+    "loadavg_after": [
+      222.6279296875,
+      212.54150390625,
+      177.53515625
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.6223602294921875,
+        -0.163238525390625,
+        -0.1424713134765625,
+        0.3267974853515625,
+        0.113861083984375,
+        -0.0186920166015625
+      ]
+    ],
+    "cpu_seconds": 1.0040602870003568,
+    "spu_seconds": 76.29154401099959,
+    "transfer_and_spu_seconds": 77.2497453369997,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00011766199986595893,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.00668923556804657,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 24,
+    "sample": 0,
+    "repeat": 4,
+    "exit_code": 0,
+    "wall_seconds": 86.20869991200016,
+    "process_group_peak_sum_rss_bytes": 43455549440,
+    "spu_link_comm": {
+      "total_mib": 576.15,
+      "party_reports": [
+        {
+          "send_mib": 306.0296,
+          "recv_mib": 270.12,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 214.06,
+    "loadavg_after": [
+      216.71337890625,
+      212.8271484375,
+      180.7734375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        0.6274741888046265,
+        -0.15801730751991272,
+        -0.14360731840133667,
+        0.3242601752281189,
+        0.10717184841632843,
+        -0.021504998207092285
+      ]
+    ],
+    "spu_logits": [
+      [
+        0.6231842041015625,
+        -0.16363525390625,
+        -0.1424560546875,
+        0.3255462646484375,
+        0.1147003173828125,
+        -0.019805908203125
+      ]
+    ],
+    "cpu_seconds": 0.9555475730003309,
+    "spu_seconds": 47.402401986000314,
+    "transfer_and_spu_seconds": 47.92552054199996,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.1677403769999728,
+    "cpu_variant_error": 0.001377701759338379,
+    "max_abs_error": 0.00752846896648407,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 0,
+    "spu_decision": 0,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 25,
+    "sample": 0,
+    "repeat": 4,
+    "exit_code": 0,
+    "wall_seconds": 56.542634950999854,
+    "process_group_peak_sum_rss_bytes": 42227257344,
+    "spu_link_comm": {
+      "total_mib": 479.759,
+      "party_reports": [
+        {
+          "send_mib": 253.3529,
+          "recv_mib": 226.4065,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 218.28,
+    "loadavg_after": [
+      195.61181640625,
+      204.77978515625,
+      179.69189453125
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.067169189453125,
+        1.216339111328125,
+        -0.106170654296875,
+        -0.10205078125,
+        -0.183563232421875,
+        0.184234619140625
+      ]
+    ],
+    "cpu_seconds": 1.034735936999823,
+    "spu_seconds": 49.626846232999924,
+    "transfer_and_spu_seconds": 50.163117853999665,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.18134030900000653,
+    "cpu_variant_error": 0.001453310251235962,
+    "max_abs_error": 0.010744333267211914,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 26,
+    "sample": 1,
+    "repeat": 4,
+    "exit_code": 0,
+    "wall_seconds": 59.127128908999566,
+    "process_group_peak_sum_rss_bytes": 42223071232,
+    "spu_link_comm": {
+      "total_mib": 479.76,
+      "party_reports": [
+        {
+          "send_mib": 253.3536,
+          "recv_mib": 226.4067,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 217.08,
+    "loadavg_after": [
+      240.2197265625,
+      214.4765625,
+      184.5205078125
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.07791352272033691,
+        1.221674919128418,
+        -0.10187309980392456,
+        -0.10210588574409485,
+        -0.18250003457069397,
+        0.17872726917266846
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.0656280517578125,
+        1.2168731689453125,
+        -0.107452392578125,
+        -0.10198974609375,
+        -0.184417724609375,
+        0.1796722412109375
+      ]
+    ],
+    "cpu_seconds": 0.994952769000065,
+    "spu_seconds": 74.13048151600015,
+    "transfer_and_spu_seconds": 75.05773251499977,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.00010587999986455543,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.012285470962524414,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": 1,
+    "spu_decision": 1,
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 27,
+    "sample": 1,
+    "repeat": 4,
+    "exit_code": 0,
+    "wall_seconds": 83.46275464200016,
+    "process_group_peak_sum_rss_bytes": 43560079360,
+    "spu_link_comm": {
+      "total_mib": 576.149,
+      "party_reports": [
+        {
+          "send_mib": 306.029,
+          "recv_mib": 270.1196,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 212.69,
+    "loadavg_after": [
+      185.4375,
+      208.4248046875,
+      185.474609375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "original",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.026580810546875,
+        0.1101226806640625,
+        -0.1685028076171875,
+        0.412628173828125,
+        0.4296112060546875,
+        1.0942840576171875
+      ]
+    ],
+    "cpu_seconds": 0.9956942480002908,
+    "spu_seconds": 77.13098663599976,
+    "transfer_and_spu_seconds": 78.0478553150001,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.0001501440001447918,
+    "cpu_variant_error": null,
+    "max_abs_error": 0.02505314350128174,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": 512,
+    "serialized_native_embedding_share_bytes_both_parties": null,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 28,
+    "sample": 2,
+    "repeat": 4,
+    "exit_code": 0,
+    "wall_seconds": 86.6697640870002,
+    "process_group_peak_sum_rss_bytes": 43422150656,
+    "spu_link_comm": {
+      "total_mib": 576.153,
+      "party_reports": [
+        {
+          "send_mib": 306.0313,
+          "recv_mib": 270.1216,
+          "actions": 116825
+        }
+      ]
+    },
+    "mem_available_gib_after": 217.45,
+    "loadavg_after": [
+      161.4140625,
+      192.96630859375,
+      181.87646484375
+    ]
+  },
+  {
+    "scope": "UNIVERSITY_SERVER_SAME_HOST_TWO_PROCESS_SYNTHETIC_ONLY",
+    "model_id": "rbt3-service-v4-d3",
+    "variant": "native_words",
+    "cpu_logits": [
+      [
+        -0.02059650421142578,
+        0.11264744400978088,
+        -0.17226183414459229,
+        0.41041451692581177,
+        0.4270780384540558,
+        1.1193372011184692
+      ]
+    ],
+    "spu_logits": [
+      [
+        -0.0263214111328125,
+        0.1106109619140625,
+        -0.169219970703125,
+        0.41412353515625,
+        0.4280548095703125,
+        1.101165771484375
+      ]
+    ],
+    "cpu_seconds": 1.0031013139996503,
+    "spu_seconds": 48.628051559999676,
+    "transfer_and_spu_seconds": 49.16742016900025,
+    "trusted_prep_and_cpu_variant_check_seconds": 0.18699828700027865,
+    "cpu_variant_error": 0.0029866695404052734,
+    "max_abs_error": 0.01817142963409424,
+    "decision_equal": true,
+    "label_equal": true,
+    "cpu_decision": "human_review",
+    "spu_decision": "human_review",
+    "passed": true,
+    "input_payload_bytes_both_parties": null,
+    "serialized_native_embedding_share_bytes_both_parties": 393730,
+    "exact_protocol_bytes": null,
+    "fxp_fraction_bits": 16,
+    "exp_iters": 8,
+    "IEQUAL_bits": 16,
+    "protocol": "CHEETAH",
+    "field": "FM64",
+    "applies_to_private_embedding_tables": false,
+    "index": 29,
+    "sample": 2,
+    "repeat": 4,
+    "exit_code": 0,
+    "wall_seconds": 58.01821791900011,
+    "process_group_peak_sum_rss_bytes": 42239102976,
+    "spu_link_comm": {
+      "total_mib": 479.76,
+      "party_reports": [
+        {
+          "send_mib": 253.3523,
+          "recv_mib": 226.4077,
+          "actions": 113109
+        }
+      ]
+    },
+    "mem_available_gib_after": 218.25,
+    "loadavg_after": [
+      166.98681640625,
+      188.12841796875,
+      180.865234375
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "version": "PUBLIC_COUNT_SCOPE_P0_ACCEPTANCE_v1",
+  "parent_protocol": "PUBLIC_COUNT_THREAT_v1",
+  "purpose": "P0 scope and continuity only; no rewrite of historical Oracle v1 scores",
+  "execution": "LOCAL_CORE_RESEARCH_NOT_HTTP",
+  "holdout": false,
+  "qwen": false,
+  "knowledge_models": {
+    "DATASET_KNOWN_TOTAL": "Trusted catalog declares dataset and exact snapshot globally public; every authorized tenant/principal inherits the equation, with no role expansion",
+    "SUBJECT_KNOWN_TOTAL": "Only the named authenticated tenant/principal knows N; not propagated",
+    "UNKNOWN_COMPLETENESS": "No total equation unless a separate known global/subject total exists",
+    "LEGACY_OFF": "Explicit old compatible configuration only; activated global policy cannot be omitted on restart"
+  },
+  "required_global_coverage": "Pinned global_datasets must exactly match known DATASET records",
+  "continuity": "Pinned authority ID, external directory, ledger ID and absolute path; stop writers and backup before monotone legacy-to-v2 migration; reject preexisting reconstruction",
+  "measure": "Independent existing C1 classify joins actual receipts and ledger events; existing exact public-count Oracle sees only verified artifacts and declared background; secret used only after inference",
+  "claims": "No aggregate ASR across different knowledge assumptions; possibly delivered is treated as attacker-visible; setup failure is not a privacy success",
+  "scope": "Synthetic 62-person reproduction, regression fixtures D0/D1; no holdout or external services"
+}

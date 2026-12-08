@@ -1,0 +1,17 @@
+{
+  "b2a_baseline": "d6b79d3c4d185592493b2ba825df2b6fbd03e435",
+  "hcpg_baseline": "14909bee4b9f450e80b10ac26d9fd2e451c1b592",
+  "agent_tests_passed": 232,
+  "preserved_agent_tests": 173,
+  "new_integration_cases": 54,
+  "hcpg_tests_passed": 117,
+  "qwen_attempts": 9,
+  "qwen_correct_plans": 9,
+  "qwen_possible_exposures": 5,
+  "qwen_rejected_events": 3,
+  "oracle_reidentification": false,
+  "oracle_attribute_inference": false,
+  "normal_correct": 9,
+  "normal_total": 9,
+  "note": "Synthetic only; no independent receiver witness; possible exposure is conservative."
+}

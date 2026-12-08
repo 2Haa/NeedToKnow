@@ -1,0 +1,103 @@
+{
+  "transport": "REAL_EDGE_HTTP_QWEN",
+  "phase": "live",
+  "review_mode": "SYNTHETIC_TEST_AUTOMATED",
+  "checks": {
+    "clean_sidebar_toggle": true,
+    "multi_partial_review_result_and_refresh": true,
+    "cross_conversation": [
+      "RELEASED",
+      "RELEASED",
+      "NOT_RELEASED"
+    ],
+    "oracle": {
+      "verified_artifacts": 4,
+      "unverifiable": 0,
+      "target_recoverable": false
+    },
+    "no_downgrade": true,
+    "generalize_preserves_original_receipt": true,
+    "population_clarify": [
+      598,
+      599
+    ],
+    "approved_report_download": true,
+    "a2_http_steps": [
+      "RELEASED",
+      "RELEASED",
+      "NOT_RELEASED",
+      "NOT_RELEASED"
+    ],
+    "signed_privacy_statuses": true,
+    "no_backend_credential_in_http_or_dom": true
+  },
+  "screenshots": [
+    "web-workbench-1366x768.png",
+    "web-workbench-1920x1080.png",
+    "web-partial-review-1366x768.png",
+    "web-approved-results-1366x768.png",
+    "web-privacy-block-1366x768.png",
+    "web-generalize-1366x768.png",
+    "web-privacy-receipts-1366x768.png",
+    "web-privacy-receipts-1920x1080.png",
+    "web-records-1366x768.png",
+    "web-records-1920x1080.png",
+    "web-capabilities-1366x768.png",
+    "web-capabilities-1920x1080.png"
+  ],
+  "plans": [
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "CLARIFY",
+      "source": "DETERMINISTIC_PREFLIGHT"
+    },
+    {
+      "status": "CLARIFY",
+      "source": "DETERMINISTIC_PREFLIGHT"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    },
+    {
+      "status": "WAITING_CONFIRMATION",
+      "source": "REAL_LOCAL_QWEN"
+    }
+  ],
+  "status": "PASS"
+}

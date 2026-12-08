@@ -1,0 +1,86 @@
+{
+  "baseline_commit": "066dadd6e1f4bbc41dd2b86989a97fc077e67ca4",
+  "evaluated_commit": "afccf1247e86067ac0ac7fbaa2a06d62f622607b",
+  "branch": "development/v0.2",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "dependencies": {
+    "pydantic": "2.14.1",
+    "pytest": "9.1.1"
+  },
+  "original_test_sources_unchanged": true,
+  "legacy_agent_files_unchanged": 40,
+  "syntax_files_passed": 23,
+  "runs": [
+    {
+      "name": "original77",
+      "arguments": [
+        "-m",
+        "pytest",
+        "tests/test_statistics.py",
+        "tests/test_evidence.py",
+        "tests/test_release.py",
+        "tests/test_additional.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\work\\pytest-v02-original-final"
+      ],
+      "exit_code": 0,
+      "seconds": 2.9458094999990863,
+      "output": "........................................................................ [ 93%]\n.....                                                                    [100%]\n77 passed in 2.36s\n"
+    },
+    {
+      "name": "all-tests",
+      "arguments": [
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "D:\\Codex\\Workspace\\2026-11-01\\hcpg-core-v0-1-python-medshield\\work\\pytest-v02-all-final",
+        "--junitxml",
+        "D:\\research software\\python\\MedShield-HCPG-Core\\artifacts\\v02-pytest-final.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 3.467179199999009,
+      "output": "........................................................................ [ 65%]\n......................................                                   [100%]\n110 passed in 2.89s\n"
+    },
+    {
+      "name": "fixtures",
+      "arguments": [
+        "fixtures/validate_fixtures.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0498105000006035,
+      "output": "PASS: manifest SHA, D0 differential, D1 partition, 4-equation reconstruction, re-ID 172→34→1, homogeneity(6), and benign month cells\nIMPORTANT: This validates only synthetic experiment facts, NOT privacy guard defense or Agent behavior.\n"
+    }
+  ],
+  "dev_and_holdout_sources_identical": true,
+  "source_sha256": {
+    "hcpg/algebra.py": "a5ee6597ebd796af4eb4e267c41524cde0b78f37d72a1c917ec5b79e4d47d8e9",
+    "hcpg/cli.py": "a8650026f97a0fb55cfd3a6fc313cee8f5de7355bc2b7a0c2180ea7680503ca4",
+    "hcpg/evidence.py": "50f942fc6eb6877aa8c46b3a4e3bc4b411c54286d8aaabfb57674e03a93e0e93",
+    "hcpg/facts.py": "faa11441ccf9d59add3f0aa2c301276ba2abb51faea09bd62e9bd24886c0f204",
+    "hcpg/ledger.py": "b262d3167960bfb74ce115c25e8e71580d622d9b5af6668da4db112007e12a2d",
+    "hcpg/models.py": "f107be203c119e022afe494452f840054890ca6363b321a0bdaa054d4fb09810",
+    "hcpg/service.py": "126f5fe7a337d19593344522f01c84ad36e15a7b78b08855ba80a409a604ce88",
+    "hcpg/trusted.py": "2ce9ce3684b38ab7f18293f4325ce2ca4f8662538bb9a7e9188d9235784dbc87",
+    "hcpg/__init__.py": "ac70078f780995d8122a42787ae94dce1f7198df03280cf34232cc76af3c7595",
+    "experiments/evaluate_v02.py": "508e772500fe3ca3a12f00673c3e6a9afd2e32ecd5a1d4815ea02354d4c0eb55",
+    "experiments/find_counterexamples.py": "84ab777123a34641824691be48b8a324c707620042edce51c179ddbf2a477b61",
+    "experiments/generate_v02.py": "30f6a2cd93143484d142de337e54db9c2a49e6fe82f3acf6434c3994e380c798",
+    "experiments/oracle.py": "a43e0cb51510b947c87320e57caf8285043e653ec04cd7808bf0e7f7318e83aa",
+    "experiments/performance_v02.py": "13e87a6630481157148dba9317b01f9a7a4969507650bda7042e839082942d06",
+    "experiments/run.py": "9aeffd3798b70d02a7468e7a766c18a93e50823a9a5392b394964fbeb91a46d5",
+    "experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fixture_sha256": {
+    "fixtures/attacker_view/d1_public_roster.csv": "0e4aac90cc4fec66125acb9d26fe2349b5109c4683066fbecd97f51fd4f823de",
+    "fixtures/trusted/d0_24_patients.csv": "51a4ecb2484ac4b0ab3816c0fc47cc9deaeb1af96e6c6529c45e05da1f0f5a87",
+    "fixtures/trusted/d1_600_patients.csv": "c0a393690f458720517e72d821f591d0bee0b309f25290b7a34c2d24a68c5069"
+  },
+  "baseline_archive_sha256": "ae6c49704aaeab0d6caf71e44285d3d50ab3cc461163719f7e1e908a744fb5e3"
+}

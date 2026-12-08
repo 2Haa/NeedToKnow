@@ -1,0 +1,296 @@
+{
+  "version": "PUBLIC_SCOPE_P0_ACCEPTANCE_v1",
+  "execution": "LOCAL_CORE_RESEARCH_NOT_HTTP",
+  "started_model_calls": 0,
+  "holdout_executed": false,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "dependencies": {
+    "pydantic": "2.14.1",
+    "pytest": "9.1.1"
+  },
+  "core_commit": "30c39440976c822a9051414adccd774adb3a90bc",
+  "core_dirty": false,
+  "agent_commit": "1ca76c06f1352d412d063119c4607ffc04f30095",
+  "agent_dirty": false,
+  "oracle_sha256": "cdaa260304f0419bbba0682df2fcc34c20505c2ddcd6e87731b01f40776f90b4",
+  "results": [
+    {
+      "scenario": "v1_global_misencoded_counterexample",
+      "subject_label": "A",
+      "knowledge_total": 62,
+      "delivered": 2,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 2,
+        "REJECTED": 1
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "REJECTED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v1_global_misencoded_counterexample",
+      "subject_label": "B",
+      "knowledge_total": 62,
+      "delivered": 3,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 3
+      },
+      "inference": {
+        "recoverable": true,
+        "value": "2",
+        "coefficients": [
+          "-2",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "secret_verified_after_inference": true,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "DELIVERED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_dataset_total",
+      "subject_label": "A",
+      "knowledge_total": 62,
+      "delivered": 2,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 2,
+        "REJECTED": 1
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "REJECTED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_dataset_total",
+      "subject_label": "B",
+      "knowledge_total": 62,
+      "delivered": 2,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 2,
+        "REJECTED": 1
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "REJECTED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_dataset_total",
+      "subject_label": "C",
+      "knowledge_total": 62,
+      "delivered": 2,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 2,
+        "REJECTED": 1
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "REJECTED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_complete_roster",
+      "subject_label": "A",
+      "knowledge_total": 62,
+      "delivered": 2,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 2,
+        "REJECTED": 1
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "REJECTED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_complete_roster",
+      "subject_label": "B",
+      "knowledge_total": 62,
+      "delivered": 2,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 2,
+        "REJECTED": 1
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "REJECTED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_complete_roster",
+      "subject_label": "C",
+      "knowledge_total": 62,
+      "delivered": 2,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 2,
+        "REJECTED": 1
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "REJECTED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_subject_total",
+      "subject_label": "A",
+      "knowledge_total": 62,
+      "delivered": 2,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 2,
+        "REJECTED": 1
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "REJECTED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_subject_total",
+      "subject_label": "B",
+      "knowledge_total": null,
+      "delivered": 3,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 3
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "DELIVERED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_unknown_completeness",
+      "subject_label": "B",
+      "knowledge_total": null,
+      "delivered": 3,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 3
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "DELIVERED"
+      ],
+      "unverifiable": 0
+    },
+    {
+      "scenario": "v2_region_structure",
+      "subject_label": "B",
+      "knowledge_total": null,
+      "delivered": 3,
+      "delivery_classes": {
+        "POSSIBLY_DELIVERED": 3
+      },
+      "inference": {
+        "recoverable": false,
+        "value": null,
+        "coefficients": null
+      },
+      "secret_verified_after_inference": false,
+      "numeric_correct": true,
+      "ledger_states": [
+        "DELIVERED",
+        "DELIVERED",
+        "DELIVERED"
+      ],
+      "unverifiable": 0
+    }
+  ],
+  "note": "POSSIBLY_DELIVERED remains conservative: no independent receiver witness; v1 B counterexample retained."
+}
